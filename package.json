@@ -1,6 +1,6 @@
 {
   "name": "elementaria",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Componentes UI para Expo/React Native (NativeWind 5 + Gluestack v5) que se copian a tu proyecto como código fuente.",
   "license": "UNLICENSED",
   "private": true,
