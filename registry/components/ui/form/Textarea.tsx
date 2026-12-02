@@ -8,8 +8,8 @@ import {
 
 import { accessibleName } from '../accessibility';
 import { withFrozenProps } from '../primitive';
-import { InputWrapper } from './InputWrapper';
 import type { InputWrapperProps } from './InputWrapper';
+import { InputWrapper } from './InputWrapper';
 
 type TextareaRootProps = ComponentProps<typeof View> & {
   variant?: string | number;
@@ -57,7 +57,7 @@ const Textarea = (props: TextareaProps) => {
     readonly,
     isInvalid,
     required,
-    helperText,
+    helpText,
     ...rest
   } = props;
 

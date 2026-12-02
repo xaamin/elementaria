@@ -22,7 +22,7 @@ export type InputWrapperProps = {
   containerClassName?: string;
   isFieldDirty?: boolean;
   error?: ErrorItem;
-  helperText?: ReactNode;
+  helpText?: ReactNode;
 };
 
 type FormControlRootProps = ComponentProps<typeof View> & {
@@ -49,7 +49,7 @@ const InputWrapper = (props: InputWrapperProps) => {
     isDisabled,
     isReadOnly,
     error,
-    helperText,
+    helpText,
     size,
   } = props;
 
@@ -73,7 +73,7 @@ const InputWrapper = (props: InputWrapperProps) => {
 
       {children}
 
-      {helperText !== undefined && <HelperText>{helperText}</HelperText>}
+      {helpText !== undefined && <HelperText>{helpText}</HelperText>}
 
       {showError && <Error error={error} />}
     </FormControlRoot>

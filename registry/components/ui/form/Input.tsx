@@ -1,18 +1,18 @@
-import { useState } from 'react';
 import type { ComponentProps, ComponentType, Ref } from 'react';
+import { useState } from 'react';
 import type { TextInput, TextInputInstance } from 'react-native';
 
 import {
-  InputField as PrimitiveInputField,
   InputIcon,
   InputSlot,
+  InputField as PrimitiveInputField,
 } from '@/components/z/input';
 
 import { accessibleName } from '../accessibility';
 import { InputWrapper } from '../form/InputWrapper';
 import { EyeIcon, EyeOffIcon } from '../icon';
-import { FileInput } from './FileInput';
 import type { FileInputProps } from './FileInput';
+import { FileInput } from './FileInput';
 import { InputRoot } from './InputRoot';
 import type { InputWrapperProps } from './InputWrapper';
 
@@ -110,7 +110,7 @@ const Input = (props: InputProps) => {
     inputClassName,
     containerClassName,
     required,
-    helperText,
+    helpText,
     ...rest
   } = props;
 
@@ -153,7 +153,7 @@ const Input = (props: InputProps) => {
       size={size}
       containerClassName={containerClassName}
       isFieldDirty={isFieldDirty}
-      helperText={helperText}
+      helpText={helpText}
     >
       <InputRoot
         size={size}

@@ -4,4 +4,5 @@ export type {
   ButtonTextProps,
   ButtonIconProps,
   ButtonVariant,
+  ButtonRadius,
 } from './Button';

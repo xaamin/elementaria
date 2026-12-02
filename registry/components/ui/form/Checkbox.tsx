@@ -4,17 +4,17 @@ import type { View } from 'react-native';
 
 import { cn } from '@/components/cn';
 import {
-  CheckboxIcon,
-  CheckboxIndicator,
-  CheckboxLabel,
-  Checkbox as TheCheckboxPrimitive,
+    CheckboxIcon,
+    CheckboxIndicator,
+    CheckboxLabel,
+    Checkbox as TheCheckboxPrimitive,
 } from '@/components/z/checkbox';
 import { CheckIcon } from '@/components/z/icon';
 
 import { accessibleName } from '../accessibility';
 import { withFrozenProps } from '../primitive';
-import { InputWrapper } from './InputWrapper';
 import type { InputWrapperProps } from './InputWrapper';
+import { InputWrapper } from './InputWrapper';
 
 type CheckboxPrimitiveProps = ComponentProps<typeof View> & {
   value: string;
@@ -63,7 +63,7 @@ const Checkbox = (props: CheckboxProps) => {
     checked,
     isIndeterminate,
     value,
-    helperText,
+    helpText,
     ...rest
   } = props;
 
@@ -81,7 +81,7 @@ const Checkbox = (props: CheckboxProps) => {
       size={size}
       containerClassName={containerClassName}
       isFieldDirty={isFieldDirty}
-      helperText={helperText}
+      helpText={helpText}
     >
       <TheCheckbox
         isInvalid={isInvalid}

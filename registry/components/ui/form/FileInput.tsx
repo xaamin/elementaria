@@ -1,5 +1,5 @@
-import { getDocumentAsync } from 'expo-document-picker';
 import type { DocumentPickerAsset } from 'expo-document-picker';
+import { getDocumentAsync } from 'expo-document-picker';
 import { CloudUploadIcon } from 'lucide-react-native';
 import { useRef, useState } from 'react';
 import { Platform } from 'react-native';
@@ -37,7 +37,7 @@ const FileInput = (props: FileInputProps) => {
     size,
     containerClassName,
     isFieldDirty,
-    helperText,
+    helpText,
     accept,
     multiple = false,
     className,
@@ -141,7 +141,7 @@ const FileInput = (props: FileInputProps) => {
       size={size}
       containerClassName={containerClassName}
       isFieldDirty={isFieldDirty}
-      helperText={helperText}
+      helpText={helpText}
     >
       <Pressable
         accessibilityRole="button"

@@ -60,6 +60,7 @@ const QuantityStepper = ({
       <Button
         variant="light"
         size={size}
+        icon={rounded}
         rounded={rounded}
         className={cn(buttonClassName)}
         accessibilityLabel="Disminuir cantidad"
@@ -87,6 +88,7 @@ const QuantityStepper = ({
       <Button
         variant="light"
         size={size}
+        icon={rounded}
         rounded={rounded}
         className={cn(buttonClassName)}
         accessibilityLabel="Aumentar cantidad"

@@ -1,9 +1,6 @@
 import type { InputWrapperProps } from './InputWrapper';
 
-export interface DateInputProps extends Omit<
-  InputWrapperProps,
-  'children' | 'helperText'
-> {
+export interface DateInputProps extends Omit<InputWrapperProps, 'children'> {
   value?: string;
   onChangeText?: (value: string) => void;
   disabled?: boolean;
