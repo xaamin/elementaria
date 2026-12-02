@@ -38,7 +38,10 @@ Para una pantalla de guardado, preferir
 Cancelar/Guardar, `busy`, pie de acciones y `ResponseError` para `error`.
 Su boton Guardar invoca `onSubmit`; pasar `handleSubmit(save)`, no el guardado
 sin validar. El layout usa `Form`, por lo que el guardado depende de ese boton
-y no de un envio del formulario.
+y no de un envio del formulario. Para desplazar el contenido desde la pantalla
+(por ejemplo, hasta una seccion que aparece tras una accion), crea
+`const scrollRef = useRef<ScrollViewRef>(null)`, pasalo como `scrollRef` y usa `scrollTo` con la posicion que
+reporta el `onLayout` del hijo directo del layout.
 
 ## InputWrapper y errores
 
@@ -57,7 +60,7 @@ Es la composicion comun de `FormControl` de Gluestack, `Label`, hijos,
 | `isInvalid`                              | Fuerza invalidez aunque no haya mensaje.                    |
 | `isRequired`, `isDisabled`, `isReadOnly` | Estado del contenedor de formulario.                        |
 | `required`                               | Alias de `isRequired`; ambos se combinan.                   |
-| `helperText`                             | Se representa si es distinto de `undefined`.                |
+| `helpText`                             | Se representa si es distinto de `undefined`.                |
 | `size`                                   | Se transmite a la primitiva `FormControl`.                  |
 
 La expresion de invalidez es `!!error && isFieldDirty || isInvalid`.
@@ -82,7 +85,7 @@ los mensajes de la lista.
 
 Todos los controles que usan `InputWrapper` (`Input`, `Select`, `Checkbox`,
 `Textarea`, `SearchBox`, `DateInput` y `FileInput`) le transmiten
-`helperText` y convierten `required` en `isRequired`. El estado obligatorio
+`helpText` y convierten `required` en `isRequired`. El estado obligatorio
 se publica a la primitiva mediante el contexto del `FormControl`, que lo
 expone como `aria-required`; `Label` no dibuja un asterisco.
 
@@ -117,7 +120,7 @@ el valor a numero ni debe eliminar ceros iniciales.
 | `inputClassName`                                            | Clase del borde/contenedor Input.                                                                                                                                             |
 | `className` y demas props de `InputField`                   | Se reenvian al campo, no al contenedor.                                                                                                                                       |
 | `variant`                                                   | Forma del borde del contenedor: `outline` (defecto, borde completo), `underlined` (solo borde inferior, sin esquinas ni padding horizontal) o `rounded` (esquinas completas). |
-| `helperText`                                                | Texto de ayuda de `InputWrapper`.                                                                                                                                             |
+| `helpText`                                                | Texto de ayuda de `InputWrapper`.                                                                                                                                             |
 | `children`                                                  | Slot adicional dentro de Input, despues del campo.                                                                                                                            |
 
 ### Tipos de Input
@@ -230,12 +233,12 @@ El panel web no repite visualmente la etiqueta por defecto. Usa
 la etiqueta del campo ni el titulo del modal; el panel conserva su nombre
 accesible aunque la etiqueta interior no sea visible.
 
-Comparte etiqueta, errores, obligatoriedad y clases del contenedor mediante
-`InputWrapper`. `disabled`/`isDisabled` y `readonly`/`isReadOnly` bloquean tambien
+Comparte etiqueta, texto de ayuda (`helpText`), errores, obligatoriedad y
+clases del contenedor mediante `InputWrapper`. `disabled`/`isDisabled` y `readonly`/`isReadOnly` bloquean tambien
 el callback y ocultan el calendario si se bloquea mientras esta abierto.
 `inputClassName` estiliza el control y `accessibilityLabel` nombra el campo y
-el modal en las tres plataformas cuando la etiqueta no es texto. No acepta
-`helperText`. La entrada no admite escritura libre.
+el modal en las tres plataformas cuando la etiqueta no es texto. La entrada no
+admite escritura libre.
 La composicion de fecha/hora y la validacion del documento pertenecen al consumidor.
 
 ## Select
@@ -288,7 +291,7 @@ el valor controlado de `isChecked`. El checkbox de cabecera de `DataTable`
 usa este estado cuando solo algunas filas visibles estan seleccionadas.
 
 - `children || label` forma el texto de `CheckboxLabel`.
-- `helperText`, `error`, `isFieldDirty`, `isInvalid`, `isRequired`/`required`,
+- `helpText`, `error`, `isFieldDirty`, `isInvalid`, `isRequired`/`required`,
   `size` y `containerClassName` se usan en `InputWrapper`.
 - `isDisabled` y su alias `disabled` se pasan al wrapper y bloquean la casilla
   mediante el contexto del `FormControl` interno. `isReadOnly` sigue el
@@ -305,7 +308,7 @@ Fuente: [Textarea.tsx](../form/Textarea.tsx).
 
 Usa `InputWrapper`, `TheTextarea` y `TextareaInput`. El enlace de texto es
 `value` + `onChangeText`, por lo que sirve `bind('notas')`.
-El wrapper recibe todas las props y admite `helperText`; `required`,
+El wrapper recibe todas las props y admite `helpText`; `required`,
 `disabled` y `readonly` se combinan con `isRequired`, `isDisabled` e
 `isReadOnly`.
 
@@ -484,7 +487,7 @@ no busca en cada pulsacion.
 
 - `onChangeText` recibe cada cambio, incluida la limpieza con X (`''`).
 - `onKeyPress` se invoca antes de evaluar Enter.
-- `helperText` y `required` se transmiten a `InputWrapper`; `children` es un
+- `helpText` y `required` se transmiten a `InputWrapper`; `children` es un
   slot dentro del campo, como en `Input`.
 - Sin texto no blanco muestra lupa ("Buscar"); pulsarla busca el valor actual.
   Con texto muestra X ("Limpiar"), que limpia el campo **sin** llamar a
@@ -507,7 +510,7 @@ Usar `<Input type="file" />` desde `@/components/ui/form`, con los tipos
 Abre el selector de `expo-document-picker` en todas las plataformas. Dentro
 de `InputWrapper` renderiza una zona punteada pulsable con icono de subida
 (en web, un `<button type="button">`); no hay `<input type="file">` DOM.
-Admite `label`, `helperText`, estados de validacion y `containerClassName`;
+Admite `label`, `helpText`, estados de validacion y `containerClassName`;
 `className` estiliza la zona pulsable y `children` se muestra despues de ella.
 
 | Prop                                   | Contrato                                                                                                                 |

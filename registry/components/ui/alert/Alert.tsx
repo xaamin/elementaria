@@ -5,6 +5,7 @@ import React, {
   PropsWithChildren,
   ReactNode,
 } from 'react';
+import type { ViewProps } from 'react-native';
 import { twMerge } from 'tailwind-merge';
 
 import { AlertText, Alert as TheAlert } from '@/components/z/alert';
@@ -38,6 +39,7 @@ export interface AlertProps {
   dismissible?: boolean;
   outline?: boolean;
   onClose?: (event: unknown) => void;
+  onLayout?: ViewProps['onLayout'];
   show?: boolean;
   className?: string;
   variant?: (typeof Variant)[number];
@@ -217,6 +219,7 @@ const Alert = (props: AlertProps) => {
 };
 
 export default Object.assign(Alert, {
+  Title: AlertHeading,
   Heading: AlertHeading,
   Description: AlertDescription,
 });

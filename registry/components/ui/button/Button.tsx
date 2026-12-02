@@ -58,6 +58,26 @@ const Variants = [
 
 export type ButtonVariant = (typeof Variants)[number];
 
+export type ButtonRadius = 'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full';
+
+const RADIUS_CLASSES: Record<ButtonRadius, string> = {
+  none: 'rounded-none',
+  sm: 'rounded-sm',
+  md: 'rounded-md',
+  lg: 'rounded-lg',
+  xl: 'rounded-xl',
+  '2xl': 'rounded-2xl',
+  full: 'rounded-full',
+};
+
+const ICON_WIDTHS = {
+  xs: 'w-10',
+  sm: 'w-12',
+  md: 'w-14',
+  lg: 'w-16',
+  xl: 'w-[72px]',
+};
+
 export interface ButtonProps {
   accessibilityLabel?: string;
   isFocused?: boolean;
@@ -65,8 +85,13 @@ export interface ButtonProps {
   autoFocus?: boolean;
   block?: boolean;
   disabled?: boolean;
-  rounded?: boolean;
+  /**
+   * Radio de las esquinas. `true` equivale a `'full'`; sin la prop, `'lg'`.
+   * Solo cambia el borde: para un boton de un solo icono usa `icon`.
+   */
+  rounded?: boolean | ButtonRadius;
   outline?: boolean;
+  /** Boton cuadrado para un solo icono: ancho igual a la altura, sin padding. */
   icon?: boolean;
   href?: string;
   type?: 'button' | 'reset' | 'submit';
@@ -356,8 +381,16 @@ const Button = (props: ButtonProps) => {
 
   const style = { text: textClassName, icon: textClassName };
 
+  let radius: ButtonRadius = 'lg';
+
+  if (rounded === true) {
+    radius = 'full';
+  } else if (rounded) {
+    radius = rounded;
+  }
+
   newClassName = cn(
-    'rounded-lg',
+    RADIUS_CLASSES[radius],
     ROOT_SHAPE_CLASSES[newVariant],
     colorClassName,
     FOCUS_RING_CLASSES,
@@ -371,10 +404,6 @@ const Button = (props: ButtonProps) => {
   switch (size) {
     case 'xs':
       newClassName = `${newClassName} h-10`;
-
-      if (icon) {
-        newClassName = `${newClassName} w-10 p-0`;
-      }
       break;
     case 'sm':
       newClassName = `${newClassName} h-12`;
@@ -393,16 +422,8 @@ const Button = (props: ButtonProps) => {
       break;
   }
 
-  if (rounded) {
-    const roundedSizes = {
-      xs: 'w-10',
-      sm: 'w-12',
-      md: 'w-14',
-      lg: 'w-16',
-      xl: 'w-[72px]',
-    };
-
-    newClassName = `${newClassName} rounded-full p-0 shrink-0 ${roundedSizes[size ?? 'md']}`;
+  if (icon) {
+    newClassName = `${newClassName} p-0 shrink-0 ${ICON_WIDTHS[size ?? 'md']}`;
   }
 
   const handlePress = () => {

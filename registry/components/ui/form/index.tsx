@@ -13,6 +13,7 @@ import { HelperText } from './HelperText';
 import { Input } from './Input';
 import { Label } from './Label';
 import { Radio } from './Radio';
+import { SearchBox } from './SearchBox';
 import { Select } from './Select';
 import { Textarea } from './Textarea';
 
@@ -68,6 +69,7 @@ export {
   Input,
   Label,
   Radio,
+  SearchBox,
   Select,
   Textarea,
 };

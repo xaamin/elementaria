@@ -69,6 +69,7 @@ const PreviewControls = ({
           <Button
             variant="ghost"
             disabled={index === 0}
+            icon
             rounded
             accessibilityLabel="Anterior"
             onPress={handlePrev}
@@ -78,6 +79,7 @@ const PreviewControls = ({
 
           <Button
             variant="ghost"
+            icon
             rounded
             disabled={!hasNextFile}
             accessibilityLabel="Siguiente"

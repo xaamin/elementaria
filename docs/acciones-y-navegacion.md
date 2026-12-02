@@ -6,27 +6,27 @@
 
 Fuente: [Button.tsx](../button/Button.tsx).
 Importacion: `import { Button } from '@/components/ui/button'`.
-El barrel exporta `Button` y los tipos `ButtonProps`, `ButtonTextProps`
-y `ButtonIconProps`.
+El barrel exporta `Button` y los tipos `ButtonProps`, `ButtonTextProps`,
+`ButtonIconProps`, `ButtonVariant` y `ButtonRadius` (valores de `rounded`).
 
-| Prop                      | Valor por defecto / efecto                                                                                                                                                       |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `children`                | Obligatorio, `ReactNode`. Texto, numeros o composicion.                                                                                                                          |
-| `variant`                 | `primary`. Mapea color y presentacion; ver tabla siguiente.                                                                                                                      |
-| `outline`                 | Presentacion con borde y fondo transparente conservando el color de la variante; se ignora con `link`.                                                                           |
-| `size`                    | `xs`, `sm`, `md`, `lg`, `xl`; sin valor agrega `h-14`.                                                                                                                           |
-| `disabled`                | Deshabilita y bloquea el handler local.                                                                                                                                          |
-| `isDisabled`              | Se reenvia a la primitiva. No es el guard explicito del handler.                                                                                                                 |
-| `indeterminate`           | Spinner antes de hijos y bloqueo de la accion.                                                                                                                                   |
-| `block`                   | Agrega `w-full`.                                                                                                                                                                 |
-| `rounded`                 | Boton circular para un solo icono como hijo: ancho igual a la altura en todos los tamanos, sin padding y sin encogerse. Tiene prioridad sobre `block`. Compatible con `outline`. |
-| `icon`                    | Solo xs agrega `w-10 p-0`; no elige ni representa un icono automaticamente.                                                                                                      |
-| `accessibilityLabel`      | Nombre accesible reenviado a la primitiva; usar en botones solo con icono.                                                                                                       |
-| `className`               | Clases de la raiz; se combinan con `cn` despues de color y forma. La raiz siempre agrega antes `self-start`; altura, `w-full` y anchos de `rounded` se agregan despues.          |
-| `autoFocus` / `isFocused` | Calcula `isFocused`; no implementa por si mismo foco DOM imperativo.                                                                                                             |
-| `onPress`                 | Callback sin argumentos.                                                                                                                                                         |
-| `onClick`                 | Callback adicional; el wrapper lo invoca sin pasar evento.                                                                                                                       |
-| `href`, `type`, `ref`     | Se reenvian; no implementan navegacion de Expo Router por si solos.                                                                                                              |
+| Prop                      | Valor por defecto / efecto                                                                                                                                                                                                                              |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `children`                | Obligatorio, `ReactNode`. Texto, numeros o composicion.                                                                                                                                                                                                 |
+| `variant`                 | `primary`. Mapea color y presentacion; ver tabla siguiente.                                                                                                                                                                                             |
+| `outline`                 | Presentacion con borde y fondo transparente conservando el color de la variante; se ignora con `link`.                                                                                                                                                  |
+| `size`                    | `xs`, `sm`, `md`, `lg`, `xl`; sin valor agrega `h-14`.                                                                                                                                                                                                  |
+| `disabled`                | Deshabilita y bloquea el handler local.                                                                                                                                                                                                                 |
+| `isDisabled`              | Se reenvia a la primitiva. No es el guard explicito del handler.                                                                                                                                                                                        |
+| `indeterminate`           | Spinner antes de hijos y bloqueo de la accion.                                                                                                                                                                                                          |
+| `block`                   | Agrega `w-full`.                                                                                                                                                                                                                                        |
+| `rounded`                 | Radio de las esquinas: `true` aplica `rounded-full`; `none`, `sm`, `md`, `lg`, `xl`, `2xl` o `full` aplican `rounded-<valor>`. Sin valor, `rounded-lg`. Solo cambia el borde; con texto forma una pastilla.                                             |
+| `icon`                    | Boton cuadrado para un solo icono como hijo: ancho igual a la altura en todos los tamanos, sin padding y sin encogerse. Tiene prioridad sobre `block`. Combinalo con `rounded` para un boton circular. No elige ni representa un icono automaticamente. |
+| `accessibilityLabel`      | Nombre accesible reenviado a la primitiva; usar en botones solo con icono.                                                                                                                                                                              |
+| `className`               | Clases de la raiz; se combinan con `cn` despues de color y forma. La raiz siempre agrega antes `self-start`; altura, `w-full` y anchos de `icon` se agregan despues; el radio va antes y `className` puede sobrescribirlo.                              |
+| `autoFocus` / `isFocused` | Calcula `isFocused`; no implementa por si mismo foco DOM imperativo.                                                                                                                                                                                    |
+| `onPress`                 | Callback sin argumentos.                                                                                                                                                                                                                                |
+| `onClick`                 | Callback adicional; el wrapper lo invoca sin pasar evento.                                                                                                                                                                                              |
+| `href`, `type`, `ref`     | Se reenvian; no implementan navegacion de Expo Router por si solos.                                                                                                                                                                                     |
 
 ### Variantes y tamanos reales
 
@@ -63,7 +63,7 @@ valor fuera de la union (por ejemplo, desde JavaScript) se ve neutro solid.
 `EmptyState.buttonVariant` usan el mismo tipo.
 
 Las clases de altura son xs `h-10`, sm `h-12`, md `h-14`, lg `h-16`,
-xl `h-[72px]`. Con `rounded`, los anchos respectivos son `w-10`, `w-12`,
+xl `h-[72px]`. Con `icon`, los anchos respectivos son `w-10`, `w-12`,
 `w-14`, `w-16` y `w-[72px]`; sin `size` usa `h-14 w-14`.
 El wrapper consume `size` y no lo transmite a `TheButton`;
 la tipografia de los hijos no se ajusta necesariamente con esas alturas.

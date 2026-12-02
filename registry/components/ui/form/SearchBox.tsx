@@ -4,8 +4,8 @@ import { useState } from 'react';
 import { accessibleName } from '../accessibility';
 import { InputWrapper } from '../form/InputWrapper';
 import { Pressable } from '../pressable';
-import { InputField } from './Input';
 import type { InputFieldPrimitiveProps } from './Input';
+import { InputField } from './Input';
 import { InputRoot } from './InputRoot';
 import type { InputWrapperProps } from './InputWrapper';
 
@@ -29,7 +29,7 @@ const SearchBox = (props: SearchBoxProps) => {
     onChangeText,
     onKeyPress,
     required,
-    helperText,
+    helpText,
     ...rest
   } = props;
 
@@ -79,7 +79,7 @@ const SearchBox = (props: SearchBoxProps) => {
       size={size}
       containerClassName={containerClassName}
       isFieldDirty={isFieldDirty}
-      helperText={helperText}
+      helpText={helpText}
     >
       <InputRoot
         size={size}

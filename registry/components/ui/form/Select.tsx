@@ -1,26 +1,26 @@
-import { useEffect, useId, useRef } from 'react';
 import type { ComponentProps } from 'react';
-import { Platform } from 'react-native';
+import { useEffect, useId, useRef } from 'react';
 import type { Pressable, View } from 'react-native';
+import { Platform } from 'react-native';
 
 import { ChevronDownIcon } from '@/components/z/icon';
 import {
-  SelectBackdrop,
-  SelectContent,
-  SelectDragIndicator,
-  SelectDragIndicatorWrapper,
-  SelectIcon,
-  SelectInput,
-  SelectItem,
-  SelectPortal,
-  SelectTrigger as TheSelectTrigger,
-  Select as TheSelectPrimitive,
+    SelectBackdrop,
+    SelectContent,
+    SelectDragIndicator,
+    SelectDragIndicatorWrapper,
+    SelectIcon,
+    SelectInput,
+    SelectItem,
+    SelectPortal,
+    Select as TheSelectPrimitive,
+    SelectTrigger as TheSelectTrigger,
 } from '@/components/z/select';
 
 import { accessibleName } from '../accessibility';
 import { withFrozenProps } from '../primitive';
-import { InputWrapper } from './InputWrapper';
 import type { InputWrapperProps } from './InputWrapper';
+import { InputWrapper } from './InputWrapper';
 
 export interface SelectOption {
   value: string;
@@ -91,7 +91,7 @@ const Select = (props: SelectProps) => {
     isDisabled,
     isReadOnly,
     error,
-    helperText,
+    helpText,
     size,
     ...remaining
   } = props;
@@ -136,7 +136,7 @@ const Select = (props: SelectProps) => {
       size={size}
       containerClassName={containerClassName}
       isFieldDirty={isFieldDirty}
-      helperText={helperText}
+      helpText={helpText}
     >
       <TheSelect
         {...remaining}
