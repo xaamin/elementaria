@@ -4,10 +4,10 @@ import type { View } from 'react-native';
 
 import { cn } from '@/components/cn';
 import {
-    CheckboxIcon,
-    CheckboxIndicator,
-    CheckboxLabel,
-    Checkbox as TheCheckboxPrimitive,
+  CheckboxIcon,
+  CheckboxIndicator,
+  CheckboxLabel,
+  Checkbox as TheCheckboxPrimitive,
 } from '@/components/z/checkbox';
 import { CheckIcon } from '@/components/z/icon';
 
