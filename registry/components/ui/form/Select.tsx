@@ -5,16 +5,16 @@ import { Platform } from 'react-native';
 
 import { ChevronDownIcon } from '@/components/z/icon';
 import {
-    SelectBackdrop,
-    SelectContent,
-    SelectDragIndicator,
-    SelectDragIndicatorWrapper,
-    SelectIcon,
-    SelectInput,
-    SelectItem,
-    SelectPortal,
-    Select as TheSelectPrimitive,
-    SelectTrigger as TheSelectTrigger,
+  SelectBackdrop,
+  SelectContent,
+  SelectDragIndicator,
+  SelectDragIndicatorWrapper,
+  SelectIcon,
+  SelectInput,
+  SelectItem,
+  SelectPortal,
+  Select as TheSelectPrimitive,
+  SelectTrigger as TheSelectTrigger,
 } from '@/components/z/select';
 
 import { accessibleName } from '../accessibility';
