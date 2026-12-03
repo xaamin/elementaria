@@ -29,6 +29,7 @@ function excluded(file) {
   return (
     isTest(file) ||
     file === 'ui/AGENTS.md' ||
+    file === 'ui/CLAUDE.md' ||
     file === 'ui/README.md' ||
     file.startsWith('ui/docs/')
   );
