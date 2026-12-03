@@ -63,7 +63,7 @@ const LinkText = forwardRef<
   );
 });
 
-const Link: React.FC<LinkProps> = (props) => {
+const LinkBase: React.FC<LinkProps> = (props) => {
   const { children, href, to, ...rest } = props;
 
   if (typeof children === 'string') {
@@ -80,6 +80,6 @@ const Link: React.FC<LinkProps> = (props) => {
   return <TheLink {...rest}>{children}</TheLink>;
 };
 
-export default Object.assign(Link, {
+export const Link = Object.assign(LinkBase, {
   Text: LinkText,
 });

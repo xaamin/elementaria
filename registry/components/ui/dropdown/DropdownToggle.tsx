@@ -9,10 +9,8 @@ export interface DropdownToggleProps extends ButtonProps {
   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 }
 
-const DropdownToggle = (props: DropdownToggleProps) => {
+export const DropdownToggle = (props: DropdownToggleProps) => {
   const { children } = props;
 
   return children;
 };
-
-export default DropdownToggle;

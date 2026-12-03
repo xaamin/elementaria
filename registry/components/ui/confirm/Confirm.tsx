@@ -1,5 +1,6 @@
 import { ReactNode } from 'react';
 
+import { useElementariaLang } from '@/components/hooks/useElementariaLang';
 import { Button } from '@/components/ui/button';
 import { Heading } from '@/components/ui/heading';
 import { ScrollView } from '@/components/ui/scroll-view';
@@ -23,11 +24,13 @@ const Confirm = ({
   title,
   description,
   children,
-  cancelText = 'Cancelar',
-  confirmText = 'Confirmar',
+  cancelText,
+  confirmText,
   onConfirm,
   onCancel,
 }: ConfirmProps) => {
+  const { cancel, confirm } = useElementariaLang();
+
   return (
     <AlertDialog
       isOpen={isOpen}
@@ -36,7 +39,7 @@ const Confirm = ({
     >
       <AlertDialog.Header>
         <Heading
-          className="text-typography-950 font-semibold"
+          className="text-typography-950 font-medium"
           size="md"
         >
           {title}
@@ -55,13 +58,13 @@ const Confirm = ({
           size="md"
           onPress={onCancel}
         >
-          {cancelText}
+          {cancelText ?? cancel}
         </Button>
         <Button
           size="md"
           onPress={onConfirm}
         >
-          {confirmText}
+          {confirmText ?? confirm}
         </Button>
       </AlertDialog.Footer>
     </AlertDialog>

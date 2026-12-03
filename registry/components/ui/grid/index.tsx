@@ -1,8 +1,6 @@
-import Col from './Col';
-import Grid from './Grid';
-import Row from './Row';
-
-export { Grid, Row, Col };
+export { Col } from './Col';
+export { Grid } from './Grid';
+export { Row } from './Row';
 
 export type { GridProps } from './Grid';
 export type { RowProps } from './Row';

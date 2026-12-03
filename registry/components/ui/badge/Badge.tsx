@@ -87,7 +87,7 @@ const BadgeStyleContext = createContext<{
 }>({ size: 'md' });
 
 // Bold text without the uppercase of the v5 template.
-const TEXT_CLASSES = 'font-bold normal-case text-typography-700';
+const TEXT_CLASSES = 'font-medium normal-case text-typography-700';
 
 const BadgeText = forwardRef<
   ComponentRef<typeof Text>,
@@ -179,7 +179,7 @@ const DEFAULT_COLOR_CLASSES: ToneClasses = {
   text: 'text-tertiary-700',
 };
 
-const Badge: React.FC<BadgeProps> = (props) => {
+const BadgeBase: React.FC<BadgeProps> = (props) => {
   const {
     pill,
     outline,
@@ -226,7 +226,7 @@ const Badge: React.FC<BadgeProps> = (props) => {
   );
 };
 
-export default Object.assign(Badge, {
+export const Badge = Object.assign(BadgeBase, {
   Text: BadgeText,
   Icon: BadgeIcon,
 });

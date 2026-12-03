@@ -1,6 +1,7 @@
 import { Trash2Icon } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 
+import { useElementariaLang } from '@/components/hooks/useElementariaLang';
 import { formatBytes } from '@/components/lib/formatBytes';
 import { Badge } from '@/components/ui/badge';
 import { Box } from '@/components/ui/box';
@@ -27,6 +28,8 @@ const UploadFileList = ({
   onRenderAttributes,
   onRenderActions,
 }: UploadFileListProps) => {
+  const { removeFile } = useElementariaLang();
+
   return (
     <ScrollView className="flex overflow-auto grow">
       {Array.from(files).map((file, index) => (
@@ -61,7 +64,7 @@ const UploadFileList = ({
                   variant="ghost"
                   size="sm"
                   className="rounded-full p-3.5"
-                  accessibilityLabel={`Eliminar ${file.name}`}
+                  accessibilityLabel={removeFile(file.name)}
                   onPress={() => onDelete(index, file)}
                 >
                   <Trash2Icon />

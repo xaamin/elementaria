@@ -23,6 +23,7 @@
         "components/ui/alert/index.tsx"
       ],
       "registryDependencies": [
+        "base",
         "heading",
         "icon",
         "pressable",
@@ -110,8 +111,10 @@
         "components/hooks/useColorScheme.ts",
         "components/hooks/useColorScheme.web.ts",
         "components/hooks/useDomLayout.ts",
+        "components/hooks/useElementariaLang.ts",
         "components/hooks/useEscapeCloseGuard.ts",
         "components/hooks/useMounted.ts",
+        "components/lib/elementariaLang.ts",
         "components/lib/formatBytes.ts",
         "components/ui/accessibility/accessibleName.ts",
         "components/ui/accessibility/convert.ts",
@@ -137,6 +140,7 @@
         "components/ui/base64-file-input/index.tsx"
       ],
       "registryDependencies": [
+        "base",
         "box",
         "hstack",
         "pressable",
@@ -256,6 +260,7 @@
       ],
       "registryDependencies": [
         "alert-dialog",
+        "base",
         "button",
         "heading",
         "scroll-view",
@@ -347,6 +352,7 @@
         "components/ui/editable/index.tsx"
       ],
       "registryDependencies": [
+        "base",
         "button",
         "form",
         "hstack",
@@ -645,6 +651,7 @@
       ],
       "registryDependencies": [
         "base",
+        "text",
         "z/pressable"
       ],
       "dependencies": {},
@@ -657,6 +664,7 @@
         "components/ui/preview-controls/index.tsx"
       ],
       "registryDependencies": [
+        "base",
         "button",
         "hstack",
         "text"
@@ -664,6 +672,22 @@
       "dependencies": {
         "lucide-react-native": "^0.510.0"
       },
+      "devDependencies": {},
+      "expo": []
+    },
+    "progress": {
+      "type": "component",
+      "files": [
+        "components/ui/progress/Progress.tsx",
+        "components/ui/progress/index.tsx"
+      ],
+      "registryDependencies": [
+        "base",
+        "text",
+        "vstack",
+        "z/progress"
+      ],
+      "dependencies": {},
       "devDependencies": {},
       "expo": []
     },
@@ -742,6 +766,7 @@
         "components/ui/stepper/types.ts"
       ],
       "registryDependencies": [
+        "base",
         "box",
         "button",
         "hstack",

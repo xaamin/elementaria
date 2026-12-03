@@ -230,14 +230,16 @@ Fuentes: [Text](../../z/text/index.tsx),
 | ---------------------------------------------- | ---------------------------------------------------------------------------- |
 | `children`                                     | Texto o composicion compatible con texto.                                    |
 | `className`, `style`                           | Presentacion; usar tokens semanticos (`foreground`, `typography-*`, etc.).   |
-| `size`                                         | Escala tipografica de la primitiva. Text usa `md`, Heading `lg` por defecto. |
+| `size`                                         | Escala tipografica de la primitiva. Text usa `sm`, Heading `lg` por defecto. |
 | `bold`, `underline`, `strikeThrough`, `italic` | Variantes tipograficas booleanas.                                            |
 | `isTruncated`                                  | Text: solo web (`web:truncate`). Heading: `truncate` en ambas plataformas.   |
 | `sub`                                          | Reduce a texto xs; no implementa por si mismo semantica de subindice.        |
 | `highlight`                                    | Usa fondo amarillo fijo, no un token contextual de seleccion.                |
 
 `Text` admite tamanos `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`,
-`4xl`, `5xl`, `6xl` y usa `text-foreground font-body` como base.
+`4xl`, `5xl`, `6xl` y usa `text-foreground font-body` como base. Su tamano
+por defecto es `sm` (la plantilla usa `md`): no repetir `size="sm"`; usar
+`size="md"` para texto de 16px.
 En nativo `isTruncated` no trunca: usar `numberOfLines`.
 En nativo conserva props/ref de `RNText`; en
 [web](../../z/text/index.web.tsx) representa un span y conserva sus
@@ -262,7 +264,9 @@ La correspondencia de `size` es semantica ademas de visual:
 | `md`                | H5         |
 | `sm`, `xs`          | H6         |
 
-`Heading` usa `text-foreground font-bold font-heading` como base.
+`Heading` usa `text-foreground font-heading` como base y peso medio
+(`font-medium`) en lugar de la negrita de la plantilla; `bold` o un peso en
+`className` lo reemplazan.
 `as={Componente}` permite elegir el elemento, conservando el estilo; en
 nativo, con `as`, la `ref` **no se reenvia** al elemento (en web si).
 Revisar jerarquia de encabezados: cambiar el tamano puede cambiar el nivel,

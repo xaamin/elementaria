@@ -29,7 +29,10 @@ const Stat = ({
         className="py-3 px-4 items-center"
         space="xs"
       >
-        <Text className="text-dark font-roboto font-semibold justify-center items-center">
+        <Text
+          size="md"
+          className="text-dark font-roboto font-medium justify-center items-center"
+        >
           {item.value}
         </Text>
         <Text className="text-dark text-xs font-roboto">{item.label}</Text>

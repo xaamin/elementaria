@@ -15,6 +15,8 @@ import { Platform, useWindowDimensions } from 'react-native';
 
 import { cn } from '@/components/cn';
 import { useColorScheme } from '@/components/hooks/useColorScheme';
+import { useElementariaLang } from '@/components/hooks/useElementariaLang';
+import type { ElementariaTexts } from '@/components/lib/elementariaLang';
 import { Box } from '@/components/ui/box';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
@@ -44,11 +46,13 @@ const hiddenMonthRow = {
   rowMonth: { container: { display: 'none' as const } },
 };
 
-const navigationLabels: Record<CalendarView, [string, string]> = {
-  days: ['Mes anterior', 'Mes siguiente'],
-  years: ['Años anteriores', 'Años siguientes'],
-  months: ['Año anterior', 'Año siguiente'],
-};
+const navigationLabels = (
+  texts: ElementariaTexts,
+): Record<CalendarView, [string, string]> => ({
+  days: [texts.previousMonth, texts.nextMonth],
+  years: [texts.previousYears, texts.nextYears],
+  months: [texts.previousYear, texts.nextYear],
+});
 
 export function DateInput({
   value = '',
@@ -72,6 +76,7 @@ export function DateInput({
   allowYearNavigation = false,
   ...rest
 }: DateInputProps) {
+  const texts = useElementariaLang();
   const colorScheme = useColorScheme();
   const { width, height } = useWindowDimensions();
   const calendarInstanceId = useId();
@@ -86,7 +91,7 @@ export function DateInput({
   const usePanel =
     presentation === 'auto' && Platform.OS === 'web' && width >= 768;
   const fieldLabel =
-    accessibilityLabel ?? (typeof label === 'string' ? label : 'Fecha');
+    accessibilityLabel ?? (typeof label === 'string' ? label : texts.date);
   const viewDate = fromDateId(monthId);
   const viewYear = viewDate.getFullYear();
   const viewMonth = viewDate.getMonth();
@@ -95,8 +100,8 @@ export function DateInput({
     { length: YEARS_PER_PAGE },
     (_, index) => firstYear + index,
   );
-  const [previousLabel, nextLabel] = navigationLabels[view];
-  const title = viewTitle(view, viewDate, firstYear);
+  const [previousLabel, nextLabel] = navigationLabels(texts)[view];
+  const title = viewTitle(view, viewDate, firstYear, texts.locale);
   const minDay = validDay(minDate ?? '');
   const maxDay = validDay(maxDate ?? '');
   const minKey = minDay ? monthKey(fromDateId(minDay)) : -Infinity;
@@ -198,8 +203,8 @@ export function DateInput({
         }
       }}
       accessibilityRole="button"
-      accessibilityLabel={`${fieldLabel}: ${value || 'Sin fecha'}`}
-      accessibilityHint="Seleccionar fecha"
+      accessibilityLabel={`${fieldLabel}: ${value || texts.noDate}`}
+      accessibilityHint={texts.selectDate}
       accessibilityState={{
         disabled: !!blocked,
         expanded: !!isOpen && !blocked,
@@ -245,10 +250,10 @@ export function DateInput({
           <Button
             size="xs"
             variant="ghost"
-            accessibilityLabel="Cambiar mes y año"
+            accessibilityLabel={texts.changeMonthAndYear}
             onPress={toggleView}
           >
-            <Text className="font-semibold text-typography-900">{title}</Text>
+            <Text className="font-medium text-typography-900">{title}</Text>
             <Icon
               as={ChevronDown}
               className="h-4 w-4 text-typography-500"
@@ -256,7 +261,7 @@ export function DateInput({
           </Button>
         )}
         {!allowYearNavigation && (
-          <Text className="font-semibold text-typography-900">{title}</Text>
+          <Text className="font-medium text-typography-900">{title}</Text>
         )}
         <Button
           icon
@@ -274,7 +279,7 @@ export function DateInput({
           <Calendar
             calendarInstanceId={calendarInstanceId}
             calendarMonthId={monthId}
-            calendarFormatLocale="es-MX"
+            calendarFormatLocale={texts.locale}
             calendarFirstDayOfWeek="monday"
             calendarColorScheme={colorScheme === 'dark' ? 'dark' : 'light'}
             calendarDayHeight={40}
@@ -324,10 +329,10 @@ export function DateInput({
                     viewYear * 12 + month < minKey ||
                     viewYear * 12 + month > maxKey
                   }
-                  accessibilityLabel={monthName(month, 'long')}
+                  accessibilityLabel={monthName(month, 'long', texts.locale)}
                   onPress={() => selectMonth(month)}
                 >
-                  {monthName(month, 'short')}
+                  {monthName(month, 'short', texts.locale)}
                 </Button>
               </Box>
             ))}
@@ -344,21 +349,21 @@ export function DateInput({
         variant="ghost"
         onPress={() => selectDay('')}
       >
-        Limpiar
+        {texts.clear}
       </Button>
       <Button
         size="xs"
         variant="ghost"
         onPress={closeCalendar}
       >
-        Cancelar
+        {texts.cancel}
       </Button>
       <Button
         size="xs"
         disabled={!todayAllowed}
         onPress={() => selectDay(todayId)}
       >
-        Hoy
+        {texts.today}
       </Button>
     </>
   );
@@ -392,7 +397,7 @@ export function DateInput({
           >
             <ScrollView style={{ maxHeight: height - 56 }}>
               {showPanelLabel && (
-                <Text className="mb-2 font-semibold text-typography-900">
+                <Text className="mb-2 font-medium text-typography-900">
                   {fieldLabel}
                 </Text>
               )}
@@ -447,7 +452,12 @@ function emptyMonthTitle() {
   return '';
 }
 
-function viewTitle(view: CalendarView, date: Date, firstYear: number) {
+function viewTitle(
+  view: CalendarView,
+  date: Date,
+  firstYear: number,
+  locale: string,
+) {
   if (view === 'years') {
     return `${firstYear} – ${firstYear + YEARS_PER_PAGE - 1}`;
   }
@@ -457,14 +467,14 @@ function viewTitle(view: CalendarView, date: Date, firstYear: number) {
   }
 
   return capitalize(
-    date.toLocaleDateString('es-MX', { month: 'long', year: 'numeric' }),
+    date.toLocaleDateString(locale, { month: 'long', year: 'numeric' }),
   );
 }
 
-function monthName(month: number, format: 'long' | 'short') {
+function monthName(month: number, format: 'long' | 'short', locale: string) {
   return capitalize(
     new Date(2000, month, 1)
-      .toLocaleDateString('es-MX', { month: format })
+      .toLocaleDateString(locale, { month: format })
       .replace('.', ''),
   );
 }

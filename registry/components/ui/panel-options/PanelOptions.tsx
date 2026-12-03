@@ -76,7 +76,7 @@ const PanelOptions = ({ options, title }: PanelOptionsProps) => {
           {title}
         </Heading>
       )}
-      <VStack className="py-2 px-4 border rounded-xl border-border-300 justify-between items-center">
+      <VStack className="py-2 px-4 border rounded-xl border-outline-100 justify-between items-center">
         {options.map(renderPanelOption)}
       </VStack>
     </>

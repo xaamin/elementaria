@@ -2,6 +2,7 @@ import type { ComponentProps, ComponentType, Ref } from 'react';
 import { useState } from 'react';
 import type { TextInput, TextInputInstance } from 'react-native';
 
+import { useElementariaLang } from '@/components/hooks/useElementariaLang';
 import {
   InputIcon,
   InputSlot,
@@ -97,6 +98,9 @@ export const InputField = (props: InputFieldProps) => {
 };
 
 const Input = (props: InputProps) => {
+  const { showPassword: showPasswordLabel, hidePassword } =
+    useElementariaLang();
+
   const [showPassword, setShowPassword] = useState(false);
   if (props.type === 'file') {
     const { type, ...fileProps } = props;
@@ -178,9 +182,7 @@ const Input = (props: InputProps) => {
             accessibilityRole="button"
             accessibilityElementsHidden={false}
             tabIndex={0}
-            accessibilityLabel={
-              showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'
-            }
+            accessibilityLabel={showPassword ? hidePassword : showPasswordLabel}
           >
             <InputIcon as={showPassword ? EyeIcon : EyeOffIcon} />
           </InputSlot>

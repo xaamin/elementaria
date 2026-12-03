@@ -1,6 +1,8 @@
 import { SearchIcon, XIcon } from 'lucide-react-native';
 import { useState } from 'react';
 
+import { useElementariaLang } from '@/components/hooks/useElementariaLang';
+
 import { accessibleName } from '../accessibility';
 import { InputWrapper } from '../form/InputWrapper';
 import { Pressable } from '../pressable';
@@ -21,6 +23,8 @@ export interface SearchBoxProps
 }
 
 const SearchBox = (props: SearchBoxProps) => {
+  const { search, clear } = useElementariaLang();
+
   const {
     inputClassName,
     containerClassName,
@@ -102,7 +106,7 @@ const SearchBox = (props: SearchBoxProps) => {
             onPress={() => onSearch(value)}
             className="p-3"
             accessibilityRole="button"
-            accessibilityLabel="Buscar"
+            accessibilityLabel={search}
             disabled={isDisabled || disabled}
           >
             <SearchIcon className="text-typography-500" />
@@ -113,7 +117,7 @@ const SearchBox = (props: SearchBoxProps) => {
             onPress={() => handleChangeText('')}
             className="p-3"
             accessibilityRole="button"
-            accessibilityLabel="Limpiar"
+            accessibilityLabel={clear}
             disabled={isDisabled || disabled}
           >
             <XIcon className="text-typography-500" />

@@ -80,7 +80,7 @@ const AlertDialogCloseButton = withFrozenProps<AlertDialogCloseProps>(
   TheAlertDialogCloseButton,
 );
 
-const AlertDialog = ({
+const AlertDialogBase = ({
   isOpen,
   className,
   children,
@@ -127,9 +127,9 @@ const Header = AlertDialogHeader;
 const Body = AlertDialogBody;
 const Footer = AlertDialogFooter;
 
-export { AlertDialog, Body, Footer, Header };
+export { Body, Footer, Header };
 
-export default Object.assign(AlertDialog, {
+export const AlertDialog = Object.assign(AlertDialogBase, {
   Header: AlertDialogHeader,
   Body: AlertDialogBody,
   Footer: AlertDialogFooter,

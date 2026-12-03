@@ -55,7 +55,7 @@ export interface CardProps extends TheCardProps {
   children: ReactNode;
 }
 
-const Card = React.forwardRef<ElementOf<VStackProps>, CardProps>(
+const CardBase = React.forwardRef<ElementOf<VStackProps>, CardProps>(
   (props, ref) => {
     const { as = VStack } = props;
     const Tag = as;
@@ -162,7 +162,7 @@ const CardActions = (props: CardActionsProps) => {
 
 export { CardActions, CardBody, CardImage, CardText, CardTitle };
 
-export default Object.assign(Card, {
+export const Card = Object.assign(CardBase, {
   Body: CardBody,
   Title: CardTitle,
   Image: CardImage,

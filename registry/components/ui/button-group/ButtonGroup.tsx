@@ -10,7 +10,7 @@ export interface ButtonGroupProps {
 /** @deprecated Use ButtonGroupProps. */
 export type ButtonProps = ButtonGroupProps;
 
-const ButtonGroup = ({ children }: ButtonGroupProps) => {
+export const ButtonGroup = ({ children }: ButtonGroupProps) => {
   const buttons = Children.toArray(children).filter((child) =>
     isValidElement<{ className?: string }>(child),
   );
@@ -34,5 +34,3 @@ const ButtonGroup = ({ children }: ButtonGroupProps) => {
     </HStack>
   );
 };
-
-export default ButtonGroup;

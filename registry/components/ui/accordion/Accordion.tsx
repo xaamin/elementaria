@@ -87,7 +87,7 @@ const TRIGGER_CLASSES = 'py-3 px-4';
 const CONTENT_CLASSES = 'pt-1 pb-3 px-4';
 
 // v3 title typography; v5 uses `text-sm font-medium` without size variants.
-const TITLE_CLASSES = 'font-bold';
+const TITLE_CLASSES = 'font-medium';
 
 const TITLE_SIZE_CLASSES: Record<string, string> = {
   sm: 'text-sm',
