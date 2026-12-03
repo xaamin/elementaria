@@ -2,6 +2,7 @@ import { MinusIcon, PlusIcon } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 
 import { cn } from '@/components/cn';
+import { useElementariaLang } from '@/components/hooks/useElementariaLang';
 
 import { Button } from '../button';
 import { Input } from '../form';
@@ -23,6 +24,8 @@ const QuantityStepper = ({
   buttonClassName,
   onChange,
 }: QuantityStepperProps) => {
+  const { quantity, decreaseQuantity, increaseQuantity } = useElementariaLang();
+
   // Text typed by the user; `null` shows the consumer `value`, so the field
   // resyncs after every change even when the consumer keeps (or clamps) it.
   const [draft, setDraft] = useState<string | null>(null);
@@ -63,7 +66,7 @@ const QuantityStepper = ({
         icon={rounded}
         rounded={rounded}
         className={cn(buttonClassName)}
-        accessibilityLabel="Disminuir cantidad"
+        accessibilityLabel={decreaseQuantity}
         onPress={handleDecreaseQuantity}
       >
         <Button.Text>
@@ -76,7 +79,7 @@ const QuantityStepper = ({
             'rounded-none w-24 text-center',
             size === 'sm' ? 'w-16' : 'w-24',
           )}
-          accessibilityLabel="Cantidad"
+          accessibilityLabel={quantity}
           isFieldDirty
           error={value === ''}
           value={value}
@@ -91,7 +94,7 @@ const QuantityStepper = ({
         icon={rounded}
         rounded={rounded}
         className={cn(buttonClassName)}
-        accessibilityLabel="Aumentar cantidad"
+        accessibilityLabel={increaseQuantity}
         onPress={handleIncreaseQuantity}
       >
         <Button.Text>

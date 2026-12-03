@@ -307,20 +307,20 @@ reemplazar su apariencia.
 
 Fuente: [Editable.tsx](../editable/Editable.tsx).
 
-| Prop              | Contrato                                                         |
-| ----------------- | ---------------------------------------------------------------- |
-| `label`           | ReactNode obligatorio; es lo que se muestra fuera de edicion.    |
-| `value`           | String o numero opcional, convertido a texto inicial.            |
-| `onSave(value)`   | Obligatorio; recibe string.                                      |
-| `required`        | `false`; valida texto no vacio usando trim.                      |
-| `validate(value)` | Retorna mensaje string o void; con error bloquea Guardar.        |
-| `type`            | `'text'` por defecto; se pasa al `Input` de edicion.             |
-| `placeholder`     | `'Escribe un valor...'` por defecto; al campo solo si es string. |
+| Prop              | Contrato                                                                                                      |
+| ----------------- | ------------------------------------------------------------------------------------------------------------- |
+| `label`           | ReactNode obligatorio; es lo que se muestra fuera de edicion.                                                 |
+| `value`           | String o numero opcional, convertido a texto inicial.                                                         |
+| `onSave(value)`   | Obligatorio; recibe string.                                                                                   |
+| `required`        | `false`; valida texto no vacio usando trim.                                                                   |
+| `validate(value)` | Retorna mensaje string o void; con error bloquea Guardar.                                                     |
+| `type`            | `'text'` por defecto; se pasa al `Input` de edicion.                                                          |
+| `placeholder`     | `enterValue` de [`useElementariaLang`](../README.md#textos-e-idioma) por defecto; al campo solo si es string. |
 
 Muestra `label || placeholder` junto al lapiz; no representa automaticamente
 `value` como etiqueta. Al pulsar el boton entra a edicion con un campo
 nombrado por `label` y los botones "Guardar" y "Cancelar". Enter guarda si no hay error; Escape cancela.
-La validacion requerida muestra `'Este campo es obligatorio'`.
+La validacion requerida muestra el texto `requiredField` de [`useElementariaLang`](../README.md#textos-e-idioma).
 
 La validacion corre al entrar a edicion, al cambiar el texto y de nuevo al
 guardar: con `required` y valor inicial vacio el error aparece al abrir el
@@ -382,16 +382,16 @@ Fuente: [Base64FileInput.tsx](../base64-file-input/Base64FileInput.tsx).
 Usa `expo-document-picker` y `expo-file-system`; funciona en web, iOS y
 Android. No requiere `type="file"` ni expone un evento DOM.
 
-| Prop                                | Default / contrato                                                                                                                                        |
-| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`                              | Opcional; se incluye en el objeto emitido.                                                                                                                |
-| `accept`                            | Extension (`.cer`) o MIME (`application/pdf`); las extensiones se validan despues de elegir en nativo.                                                    |
-| `multiple`                          | `false`; con `true`, `onChange` recibe un arreglo.                                                                                                        |
-| `label`, `help`, `children`, `icon` | Contenido visual del selector.                                                                                                                            |
-| `value`                             | `{ filename }` para mostrar el nombre seleccionado y el boton "Eliminar archivo <filename>", que limpia sin abrir el selector.                            |
-| `showFileName`                      | `true`; controla la presentacion del nombre.                                                                                                              |
-| `onChange(value)`                   | Entrega `{ name?, filename, value: { size, type, name, content } }`; limpiar envia `null` o `[]` si `multiple`. `content` es Base64 sin prefijo Data URL. |
-| `onError(error)`                    | Opcional; recibe errores al elegir, validar o leer el archivo.                                                                                            |
+| Prop                                | Default / contrato                                                                                                                                                                            |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`                              | Opcional; se incluye en el objeto emitido.                                                                                                                                                    |
+| `accept`                            | Extension (`.cer`) o MIME (`application/pdf`); las extensiones se validan despues de elegir en nativo.                                                                                        |
+| `multiple`                          | `false`; con `true`, `onChange` recibe un arreglo.                                                                                                                                            |
+| `label`, `help`, `children`, `icon` | Contenido visual del selector.                                                                                                                                                                |
+| `value`                             | `{ filename }` para mostrar el nombre seleccionado y el boton con el nombre `removeFile(filename)` de [`useElementariaLang`](../README.md#textos-e-idioma), que limpia sin abrir el selector. |
+| `showFileName`                      | `true`; controla la presentacion del nombre.                                                                                                                                                  |
+| `onChange(value)`                   | Entrega `{ name?, filename, value: { size, type, name, content } }`; limpiar envia `null` o `[]` si `multiple`. `content` es Base64 sin prefijo Data URL.                                     |
+| `onError(error)`                    | Opcional; recibe errores al elegir, validar o leer el archivo.                                                                                                                                |
 
 Web usa el Base64 del selector y nativo lee la URI mediante FileSystem.
 El componente no sube ni persiste archivos. Mantener el contenido fuera de
@@ -412,7 +412,7 @@ para nativo usar [`Input type="file"`](#archivos-con-input-typefile) o
 | `onDelete(index, file?)` | Opcional; si existe, el consumidor actualiza `files`.                                                |
 | `showSelectedFilesList`  | `true`; muestra `UploadFileList`.                                                                    |
 | `hideOnSelectFiles`      | `false`; tiene una discrepancia de render descrita abajo.                                            |
-| `label`                  | `'Haz click para subir archivos'`.                                                                   |
+| `label`                  | `clickToUpload` de [`useElementariaLang`](../README.md#textos-e-idioma).                             |
 | `containerClassName`     | Clases combinadas con `p-4 gap-4`.                                                                   |
 | Resto de props           | Se pasan al input oculto; por ejemplo `multiple` y `accept`. No acepta `className` ni `style`.       |
 

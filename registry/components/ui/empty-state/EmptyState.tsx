@@ -39,7 +39,7 @@ const EmptyState = ({
       />
 
       <VStack className="items-center gap-2">
-        {!!title && <Text className="font-bold text-xl">{title}</Text>}
+        {!!title && <Text className="font-medium text-lg">{title}</Text>}
 
         <VStack>
           {lines.map((line, index) => (

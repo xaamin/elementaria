@@ -52,7 +52,7 @@ const makeSize = (
   return classSize;
 };
 
-const Col = (props: ColProps) => {
+export const Col = (props: ColProps) => {
   const { children, className = '', xs, sm, md, lg, xl, xl2 } = props;
 
   const xsSize = makeSize('', xs, '12');
@@ -286,5 +286,3 @@ const Col = (props: ColProps) => {
     </GridItem>
   );
 };
-
-export default Col;

@@ -443,7 +443,7 @@ con su trigger antes de interactuar con su contenido.
 
 `size` de la raiz no se ignora: se comparte por contexto y fija el tamano de
 `Accordion.Title` (sm `text-sm`, md `text-base`, lg `text-lg`, siempre en
-negrita); el `size` del propio titulo no tiene efecto. `variant` (`filled` por
+peso medio); el `size` del propio titulo no tiene efecto. `variant` (`filled` por
 defecto, o `unfilled`) se comparte igual y conserva el fondo de v3: con
 `filled` la raiz agrega `bg-white shadow-hard-2` y los items
 `bg-background-0`; con `unfilled` los items son transparentes. El `variant`

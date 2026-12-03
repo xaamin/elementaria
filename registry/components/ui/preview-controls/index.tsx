@@ -1,6 +1,7 @@
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 
+import { useElementariaLang } from '@/components/hooks/useElementariaLang';
 import { Button } from '@/components/ui/button';
 import { HStack } from '@/components/ui/hstack';
 import { Text } from '@/components/ui/text';
@@ -18,6 +19,8 @@ const PreviewControls = ({
   showCounter = true,
   onIndexChange,
 }: PreviewControlsProps) => {
+  const { previous, next } = useElementariaLang();
+
   const [index, setIndex] = useState(0);
 
   const hasNextFile = count > 0 && index < count - 1;
@@ -71,7 +74,7 @@ const PreviewControls = ({
             disabled={index === 0}
             icon
             rounded
-            accessibilityLabel="Anterior"
+            accessibilityLabel={previous}
             onPress={handlePrev}
           >
             <ChevronLeftIcon />
@@ -82,7 +85,7 @@ const PreviewControls = ({
             icon
             rounded
             disabled={!hasNextFile}
-            accessibilityLabel="Siguiente"
+            accessibilityLabel={next}
             onPress={handleNext}
           >
             <ChevronRightIcon />

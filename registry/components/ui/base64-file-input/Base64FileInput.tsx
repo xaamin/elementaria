@@ -5,6 +5,7 @@ import type { ComponentType, ReactNode } from 'react';
 import { useState } from 'react';
 import { Platform } from 'react-native';
 
+import { useElementariaLang } from '@/components/hooks/useElementariaLang';
 import { Box } from '@/components/ui/box';
 import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
@@ -91,6 +92,8 @@ function matchesAccept(
 }
 
 function Base64FileInput(props: Base64FileInputProps) {
+  const { fileRejected, fileReadError, removeFile } = useElementariaLang();
+
   const {
     name,
     accept,
@@ -127,9 +130,7 @@ function Base64FileInput(props: Base64FileInputProps) {
       );
 
       if (rejectedAsset) {
-        const error = new Error(
-          `El archivo ${rejectedAsset.name} no coincide con los formatos aceptados.`,
-        );
+        const error = new Error(fileRejected(rejectedAsset.name));
         setSelectionError(error.message);
         onError?.(error);
         return;
@@ -158,7 +159,7 @@ function Base64FileInput(props: Base64FileInputProps) {
     } catch (error) {
       const normalizedError =
         error instanceof Error ? error : new Error(String(error));
-      setSelectionError('No se pudo seleccionar o leer el archivo.');
+      setSelectionError(fileReadError);
       onError?.(normalizedError);
     }
   }
@@ -215,7 +216,7 @@ function Base64FileInput(props: Base64FileInputProps) {
         {!!filename && (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={`Eliminar archivo ${filename}`}
+            accessibilityLabel={removeFile(filename)}
             onPress={handleClear}
             className="p-2"
           >

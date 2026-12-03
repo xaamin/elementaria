@@ -7,6 +7,5 @@ import { withFrozenProps } from '../primitive';
 
 export type DropdownDividerProps = ComponentProps<typeof View>;
 
-const DropdownDivider = withFrozenProps<DropdownDividerProps>(MenuSeparator);
-
-export default DropdownDivider;
+export const DropdownDivider =
+  withFrozenProps<DropdownDividerProps>(MenuSeparator);

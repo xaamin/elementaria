@@ -10,6 +10,7 @@ import type {
 } from 'react-native';
 
 import { cn } from '@/components/cn';
+import { useElementariaLang } from '@/components/hooks/useElementariaLang';
 
 import type { InputRef } from '../form';
 import { Input } from '../form/Input';
@@ -67,6 +68,9 @@ function defaultRenderItem<Item>({ item }: ListRenderItemInfo<Item>) {
 }
 
 const Autocomplete = <Item = unknown,>(props: AutocompleteInputProps<Item>) => {
+  const { search, loadingResults, noResults, loadResultsError, retry } =
+    useElementariaLang();
+
   const {
     containerStyle,
     hideResults,
@@ -297,7 +301,7 @@ const Autocomplete = <Item = unknown,>(props: AutocompleteInputProps<Item>) => {
 
   const inputProps: TextInputProps & { ref?: Ref<InputRef> } = {
     ...textInputProps,
-    placeholder: textInputProps.placeholder ?? 'Buscar o escanear artículo',
+    placeholder: textInputProps.placeholder ?? search,
     value: query,
     onChangeText: handleChangeText,
     onKeyPress: handleKeyPress,
@@ -404,11 +408,9 @@ const Autocomplete = <Item = unknown,>(props: AutocompleteInputProps<Item>) => {
               </Pressable>
             )}
           />
-          {loading && (
-            <ActivityIndicator accessibilityLabel="Cargando resultados" />
-          )}
+          {loading && <ActivityIndicator accessibilityLabel={loadingResults} />}
           {!loading && !error && data.length === 0 && (
-            <Text className="p-3 text-typography-500">Sin resultados</Text>
+            <Text className="p-3 text-typography-500">{noResults}</Text>
           )}
           {error && (
             <View className="p-3">
@@ -416,13 +418,13 @@ const Autocomplete = <Item = unknown,>(props: AutocompleteInputProps<Item>) => {
                 accessibilityRole="alert"
                 className="text-error-600"
               >
-                No se pudieron cargar los resultados.
+                {loadResultsError}
               </Text>
               <Pressable
                 accessibilityRole="button"
                 onPress={() => void loadPage(request.current.page + 1)}
               >
-                <Text className="text-primary-600">Reintentar</Text>
+                <Text className="text-primary-600">{retry}</Text>
               </Pressable>
             </View>
           )}

@@ -1,6 +1,7 @@
 import { Fragment, useCallback, useState } from 'react';
 import { useWindowDimensions } from 'react-native';
 
+import { useElementariaLang } from '@/components/hooks/useElementariaLang';
 import { Box } from '@/components/ui/box';
 import { Button } from '@/components/ui/button';
 import { HStack } from '@/components/ui/hstack';
@@ -30,14 +31,16 @@ export function Stepper({
   orientation = 'horizontal',
   allowStepSelect = true,
   showControls = true,
-  nextLabel = 'Next',
-  previousLabel = 'Previous',
-  completeLabel = 'Complete',
+  nextLabel,
+  previousLabel,
+  completeLabel,
   hideDescriptions = false,
   mobileIndicator = 'circles',
   labelPlacement = 'bottom',
   className,
 }: StepperProps) {
+  const texts = useElementariaLang();
+
   const { width } = useWindowDimensions();
 
   const isControlled = controlledActiveStep !== undefined;
@@ -163,7 +166,7 @@ export function Stepper({
           selected: isActive,
           disabled: isStepDisabled,
         }}
-        accessibilityLabel={`Paso ${index + 1}: ${step.title}`}
+        accessibilityLabel={texts.step(index + 1, step.title)}
       >
         <Box
           className={`
@@ -175,7 +178,7 @@ export function Stepper({
         >
           <Text
             className={`
-              font-semibold
+              font-medium
               ${compact ? 'text-xs' : 'text-sm'}
               ${numberClass}
               ${isDisabled ? 'opacity-40' : ''}
@@ -211,7 +214,7 @@ export function Stepper({
       >
         <Text
           className={`
-            text-sm font-semibold
+            text-sm font-medium
             ${centered ? 'text-center' : ''}
             ${titleClass}
           `}
@@ -238,7 +241,7 @@ export function Stepper({
       className="items-start"
       space="xs"
     >
-      <Text className="text-lg font-semibold text-typography-900">
+      <Text className="text-lg font-medium text-typography-900">
         {currentStep.title}
       </Text>
 
@@ -436,7 +439,7 @@ export function Stepper({
             disabled={activeStep === 0 || loading}
             onPress={handlePrevious}
           >
-            {previousLabel}
+            {previousLabel ?? texts.previous}
           </Button>
 
           <Button
@@ -446,7 +449,9 @@ export function Stepper({
             disabled={loading}
             onPress={handleNext}
           >
-            {isLastStep ? completeLabel : nextLabel}
+            {isLastStep
+              ? (completeLabel ?? texts.complete)
+              : (nextLabel ?? texts.next)}
           </Button>
         </HStack>
       )}

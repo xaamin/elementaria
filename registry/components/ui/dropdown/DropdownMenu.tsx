@@ -19,10 +19,8 @@ export interface DropdownMenuProps {
   className?: string;
 }
 
-const DropdownMenu = (props: PropsWithChildren<DropdownMenuProps>) => {
+export const DropdownMenu = (props: PropsWithChildren<DropdownMenuProps>) => {
   const { children } = props;
 
   return <>{children}</>;
 };
-
-export default DropdownMenu;

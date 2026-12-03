@@ -58,6 +58,30 @@ y para `init`: `--components <dir>`, `--alias <alias>`, `--css <archivo>`.
 
 `init` comprueba estos puntos y avisa; no modifica configuraciones ajenas.
 
+## Textos e idioma
+
+Los componentes traen en inglés el texto que muestran o anuncian por su cuenta
+(valores por defecto de botones y `placeholder`, nombres accesibles, errores) y
+el locale de las fechas (`en-US`). No dependen de ninguna librería de idiomas:
+pasa los tuyos con `setElementariaLang` al iniciar la app y cada vez que cambie
+su idioma. Los que no pases siguen en inglés, y las props de cada componente
+(`placeholder`, `cancelText`...) tienen prioridad.
+
+```ts
+import { setElementariaLang } from '@/components/lib/elementariaLang';
+
+setElementariaLang({
+  locale: 'es-MX',
+  cancel: 'Cancelar',
+  confirm: 'Confirmar',
+  removeFile: (name) => `Eliminar ${name}`,
+});
+```
+
+La lista completa está en el tipo `ElementariaTexts`; los textos con datos son
+funciones. Los componentes los leen con `useElementariaLang()` y se vuelven a
+pintar cuando cambian.
+
 ## Estructura del registro
 
 ```

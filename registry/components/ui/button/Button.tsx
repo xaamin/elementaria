@@ -335,7 +335,7 @@ const ButtonIcon = forwardRef<Svg, Omit<ButtonIconProps, 'ref'>>(
   },
 );
 
-const Button = (props: ButtonProps) => {
+const ButtonBase = (props: ButtonProps) => {
   const {
     indeterminate,
     disabled,
@@ -468,7 +468,7 @@ const Button = (props: ButtonProps) => {
   );
 };
 
-export default Object.assign(Button, {
+export const Button = Object.assign(ButtonBase, {
   Text: ButtonText,
   Icon: ButtonIcon,
 });

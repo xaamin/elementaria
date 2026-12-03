@@ -16,8 +16,6 @@ export interface DropdownItemProps {
   closeOnSelect?: boolean;
 }
 
-const DropdownItem = (props: PropsWithChildren<DropdownItemProps>) => {
+export const DropdownItem = (props: PropsWithChildren<DropdownItemProps>) => {
   return <MenuItem {...props} />;
 };
-
-export default DropdownItem;

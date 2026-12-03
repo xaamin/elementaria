@@ -4,8 +4,8 @@ import { cn } from '@/components/cn';
 import { Grid as ZGrid } from '@/components/z/grid';
 
 import { withDomViewProps } from '../dom-view-props';
-import Col from './Col';
-import Row from './Row';
+import { Col } from './Col';
+import { Row } from './Row';
 import type { GridPrimitiveElement, GridPrimitiveProps } from './types';
 
 const TheGrid = withDomViewProps(
@@ -18,28 +18,29 @@ export interface GridProps extends GridPrimitiveProps {
   className?: string;
 }
 
-const Grid: React.FC<GridProps> = forwardRef<GridPrimitiveElement, GridProps>(
-  (props, ref) => {
-    const { children, gap = 2, className, ...rest } = props;
+const GridBase: React.FC<GridProps> = forwardRef<
+  GridPrimitiveElement,
+  GridProps
+>((props, ref) => {
+  const { children, gap = 2, className, ...rest } = props;
 
-    return (
-      <TheGrid
-        _extra={{
-          className: 'grid-cols-12',
-        }}
-        {...rest}
-        className={cn(`gap-${gap}`, className)}
-        ref={ref}
-      >
-        {children}
-      </TheGrid>
-    );
-  },
-);
+  return (
+    <TheGrid
+      _extra={{
+        className: 'grid-cols-12',
+      }}
+      {...rest}
+      className={cn(`gap-${gap}`, className)}
+      ref={ref}
+    >
+      {children}
+    </TheGrid>
+  );
+});
 
-Grid.displayName = 'Grid';
+GridBase.displayName = 'Grid';
 
-export default Object.assign(Grid, {
+export const Grid = Object.assign(GridBase, {
   Row: Row,
   Col: Col,
 });

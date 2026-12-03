@@ -46,6 +46,42 @@ bloqueo: no usarla como unica defensa frente al doble envio.
 `focusable=false` y `aria-label="loading"`; personalizar el nombre accesible
 cuando corresponda. No confundir sus sizes con `sm`/`md` de otros controles.
 
+## Progress
+
+Fuente: [Progress.tsx](../progress/Progress.tsx) ->
+[z/progress](../../z/progress/index.tsx).
+
+Barra de progreso determinada sobre `View`. `value` (entre `min`, por defecto
+`0`, y `max`, por defecto `100`) se convierte en porcentaje redondeado entre 0
+y 100; `size` (`sm`, `md`, `lg`) fija el grosor y `orientation` puede ser
+`vertical`, con el padre de altura definida.
+
+| Prop                   | Contrato                                                                                    |
+| ---------------------- | ------------------------------------------------------------------------------------------- |
+| `children`             | Un texto se muestra sobre la barra y la nombra; otro nodo reemplaza el relleno por defecto. |
+| `filledTrackClassName` | Clases del relleno por defecto (`bg-primary`), como `bg-error-500`.                         |
+| `className`            | Clases de la pista (`bg-primary/20`).                                                       |
+| `containerClassName`   | Clases de la columna de etiqueta y barra; solo con un texto en `children`.                  |
+
+```tsx
+import { Progress } from '@/components/ui/progress';
+
+<Progress value={94}>Crédito del periodo</Progress>;
+
+<Progress
+  value={8}
+  aria-label="Respuestas por día"
+>
+  <Progress.FilledTrack className="bg-error-500" />
+</Progress>;
+```
+
+Se anuncia como `progressbar` con su valor en porcentaje. El nombre accesible
+es `aria-label`, `accessibilityLabel` o el texto de `children`; sin texto
+visible, declarar `aria-label`. La primitiva usa `tabIndex={1}`; el adaptador
+lo reemplaza por `-1` para que no entre al orden de tabulacion. Para esperas
+sin valor conocido usar `Spinner`.
+
 ## EmptyState
 
 Fuente: [EmptyState.tsx](../empty-state/EmptyState.tsx).
@@ -90,7 +126,7 @@ Fuente: [Alert.tsx](../alert/Alert.tsx).
 | `light`, `dark`          | Superficies fijas `fixed-light`/`fixed-dark`, que no se invierten en modo oscuro; `dark` tambien colorea el titulo. Con `outline` usan texto `typography-600`/`typography-900`.                                                                                                                                                                                                                                                                                        |
 | `className`              | Se combina con clases calculadas y `mb-3` mediante `twMerge`.                                                                                                                                                                                                                                                                                                                                                                                                          |
 | `outline`                | Reemplaza el fondo de color por `bg-background-0` y conserva el color de la variante en el borde (paso `-500`, que supera 3:1 sobre la superficie) y en el texto (paso `-600`, como en el outline de Button, porque los pasos oscuros son casi negros sobre la superficie). `light` usa borde `outline-500` y texto `typography-600`; `neutral`, borde `outline-600` y texto `typography-800`, y `dark`, borde `background-800`. Sin ella el borde usa el paso `-300`. |
-| `dismissible`, `onClose` | Con `dismissible` agrega un boton de cierre con icono (`Cerrar alerta`) que llama `onClose(event)`. No oculta la alerta: el consumidor pone `show` en `false`.                                                                                                                                                                                                                                                                                                         |
+| `dismissible`, `onClose` | Con `dismissible` agrega un boton de cierre con icono (`closeAlert` de [`useElementariaLang`](../README.md#textos-e-idioma)) que llama `onClose(event)`. No oculta la alerta: el consumidor pone `show` en `false`.                                                                                                                                                                                                                                                    |
 | `onLayout`               | Se reenvia a la raiz de la alerta; reporta su posicion y tamano, por ejemplo para desplazar el contenido hasta ella.                                                                                                                                                                                                                                                                                                                                                   |
 
 Miembros: `Alert.Heading`, basado en `Heading` (`size="md"`) con `mb-2`, que
@@ -298,9 +334,8 @@ Siempre compone backdrop y content. La raiz usa
 `className="relative flex flex-1"`. Miembros:
 `AlertDialog.Header`, `.Body`, `.Footer`, `.Close`. Body combina `py-4` con
 sus clases.
-La implementacion tambien exporta `Header`, `Body`, `Footer` y una funcion
-nombrada `AlertDialog`; no confundir ese import directo con la version
-compuesta default que reexporta el barrel.
+La implementacion tambien exporta `Header`, `Body` y `Footer` por separado;
+`AlertDialog` es siempre la version compuesta que reexporta el barrel.
 
 ```tsx
 import { AlertDialog } from '@/components/ui/alert-dialog';

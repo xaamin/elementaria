@@ -8,6 +8,7 @@ import React, {
 import type { ViewProps } from 'react-native';
 import { twMerge } from 'tailwind-merge';
 
+import { useElementariaLang } from '@/components/hooks/useElementariaLang';
 import { AlertText, Alert as TheAlert } from '@/components/z/alert';
 
 import { Heading } from '../heading';
@@ -108,7 +109,9 @@ const SOLID_SHAPE_CLASSES = 'border';
 
 const OUTLINE_SHAPE_CLASSES = 'border bg-background-0';
 
-const Alert = (props: AlertProps) => {
+const AlertBase = (props: AlertProps) => {
+  const { closeAlert } = useElementariaLang();
+
   const {
     variant = 'neutral',
     children,
@@ -202,7 +205,7 @@ const Alert = (props: AlertProps) => {
       {dismissible === true && (
         <Pressable
           role="button"
-          accessibilityLabel="Cerrar alerta"
+          accessibilityLabel={closeAlert}
           hitSlop={8}
           className="m-2 rounded p-2"
           onPress={(event) => onClose && onClose(event)}
@@ -218,10 +221,10 @@ const Alert = (props: AlertProps) => {
   );
 };
 
-export default Object.assign(Alert, {
+export const Alert = Object.assign(AlertBase, {
   Title: AlertHeading,
   Heading: AlertHeading,
   Description: AlertDescription,
 });
 
-export { Alert, AlertDescription, AlertHeading };
+export { AlertDescription, AlertHeading };

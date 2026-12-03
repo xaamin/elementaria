@@ -4,6 +4,7 @@ import type { TextInputBlurEvent } from 'react-native';
 import { Platform } from 'react-native';
 
 import { cn } from '@/components/cn';
+import { useElementariaLang } from '@/components/hooks/useElementariaLang';
 import {
   FormControl,
   FormControlLabel,
@@ -43,11 +44,13 @@ const FixedAutocomplete = ({
   value: initialValue = '',
   onValueChange,
   suggestions = [],
-  placeholder = 'Type to search...',
+  placeholder,
   maxSuggestions = 5,
   disabled = false,
   required = false,
 }: FixedAutocompleteProps) => {
+  const { clear, typeToSearch, noResults } = useElementariaLang();
+
   const [value, setValue] = useState(initialValue);
   const [dimensions, setDimensions] = useState({
     width: 0,
@@ -197,7 +200,7 @@ const FixedAutocomplete = ({
             onFocus={() => setIsOpen(true)}
             onBlur={handleBlur}
             onKeyPress={handleKeyPress}
-            placeholder={placeholder}
+            placeholder={placeholder ?? typeToSearch}
             aria-label={label}
             className="pl-10"
           />
@@ -209,7 +212,7 @@ const FixedAutocomplete = ({
               <Pressable
                 onPress={handleClear}
                 accessibilityRole="button"
-                accessibilityLabel="Limpiar"
+                accessibilityLabel={clear}
               >
                 <InputIcon
                   as={X}
@@ -310,7 +313,7 @@ const FixedAutocomplete = ({
               {showNoResults && (
                 <Box className="bg-background-0 border border-outline-300 rounded-md px-4 py-3">
                   <Text className="text-typography-500 text-base text-center">
-                    No results found
+                    {noResults}
                   </Text>
                 </Box>
               )}

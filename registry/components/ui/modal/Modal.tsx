@@ -10,6 +10,7 @@ import React, {
 import type { ScrollView, ScrollViewInstance, View } from 'react-native';
 
 import { cn } from '@/components/cn';
+import { useElementariaLang } from '@/components/hooks/useElementariaLang';
 import { useEscapeCloseGuard } from '@/components/hooks/useEscapeCloseGuard';
 import { useMounted } from '@/components/hooks/useMounted';
 import { CloseIcon, Icon } from '@/components/z/icon';
@@ -145,6 +146,8 @@ export type ModalHeaderProps = ModalSectionProps & {
 const ModalHeader = (props: ModalHeaderProps) => {
   const { closable, ...rest } = props;
 
+  const { close } = useElementariaLang();
+
   return (
     <ModalHeading {...rest}>
       {typeof props.children === 'string' && (
@@ -155,7 +158,7 @@ const ModalHeader = (props: ModalHeaderProps) => {
 
       {closable && (
         <Box className="z-10 flex flex-row justify-end">
-          <ModalCloseButton accessibilityLabel="Cerrar">
+          <ModalCloseButton accessibilityLabel={close}>
             <Icon
               as={CloseIcon}
               size="md"
@@ -224,5 +227,3 @@ const Modal = Object.assign(ModalBase, {
   Body: ModalBody,
   Footer: ModalActions,
 });
-
-export default Modal;

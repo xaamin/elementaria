@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react-native';
 import { Fragment, type ReactNode } from 'react';
 
 import { cn } from '@/components/cn';
+import { useElementariaLang } from '@/components/hooks/useElementariaLang';
 
 import {
   Table,
@@ -105,6 +106,8 @@ export type SimplePaginationLinksProps = {
 const TableHeading = <T extends object>(props: TableHeadingProps<T>) => {
   const { columns, selection, empty } = props;
 
+  const { selectAllRows } = useElementariaLang();
+
   const cells = [];
   const className = !isWeb ? 'w-32 z-10' : 'z-10';
 
@@ -118,8 +121,8 @@ const TableHeading = <T extends object>(props: TableHeadingProps<T>) => {
         {...(isWeb ? {} : { useRNView: true })}
       >
         <Checkbox
-          aria-label="Seleccionar todas las filas"
-          accessibilityLabel="Seleccionar todas las filas"
+          aria-label={selectAllRows}
+          accessibilityLabel={selectAllRows}
           isChecked={allSelected}
           isIndeterminate={partiallySelected}
           isDisabled={empty || disabled}
@@ -185,6 +188,8 @@ const stopSelectionPropagation = (event: { stopPropagation: () => void }) => {
 const TableRows = <T extends object & { [key: string]: any }>(
   props: TableRowsProps<T>,
 ) => {
+  const { selectRow } = useElementariaLang();
+
   const {
     columns,
     data,
@@ -213,8 +218,8 @@ const TableRows = <T extends object & { [key: string]: any }>(
             : { useRNView: true, onTouchEnd: stopSelectionPropagation })}
         >
           <Checkbox
-            aria-label={`Seleccionar fila ${index + 1}`}
-            accessibilityLabel={`Seleccionar fila ${index + 1}`}
+            aria-label={selectRow(index + 1)}
+            accessibilityLabel={selectRow(index + 1)}
             isChecked={selectedKeys.has(key)}
             isDisabled={disabled}
             onChange={(checked) => onToggleRow(item, index, checked)}
@@ -290,6 +295,8 @@ const TableContent = <T extends object>(props: TableContentProps<T>) => {
 const SimplePaginationLinks = (props: SimplePaginationLinksProps) => {
   const { perPage, currentPage, count, onPaginationChange } = props;
 
+  const { previousPage, nextPage, pageRange } = useElementariaLang();
+
   const hasNextPage = count > 0 && count >= perPage;
 
   const prev = () => {
@@ -315,22 +322,20 @@ const SimplePaginationLinks = (props: SimplePaginationLinksProps) => {
         variant="light"
         className="p-3"
         disabled={currentPage === 1}
-        accessibilityLabel="Página anterior"
+        accessibilityLabel={previousPage}
         onPress={prev}
       >
         <ChevronLeft />
       </Button>
       <VStack className="px-3 justify-center">
-        <Text>
-          {display} de {total}
-        </Text>
+        <Text>{pageRange(display, total)}</Text>
       </VStack>
       <Button
         size="md"
         variant="light"
         className="p-3"
         disabled={!hasNextPage}
-        accessibilityLabel="Página siguiente"
+        accessibilityLabel={nextPage}
         onPress={next}
       >
         <ChevronRight />

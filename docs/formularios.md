@@ -60,7 +60,7 @@ Es la composicion comun de `FormControl` de Gluestack, `Label`, hijos,
 | `isInvalid`                              | Fuerza invalidez aunque no haya mensaje.                    |
 | `isRequired`, `isDisabled`, `isReadOnly` | Estado del contenedor de formulario.                        |
 | `required`                               | Alias de `isRequired`; ambos se combinan.                   |
-| `helpText`                             | Se representa si es distinto de `undefined`.                |
+| `helpText`                               | Se representa si es distinto de `undefined`.                |
 | `size`                                   | Se transmite a la primitiva `FormControl`.                  |
 
 La expresion de invalidez es `!!error && isFieldDirty || isInvalid`.
@@ -120,7 +120,7 @@ el valor a numero ni debe eliminar ceros iniciales.
 | `inputClassName`                                            | Clase del borde/contenedor Input.                                                                                                                                             |
 | `className` y demas props de `InputField`                   | Se reenvian al campo, no al contenedor.                                                                                                                                       |
 | `variant`                                                   | Forma del borde del contenedor: `outline` (defecto, borde completo), `underlined` (solo borde inferior, sin esquinas ni padding horizontal) o `rounded` (esquinas completas). |
-| `helpText`                                                | Texto de ayuda de `InputWrapper`.                                                                                                                                             |
+| `helpText`                                                  | Texto de ayuda de `InputWrapper`.                                                                                                                                             |
 | `children`                                                  | Slot adicional dentro de Input, despues del campo.                                                                                                                            |
 
 ### Tipos de Input
@@ -189,9 +189,9 @@ Usa `value` y `onChangeText` con un dia ISO `AAAA-MM-DD`. Web presenta un
 calendario identico a iOS y Android: una unica implementacion compartida con
 `@marceloterreiro/flash-calendar`, sin controles de fecha del navegador ni de
 SwiftUI. El campo abre un modal con el mes seleccionado (o el actual si esta
-vacio o es invalido), navegacion mensual y calendario en espanol, con semanas
+vacio o es invalido), navegacion mensual y calendario en el locale de [`useElementariaLang`](../README.md#textos-e-idioma) (`en-US` por defecto), con semanas
 desde el lunes y tema claro/oscuro de NativeWind. Con `allowYearNavigation`
-(desactivado por defecto) el titulo del mes («Cambiar mes y año») abre una
+(desactivado por defecto) el titulo del mes (`changeMonthAndYear`) abre una
 cuadricula de 12 años (las flechas paginan de 12 en 12); elegir un año muestra
 sus meses (las flechas cambian de año) y elegir un mes vuelve a los dias. Cada
 apertura empieza en la vista de dias.
@@ -519,7 +519,7 @@ Admite `label`, `helpText`, estados de validacion y `containerClassName`;
 | `accept`                               | Lista separada por comas de MIME (`application/pdf`), comodines (`image/*`, `*/*`) o extensiones (`.xml`).               |
 | `onError`                              | Recibe el `Error` de una seleccion fallida o rechazada; el mensaje tambien se muestra bajo el campo y lo marca invalido. |
 | `multiple`                             | `false` por defecto.                                                                                                     |
-| `placeholder`                          | `'Seleccionar archivo'` por defecto; se muestra mientras no hay archivos.                                                |
+| `placeholder`                          | `selectFile` de [`useElementariaLang`](../README.md#textos-e-idioma) por defecto; se muestra mientras no hay archivos.   |
 | `label`                                | Si es texto, nombra la zona pulsable; si no, la nombra `placeholder`.                                                    |
 | `disabled`, `isDisabled`, `isReadOnly` | Bloquean el selector. `disabled` e `isDisabled` tambien deshabilitan el wrapper; `isReadOnly` se pasa como solo lectura. |
 | `required`, `isRequired`               | Se combinan como obligatoriedad del wrapper.                                                                             |

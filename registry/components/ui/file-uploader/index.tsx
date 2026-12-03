@@ -3,6 +3,7 @@ import type { ChangeEvent, ComponentPropsWithoutRef, ReactNode } from 'react';
 import { useRef } from 'react';
 
 import { cn } from '@/components/cn';
+import { useElementariaLang } from '@/components/hooks/useElementariaLang';
 import { Box } from '@/components/ui/box';
 import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
@@ -26,7 +27,7 @@ export interface FileUploaderProps extends Omit<
 
 const FileUploader = ({
   showSelectedFilesList = true,
-  label = 'Haz click para subir archivos',
+  label: labelProp,
   containerClassName,
   files,
   hideOnSelectFiles = false,
@@ -34,9 +35,12 @@ const FileUploader = ({
   onDelete,
   ...rest
 }: FileUploaderProps) => {
+  const { clickToUpload, selectFiles } = useElementariaLang();
+
+  const label = labelProp ?? clickToUpload;
+
   const hiddenFileInput = useRef<HTMLInputElement | null>(null);
-  const accessibleName =
-    typeof label === 'string' ? label : 'Seleccionar archivos';
+  const accessibleName = typeof label === 'string' ? label : selectFiles;
 
   const handlePress = () => {
     hiddenFileInput.current?.click();

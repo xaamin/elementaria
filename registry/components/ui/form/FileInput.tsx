@@ -5,6 +5,7 @@ import { useRef, useState } from 'react';
 import { Platform } from 'react-native';
 
 import { cn } from '@/components/cn';
+import { useElementariaLang } from '@/components/hooks/useElementariaLang';
 import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
 
@@ -24,6 +25,8 @@ export type FileInputProps = InputWrapperProps & {
 };
 
 const FileInput = (props: FileInputProps) => {
+  const { selectFile, fileRejected } = useElementariaLang();
+
   const {
     children,
     label,
@@ -41,7 +44,7 @@ const FileInput = (props: FileInputProps) => {
     accept,
     multiple = false,
     className,
-    placeholder = 'Seleccionar archivo',
+    placeholder = selectFile,
     onChange,
     onError,
   } = props;
@@ -109,9 +112,7 @@ const FileInput = (props: FileInputProps) => {
       );
 
       if (rejected) {
-        throw new Error(
-          `El archivo ${rejected.name} no coincide con los formatos aceptados.`,
-        );
+        throw new Error(fileRejected(rejected.name));
       }
 
       setFiles(selection.assets);

@@ -16,11 +16,11 @@ import {
 } from '@/components/z/menu';
 
 import { Button } from '../button';
-import DropdownDivider from './DropdownDivider';
-import DropdownItem from './DropdownItem';
+import { DropdownDivider } from './DropdownDivider';
+import { DropdownItem } from './DropdownItem';
 import type { DropdownItemProps } from './DropdownItem';
-import DropdownMenu from './DropdownMenu';
-import DropdownToggle from './DropdownToggle';
+import { DropdownMenu } from './DropdownMenu';
+import { DropdownToggle } from './DropdownToggle';
 import { MenuLayer } from './MenuLayer';
 import type { FocusFirstItem } from './MenuLayer';
 
@@ -218,11 +218,9 @@ const DropdownBase = (props: DropdownProps) => {
 
 export { DropdownDivider, DropdownItem, DropdownMenu, DropdownToggle };
 
-const Dropdown = Object.assign(DropdownBase, {
+export const Dropdown = Object.assign(DropdownBase, {
   Toggle: DropdownToggle,
   Menu: DropdownMenu,
   Item: DropdownItem,
   Divider: DropdownDivider,
 });
-
-export default Dropdown;

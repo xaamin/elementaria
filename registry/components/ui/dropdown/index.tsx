@@ -1,4 +1,4 @@
-export { default as Dropdown } from './Dropdown';
+export { Dropdown } from './Dropdown';
 export type { DropdownProps } from './Dropdown';
 export type { DropdownItemProps } from './DropdownItem';
 export type { DropdownMenuProps } from './DropdownMenu';

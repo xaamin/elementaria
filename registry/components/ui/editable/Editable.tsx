@@ -1,6 +1,8 @@
 import { Check, PencilIcon, X } from 'lucide-react-native';
 import { ReactNode, useState } from 'react';
 
+import { useElementariaLang } from '@/components/hooks/useElementariaLang';
+
 import { Button } from '../button';
 import type { InputTextProps } from '../form';
 import { Input } from '../form';
@@ -26,9 +28,13 @@ const Editable = ({
   validate,
   required = false,
   type = 'text',
-  placeholder = 'Escribe un valor...',
+  placeholder: placeholderProp,
   ...inputProps
 }: EditableProps) => {
+  const { enterValue, requiredField, save, cancel } = useElementariaLang();
+
+  const placeholder = placeholderProp ?? enterValue;
+
   const [isEditing, setIsEditing] = useState(false);
   const [value, setValue] = useState<string>(`${initialValue ?? ''}`);
   const [error, setError] = useState('');
@@ -40,7 +46,7 @@ const Editable = ({
 
   const validateField = (value: string) => {
     if (required && !value.trim()) {
-      return 'Este campo es obligatorio';
+      return requiredField;
     }
 
     if (validate) {
@@ -113,7 +119,7 @@ const Editable = ({
             <Button
               variant="primary"
               disabled={!!error}
-              accessibilityLabel="Guardar"
+              accessibilityLabel={save}
               onPress={handleSave}
             >
               <Check
@@ -123,7 +129,7 @@ const Editable = ({
             </Button>
             <Button
               variant="secondary"
-              accessibilityLabel="Cancelar"
+              accessibilityLabel={cancel}
               onPress={handleCancel}
             >
               <X size={16} />

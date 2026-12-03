@@ -15,7 +15,7 @@ export interface RowProps extends GridPrimitiveProps {
   className?: string;
 }
 
-const Row = (props: RowProps) => {
+export const Row = (props: RowProps) => {
   const { children, gap = 2, className, ...rest } = props;
 
   return (
@@ -32,5 +32,3 @@ const Row = (props: RowProps) => {
     </View>
   );
 };
-
-export default Row;

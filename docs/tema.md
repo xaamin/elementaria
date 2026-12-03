@@ -149,7 +149,7 @@ cambiar la apariencia:
   Alert usan el tintado, salvo `primary`, que usa el relleno (en Alert,
   tambien en el titulo). Button agrega los estados: oscurece un paso fondo,
   borde y texto al pasar el cursor y al pulsar. Todos los botones usan
-  `rounded-lg`. El texto de `Badge` va en negrita y, sin color, usa
+  `rounded-lg`. El texto de `Badge` va en peso medio y, sin color, usa
   `tertiary` (el acento); su borde solo se ve con `outline` (y en `light`).
 - Superficies fijas: las variantes `dark` y `light` de Button, Badge y Alert
   usan los colores `fixed-dark` y `fixed-light` (con `-hover`, `-active`,
