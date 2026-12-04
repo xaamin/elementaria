@@ -10,6 +10,7 @@ import { cn } from '@/components/cn';
 import { LinkText as TheLinkText, Link as TheLink } from '@/components/z/link';
 
 import { type TextVariantKeys, withFrozenProps } from '../primitive';
+import { TEXT_BODY } from '../typography';
 
 const Variants = [
   'primary',
@@ -58,7 +59,11 @@ const LinkText = forwardRef<
     <LinkTextPrimitive
       {...props}
       ref={ref}
-      className={cn(LINK_TEXT_CLASSES, className)}
+      className={cn(
+        LINK_TEXT_CLASSES,
+        props.size === undefined && TEXT_BODY,
+        className,
+      )}
     />
   );
 });

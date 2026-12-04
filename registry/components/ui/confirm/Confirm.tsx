@@ -7,6 +7,7 @@ import { ScrollView } from '@/components/ui/scroll-view';
 import { Text } from '@/components/ui/text';
 
 import { AlertDialog } from '../alert-dialog';
+import { TEXT_TITLE } from '../typography';
 
 export interface ConfirmProps {
   isOpen?: boolean;
@@ -39,7 +40,7 @@ const Confirm = ({
     >
       <AlertDialog.Header>
         <Heading
-          className="text-typography-950 font-medium"
+          className={`${TEXT_TITLE} text-typography-950 font-medium`}
           size="md"
         >
           {title}

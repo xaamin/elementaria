@@ -183,6 +183,20 @@
     --border: 209 213 214; /* --outline-200 */
     --input: 209 213 214; /* --outline-200 */
     --ring: 8 101 125; /* --indicator-primary */
+
+    /* Escala tipográfica de components/ui (components/ui/typography.ts). No
+       cambia con el modo. Un proyecto la ajusta redefiniendo estas variables
+       en su propio :root, fuera de este bloque. */
+    --text-body: 14px; /* contenido y controles: Text, campos, celdas, opciones */
+    --text-body-leading: 20px;
+    --text-label: 14px; /* etiquetas de campos y encabezados de tablas o acordeones */
+    --text-label-leading: 20px;
+    --text-caption: 12px; /* texto secundario */
+    --text-caption-leading: 16px;
+    --text-title: 18px; /* títulos de modales, avisos y estados vacíos */
+    --text-title-leading: 28px;
+    --text-heading: 20px; /* Heading sin size */
+    --text-heading-leading: 28px;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -854,6 +868,7 @@
   --font-weight-extrablack: 950;
 
   --text-2xs: 10px;
+  --text-2xs--line-height: 14px;
 
   --shadow-hard-1: -2px 2px 8px 0px rgba(38, 38, 38, 0.2);
   --shadow-hard-2: 0px 3px 10px 0px rgba(38, 38, 38, 0.2);

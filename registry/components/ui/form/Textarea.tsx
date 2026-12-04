@@ -9,6 +9,7 @@ import {
 
 import { accessibleName } from '../accessibility';
 import { withFrozenProps } from '../primitive';
+import { TEXT_BODY } from '../typography';
 import type { InputWrapperProps } from './InputWrapper';
 import { InputWrapper } from './InputWrapper';
 import { placeholderClassName } from './placeholder';
@@ -78,7 +79,11 @@ const Textarea = (props: TextareaProps) => {
       >
         <TextareaInput
           {...rest}
-          className={cn(placeholderClassName, rest.className)}
+          className={cn(
+            rest.size === undefined && TEXT_BODY,
+            placeholderClassName,
+            rest.className,
+          )}
           aria-label={accessibleName(rest, label)}
         />
       </TheTextarea>

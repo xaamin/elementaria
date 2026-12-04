@@ -208,7 +208,7 @@ function Base64FileInput(props: Base64FileInputProps) {
 
         {!filename &&
           !multiple &&
-          renderContent(placeholder, `text-md ${placeholderTextClassName}`)}
+          renderContent(placeholder, placeholderTextClassName)}
 
         {showFileName && filename && (
           <Text className="text-sm">{filename}</Text>
@@ -228,13 +228,13 @@ function Base64FileInput(props: Base64FileInputProps) {
         {isMultiple &&
           renderContent(
             `${value.length} archivos seleccionados`,
-            'text-md text-typography-500',
+            'text-typography-500',
           )}
       </HStack>
 
       {isMultiple &&
         value.map((file, index) =>
-          renderContent(file.filename, 'text-md text-typography-500', index),
+          renderContent(file.filename, 'text-typography-500', index),
         )}
       {selectionError && (
         <Text className="text-error-600">{selectionError}</Text>

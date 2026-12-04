@@ -18,6 +18,7 @@ import { Checkbox } from '../checkbox';
 import { HStack } from '../hstack';
 import { ScrollView } from '../scroll-view';
 import { Text } from '../text';
+import { TEXT_BODY, TEXT_LABEL } from '../typography';
 import { VStack } from '../vstack';
 
 export type DynamicProps = {
@@ -103,13 +104,20 @@ export type SimplePaginationLinksProps = {
   onPaginationChange: (pagination: PaginationChange) => void;
 };
 
+// The table primitive sets `text-[16px] leading-[22px] px-6 py-[14px]` and a
+// weight of its own on every cell: take the type scale and a denser padding.
+// The body cells also reset the weight, which nested texts inherit.
+const HEAD_CLASSES = `${TEXT_LABEL} px-4 py-2`;
+
+const DATA_CLASSES = `${TEXT_BODY} font-normal px-4 py-2`;
+
 const TableHeading = <T extends object>(props: TableHeadingProps<T>) => {
   const { columns, selection, empty } = props;
 
   const { selectAllRows } = useElementariaLang();
 
   const cells = [];
-  const className = !isWeb ? 'w-32 z-10' : 'z-10';
+  const className = cn(HEAD_CLASSES, !isWeb ? 'w-32 z-10' : 'z-10');
 
   if (selection) {
     const { allSelected, partiallySelected, disabled, onToggleAll } = selection;
@@ -117,7 +125,7 @@ const TableHeading = <T extends object>(props: TableHeadingProps<T>) => {
     cells.push(
       <TableHead
         key="table-selection"
-        className="w-12"
+        className={`${HEAD_CLASSES} w-12`}
         {...(isWeb ? {} : { useRNView: true })}
       >
         <Checkbox
@@ -200,7 +208,7 @@ const TableRows = <T extends object & { [key: string]: any }>(
     selection,
   } = props;
 
-  const cellClassName = !isWeb ? 'w-32' : '';
+  const cellClassName = cn(DATA_CLASSES, !isWeb && 'w-32');
 
   const renderRow = (item: T, index: number) => {
     const cells = [];
@@ -212,7 +220,7 @@ const TableRows = <T extends object & { [key: string]: any }>(
       cells.push(
         <TableData
           key="table-selection"
-          className="w-12"
+          className={`${DATA_CLASSES} w-12`}
           {...(isWeb
             ? { onClick: stopSelectionPropagation }
             : { useRNView: true, onTouchEnd: stopSelectionPropagation })}
@@ -236,8 +244,11 @@ const TableRows = <T extends object & { [key: string]: any }>(
       cells.push(
         <TableData
           key={column.dataKey}
-          className={cellClassName}
           {...cellProps}
+          className={cn(
+            cellClassName,
+            cellProps?.className as string | undefined,
+          )}
         >
           {cell ? cell(item[column.dataKey], item) : item[column.dataKey]}
         </TableData>,

@@ -226,20 +226,24 @@ Fuentes: [Text](../../z/text/index.tsx),
 [estilos Text](../../z/text/styles.tsx),
 [Heading](../../z/heading/index.tsx).
 
-| Prop compartida                                | Uso                                                                          |
-| ---------------------------------------------- | ---------------------------------------------------------------------------- |
-| `children`                                     | Texto o composicion compatible con texto.                                    |
-| `className`, `style`                           | Presentacion; usar tokens semanticos (`foreground`, `typography-*`, etc.).   |
-| `size`                                         | Escala tipografica de la primitiva. Text usa `sm`, Heading `lg` por defecto. |
-| `bold`, `underline`, `strikeThrough`, `italic` | Variantes tipograficas booleanas.                                            |
-| `isTruncated`                                  | Text: solo web (`web:truncate`). Heading: `truncate` en ambas plataformas.   |
-| `sub`                                          | Reduce a texto xs; no implementa por si mismo semantica de subindice.        |
-| `highlight`                                    | Usa fondo amarillo fijo, no un token contextual de seleccion.                |
+| Prop compartida                                | Uso                                                                                    |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `children`                                     | Texto o composicion compatible con texto.                                              |
+| `className`, `style`                           | Presentacion; usar tokens semanticos (`foreground`, `typography-*`, etc.).             |
+| `size`                                         | Escala tipografica de la primitiva. Sin valor, Text y Heading usan la escala del tema. |
+| `bold`, `underline`, `strikeThrough`, `italic` | Variantes tipograficas booleanas.                                                      |
+| `isTruncated`                                  | Text: solo web (`web:truncate`). Heading: `truncate` en ambas plataformas.             |
+| `sub`                                          | Reduce a texto xs; no implementa por si mismo semantica de subindice.                  |
+| `highlight`                                    | Usa fondo amarillo fijo, no un token contextual de seleccion.                          |
 
 `Text` admite tamanos `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`,
 `4xl`, `5xl`, `6xl` y usa `text-foreground font-body` como base. Su tamano
-por defecto es `sm` (la plantilla usa `md`): no repetir `size="sm"`; usar
-`size="md"` para texto de 16px.
+sin `size` es el del cuerpo de la [escala tipografica](tema.md#escala-tipografica)
+(`--text-body`, 14px): no pasar `size` para texto normal, asi sigue la escala
+si el proyecto la cambia. `size` o una clase de tamano en `className`
+(`text-lg`) la reemplazan con un tamano fijo; con `sub` y sin `size` conserva
+`sm` para que mande su `text-xs`. `Heading` sin `size` usa `--text-heading`
+(20px) y conserva el nivel de encabezado de `lg`.
 En nativo `isTruncated` no trunca: usar `numberOfLines`.
 En nativo conserva props/ref de `RNText`; en
 [web](../../z/text/index.web.tsx) representa un span y conserva sus

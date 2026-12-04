@@ -59,12 +59,15 @@ tipo de `item` en consumidores.
 - `onCell` y `onHeader` sirven para props/clases, por ejemplo ancho
   y alineacion. La `className` de `onHeader` se combina con la base
   (si falta o no es string no agrega clases);
-  las props de `onCell` se esparcen despues de la clase base, por lo que su
-  `className` la reemplaza. Mantener `dataKey` unico entre columnas.
-- En nativo las celdas parten de `w-32`; si `onCell` devuelve `className`,
-  ese ancho deja de aplicarse. Cada celda es un `Text`, salvo la que contiene
-  el checkbox de seleccion: el contenido de `cell` queda dentro de ese texto.
-  Comprobar anchos y scroll horizontal.
+  la `className` de `onCell` tambien se combina con la base (`cn`), y sus
+  demas props se esparcen. Mantener `dataKey` unico entre columnas.
+- Encabezados y celdas usan la [escala tipografica](tema.md#escala-tipografica)
+  (`--text-label` y `--text-body`) con `px-4 py-2`, en lugar de los 16px y
+  `px-6 py-[14px]` de la primitiva; las celdas fijan ademas `font-normal`,
+  que hereda el texto anidado. En nativo las celdas parten de `w-32`, que se
+  conserva con la `className` de `onCell`. Cada celda es un `Text`, salvo la
+  que contiene el checkbox de seleccion: el contenido de `cell` queda dentro
+  de ese texto. Comprobar anchos y scroll horizontal.
 
 En [web](../../z/table/index.web.tsx) la base representa table/tr/td DOM:
 las props de `onRow` se reenvian sin traducir eventos. Para interaccion

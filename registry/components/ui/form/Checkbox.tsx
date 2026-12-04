@@ -13,6 +13,7 @@ import { CheckIcon } from '@/components/z/icon';
 
 import { accessibleName } from '../accessibility';
 import { withFrozenProps } from '../primitive';
+import { TEXT_BODY } from '../typography';
 import type { InputWrapperProps } from './InputWrapper';
 import { InputWrapper } from './InputWrapper';
 
@@ -103,7 +104,7 @@ const Checkbox = (props: CheckboxProps) => {
             className="h-4 w-4"
           />
         </CheckboxIndicator>
-        <CheckboxLabel className="text-base">{content}</CheckboxLabel>
+        <CheckboxLabel className={TEXT_BODY}>{content}</CheckboxLabel>
       </TheCheckbox>
     </InputWrapper>
   );

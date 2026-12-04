@@ -43,13 +43,61 @@ el `Appearance` global.
 rgb(var(--primary-500))`, `--color-primary: rgb(var(--primary))`). Las
    variables crudas no llevan el prefijo `--color-` para no chocar con las
    variables de tema de Tailwind 4.
-5. `@theme`: colores fijos, `text-2xs`, `font-extrablack`, sombras
+5. `@theme`: colores fijos, `text-2xs` (10/14px), `font-extrablack`, sombras
    `hard-*`/`soft-*` y breakpoints `tablet`/`desktop`/`widescreen`.
 
 La paleta conserva solo las escalas que usa la aplicacion. Los colores
 estandar (`blue`, `gray`, `red`...) son los de Tailwind 4. Las clases
 `font-roboto`/`font-jakarta`... ya no existen: su variable `--font-*` nunca se
 definia, asi que el texto ya heredaba la fuente.
+
+## Escala tipografica
+
+Los componentes no fijan tamanos de texto: toman los de la escala del tema,
+definida como variables en el primer `:root` de `@layer theme` (no cambia con
+el modo). [typography.ts](../typography.ts) las expone como clases para los
+componentes.
+
+| Variable (tamano / interlineado)            | Valor   | Clase de `typography.ts` | Uso                                                                                                                |
+| ------------------------------------------- | ------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| `--text-body` / `--text-body-leading`       | 14/20px | `TEXT_BODY`              | `Text` sin `size`, valores de `Select` y `Textarea`, etiquetas de `Checkbox` y `Radio`, celdas, opciones, enlaces. |
+| `--text-label` / `--text-label-leading`     | 14/20px | `TEXT_LABEL`             | Etiquetas de los campos, encabezados de `DataTable`, titulo de `Accordion` (`md`) y de `Toast`.                    |
+| `--text-caption` / `--text-caption-leading` | 12/16px | `TEXT_CAPTION`           | Texto secundario.                                                                                                  |
+| `--text-title` / `--text-title-leading`     | 18/28px | `TEXT_TITLE`             | Titulos de `Modal`, `Confirm`, `Alert`, `EmptyState` y del paso actual de `Stepper`.                               |
+| `--text-heading` / `--text-heading-leading` | 20/28px | `TEXT_HEADING`           | `Heading` sin `size`.                                                                                              |
+
+Para cambiar la escala de un proyecto, redefine las variables en su propio
+`:root`, fuera del bloque `elementaria:theme`, sin tocar componentes:
+
+```css
+/* despues de elementaria:theme:end */
+@layer theme {
+  :root {
+    --text-body: 16px;
+    --text-body-leading: 24px;
+    --text-label: 16px;
+    --text-label-leading: 24px;
+  }
+}
+```
+
+Reglas para los componentes:
+
+- Sin `size`, cada componente usa la escala; un `size` explicito conserva el
+  tamano fijo de su variante (`size="md"` en `Text` sigue siendo 16px).
+- Las clases son valores arbitrarios (`text-[length:var(--text-body)]
+leading-[var(--text-body-leading)]`), no utilidades con nombre: con
+  `tailwind-merge` 1.x, que usan `cn` y los `tva` de las primitivas,
+  `text-body` se tomaria por un color y borraria el color del texto. Asi se
+  combinan como cualquier tamano: un `text-lg` posterior las reemplaza junto
+  con su interlineado.
+- Las clases no fijan el peso: el texto anidado lo hereda de su contenedor.
+  Un adaptador cuya primitiva es un texto con peso propio (como las celdas de
+  la tabla, `font-medium`) declara tambien el suyo.
+- El texto de los componentes usa el `Text` de `components/ui`, no el de
+  React Native ni el de `components/z`. Las primitivas de texto ligadas a un
+  control (`CheckboxLabel`, `RadioLabel`, `MenuItemLabel`, `LinkText`,
+  celdas de tabla...) se conservan por sus estados, con la clase de la escala.
 
 ## Correspondencia de tokens
 

@@ -17,6 +17,7 @@ import {
 } from '@/components/z/toast';
 
 import { withFrozenProps } from '../primitive';
+import { TEXT_BODY, TEXT_LABEL } from '../typography';
 
 export type ToastProps = ComponentProps<typeof View> & {
   /** Color: equivale al `action` de Gluestack (`danger` → `error`). */
@@ -183,7 +184,11 @@ const ToastTitle = forwardRef<
     <ToastTitlePrimitive
       {...props}
       ref={ref}
-      className={cn(style?.title, className)}
+      className={cn(
+        props.size === undefined && TEXT_LABEL,
+        style?.title,
+        className,
+      )}
     />
   );
 });
@@ -198,7 +203,11 @@ const ToastDescription = forwardRef<
     <ToastDescriptionPrimitive
       {...props}
       ref={ref}
-      className={cn(style?.description, className)}
+      className={cn(
+        props.size === undefined && TEXT_BODY,
+        style?.description,
+        className,
+      )}
     />
   );
 });

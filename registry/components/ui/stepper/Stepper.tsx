@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { HStack } from '@/components/ui/hstack';
 import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
+import { TEXT_TITLE } from '@/components/ui/typography';
 import { VStack } from '@/components/ui/vstack';
 
 import type { StepperProps } from './types';
@@ -241,7 +242,7 @@ export function Stepper({
       className="items-start"
       space="xs"
     >
-      <Text className="text-lg font-medium text-typography-900">
+      <Text className={`${TEXT_TITLE} font-medium text-typography-900`}>
         {currentStep.title}
       </Text>
 

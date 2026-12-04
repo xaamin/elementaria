@@ -19,6 +19,7 @@ import {
 
 import { accessibleName } from '../accessibility';
 import { withFrozenProps } from '../primitive';
+import { TEXT_BODY } from '../typography';
 import type { InputWrapperProps } from './InputWrapper';
 import { InputWrapper } from './InputWrapper';
 import { placeholderClassName } from './placeholder';
@@ -155,7 +156,7 @@ const Select = (props: SelectProps) => {
             placeholder={placeholder}
             value={selectedItem?.label ?? ''}
             onChange={noOpFn}
-            className={`flex-1 ${placeholderClassName}`}
+            className={`flex-1 ${TEXT_BODY} ${placeholderClassName}`}
           />
           <SelectIcon
             className="mr-3"
@@ -174,6 +175,7 @@ const Select = (props: SelectProps) => {
                 label={option.label}
                 value={option.value}
                 isDisabled={option.disabled}
+                textStyle={{ className: TEXT_BODY }}
               />
             ))}
           </SelectContent>

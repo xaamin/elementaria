@@ -43,7 +43,7 @@ const PanelOption = ({
             as={item.iconName}
             className="stroke-[#747474]"
           />
-          <Text size="lg">{item.subText}</Text>
+          <Text>{item.subText}</Text>
         </HStack>
         <Icon as={item.endIcon} />
       </HStack>
