@@ -55,6 +55,11 @@ const ModalRoot = withFrozenProps<ModalRootProps, 'size'>(TheModal);
 // The template only sizes xs..lg and full; `xl` continues its scale here.
 const XL_CONTENT_CLASS_NAME = 'w-[95%] max-w-[800px]';
 
+// The template leaves the content without a height limit, so a long body grows
+// past the screen and its ScrollView never scrolls. Capping the content lets
+// the body shrink between the header and the footer and scroll.
+const CONTENT_CLASS_NAME = 'max-h-[90%]';
+
 const ModalBase = forwardRef<ComponentRef<typeof View>, ModalProps>(
   (props, ref) => {
     const [isOpen, setIsOpen] = useState(() => props.isOpen === true);
@@ -120,6 +125,7 @@ const ModalBase = forwardRef<ComponentRef<typeof View>, ModalProps>(
 
         <ModalContent
           className={cn(
+            CONTENT_CLASS_NAME,
             props.size === 'xl' && XL_CONTENT_CLASS_NAME,
             className,
           )}

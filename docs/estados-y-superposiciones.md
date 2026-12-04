@@ -432,6 +432,10 @@ Un string en `Modal.Header` se convierte en `Modal.Title`. Body combina
 `my-0 py-4` con sus clases y Footer representa `ModalFooter` sin padding
 propio, con el mismo espaciado que `AlertDialog`.
 
+El contenido del modal mide como maximo `max-h-[90%]` de la pantalla: con un
+cuerpo largo, Header y Footer quedan fijos y solo `Modal.Body` se desplaza.
+No hace falta fijar `max-h-[...]` en el Body para evitar que se desborde.
+
 `Modal.Body` reenvia su `ref` a una instancia de `ScrollView` de React Native.
 Permite desplazamiento programatico con `scrollTo` y `scrollToEnd` tanto en
 web como en nativo.
