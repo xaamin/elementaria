@@ -26,8 +26,8 @@ montar proveedores nuevos por cada uso.
 
 ## Loading y Spinner
 
-Fuentes: [Loading](../loading/index.tsx),
-[ui/spinner](../spinner/index.tsx) ->
+Fuentes: [Loading](../loading/Loading.tsx),
+[ui/spinner](../spinner/Spinner.tsx) ->
 [z/spinner](../../z/spinner/index.tsx).
 
 `Loading` solo recibe `mode?: 'fixed' | 'relative'`.
@@ -166,7 +166,7 @@ const [visible, setVisible] = useState(true);
 
 ## Toast y useToast
 
-Fuente: [ui/toast](../toast/index.tsx),
+Fuente: [ui/toast](../toast/Toast.tsx),
 [z/toast](../../z/toast/index.tsx).
 
 Exports: `Toast`, `ToastDescription`, `ToastTitle`, `useToast`.
@@ -225,7 +225,7 @@ las convenciones de hooks.
 
 ## Tooltip
 
-Fuente: [ui/tooltip](../tooltip/index.tsx).
+Fuente: [ui/tooltip](../tooltip/Tooltip.tsx).
 
 Envuelve la raiz de [z/tooltip](../../z/tooltip/index.tsx) y agrega
 `Tooltip.Content` y `Tooltip.Text`. Solo `Tooltip` sale del barrel.
@@ -505,7 +505,7 @@ Referencia de negocio:
 
 ## Portal
 
-Fuente: [ui/portal](../portal/index.tsx) ->
+Fuente: [ui/portal](../portal/Portal.tsx) ->
 [z/portal](../../z/portal/index.tsx).
 
 Envuelve la primitiva de Gluestack con el contrato `PortalProps` (no es un

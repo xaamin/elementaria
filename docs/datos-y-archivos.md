@@ -4,7 +4,7 @@
 
 ## DataTable
 
-Fuente: [datatable/index.tsx](../datatable/index.tsx).
+Fuente: [datatable/DataTable.tsx](../datatable/DataTable.tsx).
 Exports: `DataTable`, tipos `Column<T>`, `PaginationChange`,
 `DataTableProps<T>`, `SimplePaginationLinksProps`, `DynamicProps`,
 `RowKey`, `RowSelection<T>` y `SelectionChange<T>`.
@@ -402,7 +402,7 @@ logs, almacenamiento y estado global salvo que el flujo lo requiera.
 
 ## FileUploader
 
-Fuente: [file-uploader/index.tsx](../file-uploader/index.tsx).
+Fuente: [file-uploader/FileUploader.tsx](../file-uploader/FileUploader.tsx).
 **Solo web:** representa un `<input>` DOM y trabaja con `HTMLInputElement`,
 `FileList` y `File`. En Android e iOS no funciona y falla al representarse;
 para nativo usar [`Input type="file"`](#archivos-con-input-typefile) o
@@ -413,7 +413,7 @@ para nativo usar [`Input type="file"`](#archivos-con-input-typefile) o
 | `files`                  | `UploadFileCollection`: `FileList` o arreglo readonly de `File`; representa la seleccion controlada. |
 | `onChange(files)`        | Recibe `File[]` con la seleccion combinada con archivos existentes.                                  |
 | `onDelete(index, file?)` | Opcional; si existe, el consumidor actualiza `files`.                                                |
-| `showSelectedFilesList`  | `true`; muestra `UploadFileList`.                                                                    |
+| `showSelectedFilesList`  | `true`; muestra `FileListUploader`.                                                                    |
 | `hideOnSelectFiles`      | `false`; tiene una discrepancia de render descrita abajo.                                            |
 | `label`                  | `clickToUpload` de [`useElementariaLang`](../README.md#textos-e-idioma).                             |
 | `containerClassName`     | Clases combinadas con `p-4 gap-4`.                                                                   |
@@ -471,9 +471,9 @@ const [files, setFiles] = useState<FileInputAsset[]>([]);
 />;
 ```
 
-## UploadFileList
+## FileListUploader
 
-Fuente: [UploadFileList.tsx](../file-uploader/UploadFileList.tsx).
+Fuente: [FileListUploader.tsx](../file-uploader/FileListUploader.tsx).
 Importar directamente: **no** se exporta desde `file-uploader/index.tsx`.
 
 | Prop                               | Contrato                                                                                 |
@@ -489,7 +489,7 @@ boton eliminar opcional y acciones personalizadas, dentro de ScrollView.
 Usa `file.name` como key: archivos con igual nombre producen keys repetidas.
 
 **Orden de argumentos de borrado:** `onDelete(index, file)` coincide
-con `FileUploader.onDelete` y con el tipo publico `UploadFileListProps`.
+con `FileUploader.onDelete` y con el tipo publico `FileListUploaderProps`.
 No conectar un callback esperando el archivo como primer argumento.
 `allowDelete=false` permite una lista de solo lectura, pero el tipo sigue
 exigiendo `onDelete`.

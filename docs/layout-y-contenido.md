@@ -187,7 +187,7 @@ Los ejemplos muestran estructura, no garantizan todos los estados de produccion.
 
 ## Divider
 
-Fuentes: [ui/divider](../divider/index.tsx),
+Fuentes: [ui/divider](../divider/Divider.tsx),
 [z/divider](../../z/divider/index.tsx).
 
 `orientation="horizontal"` por defecto (`h-px w-full`), o `"vertical"`
@@ -207,7 +207,7 @@ Solo en web expone `role="separator"`; en nativo no tiene rol accesible.
 
 ## StickyFooter
 
-Fuente: [sticky-footer/index.tsx](../sticky-footer/index.tsx).
+Fuente: [sticky-footer/StickyFooter.tsx](../sticky-footer/StickyFooter.tsx).
 
 Acepta las props de `HStack`, combinando `className` con
 `p-4 absolute bottom-0 left-0 right-0 bg-background-0 w-full`.
@@ -311,7 +311,7 @@ primitiva si se necesita una etiqueta accesible no expuesta por el wrapper.
 
 ## Image
 
-Fuente: [ui/image](../image/index.tsx),
+Fuente: [ui/image](../image/Image.tsx),
 [z/image](../../z/image/index.tsx).
 
 `Image` de `ui` consume **`src`**, no `source` como API de entrada:

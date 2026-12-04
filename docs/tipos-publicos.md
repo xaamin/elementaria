@@ -14,7 +14,7 @@ import {
   type Column,
   type DataTableProps,
 } from '@/components/ui/datatable';
-import type { UploadFileListProps } from '@/components/ui/file-uploader';
+import type { FileListUploaderProps } from '@/components/ui/file-uploader';
 import {
   Input,
   Select,
@@ -51,7 +51,7 @@ por ejemplo `ButtonTextProps`, `ModalBodyProps` y `DrawerHeaderProps`.
 | `dropdown`          | `DropdownProps`, `DropdownToggleProps`, `DropdownMenuProps`, `DropdownItemProps`, `DropdownDividerProps`, `ComponentColor`                                                                                                                                                                                                                                                                                          |
 | `editable`          | `EditableProps`                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `empty-state`       | `EmptyStateProps`                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `file-uploader`     | `FileUploaderProps`, `UploadFileListProps`, `UploadFileCollection`                                                                                                                                                                                                                                                                                                                                                  |
+| `file-uploader`     | `FileUploaderProps`, `FileListUploaderProps`, `UploadFileCollection`                                                                                                                                                                                                                                                                                                                                                  |
 | `flat-list`         | `FlatListProps<Item>`, `ListRenderItem<Item>`, `ListRenderItemInfo<Item>`                                                                                                                                                                                                                                                                                                                                           |
 | `form`              | `FormProps`, `InputProps`, `InputTextProps`, `InputFieldProps`, `InputRef`, `DateInputProps`, `SelectProps`, `SelectOption`, `CheckboxProps`, `TextareaProps`, `RadioProps`, `CheckProps`, `GroupProps`, `LabelProps`, `HelperTextProps`, `InputWrapperProps`, `ErrorProps`, `ErrorItem`, `FormTextProps`, `SearchBoxProps`, `FileInputProps`, `FileInputAsset`, `FixedAutocompleteProps`, `AutocompleteSuggestion` |
 | `grid`              | `GridProps`, `RowProps`, `ColProps`                                                                                                                                                                                                                                                                                                                                                                                 |
@@ -82,7 +82,7 @@ por ejemplo `ButtonTextProps`, `ModalBodyProps` y `DrawerHeaderProps`.
 | `vstack`            | `VStackProps`, `VStackRef`                                                                                                                                                                                                                                                                                                                                                                                          |
 
 `InputWrapper`, `Error`, `SearchBox`, `FileInput`, `FixedAutocomplete`,
-`form/Text` y `UploadFileList` mantienen sus imports de **valor** directos;
+`form/Text` y `FileListUploader` mantienen sus imports de **valor** directos;
 sus tipos si se pueden importar desde el barrel publico de su carpeta.
 Exportar el tipo no agrega un export de valor ni cambia la composicion.
 
@@ -212,7 +212,7 @@ con los valores que acepta hoy cada variante (`size`, `variant`, `action`,
   vacia a la primitiva. El estado booleano se controla con `isChecked`.
 - `EditableProps.placeholder` puede ser JSX para la vista de presentacion,
   pero al campo de edicion solo se transmite un placeholder string.
-- `UploadFileListProps.onDelete` recibe `(index: number, file?: File)`,
+- `FileListUploaderProps.onDelete` recibe `(index: number, file?: File)`,
   igual que `FileUploaderProps.onDelete`.
 - `UploadFileCollection` admite `FileList` y arreglos readonly de `File`.
   `FileUploaderProps.onChange` siempre entrega un arreglo `File[]`.
@@ -251,7 +251,7 @@ cubran la necesidad.
 
 Para una prop individual, derivar del contrato publico:
 `ButtonProps['size']`, `SelectProps['onValueChange']` o
-`UploadFileListProps['onDelete']`. No hace falta importar un tipo de
+`FileListUploaderProps['onDelete']`. No hace falta importar un tipo de
 evento/callback de Gluestack.
 
 ## Mantenimiento y comprobacion

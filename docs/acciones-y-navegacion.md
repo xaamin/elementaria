@@ -138,7 +138,7 @@ los siguientes omiten su borde izquierdo para no duplicar la separacion.
 
 ## Pressable
 
-Fuente: [ui/pressable](../pressable/index.tsx) ->
+Fuente: [ui/pressable](../pressable/Pressable.tsx) ->
 [z/pressable](../../z/pressable/index.tsx).
 
 Reexport de la primitiva Gluestack. Usar para una superficie interactiva que
@@ -289,7 +289,7 @@ Referencias: [ejemplos de Dropdown](../../../pages/docs/dropdown/examples),
 
 ## Tabs
 
-Fuente: [tabs/index.tsx](../tabs/index.tsx).
+Fuente: [tabs/Tabs.tsx](../tabs/Tabs.tsx).
 
 ```tsx
 import { Tabs } from '@/components/ui/tabs';
@@ -468,7 +468,7 @@ con flecha.
 
 ## PreviewControls
 
-Fuente: [preview-controls/index.tsx](../preview-controls/index.tsx).
+Fuente: [preview-controls/PreviewControls.tsx](../preview-controls/PreviewControls.tsx).
 
 | Prop            | Contrato                                            |
 | --------------- | --------------------------------------------------- |
