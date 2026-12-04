@@ -16,6 +16,7 @@ import {
 } from '@/components/z/menu';
 
 import { Button } from '../button';
+import { TEXT_BODY } from '../typography';
 import { DropdownDivider } from './DropdownDivider';
 import { DropdownItem } from './DropdownItem';
 import type { DropdownItemProps } from './DropdownItem';
@@ -125,7 +126,7 @@ const DropdownBase = (props: DropdownProps) => {
       }
 
       return typeof subchild === 'string' ? (
-        <MenuItemLabel>{subchild}</MenuItemLabel>
+        <MenuItemLabel className={TEXT_BODY}>{subchild}</MenuItemLabel>
       ) : (
         subchild
       );

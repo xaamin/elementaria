@@ -418,12 +418,14 @@ const ButtonBase = (props: ButtonProps) => {
       newClassName = `${newClassName} h-[72px]`;
       break;
     default:
-      newClassName = `${newClassName} h-14`;
+      // Sin `size`, la altura de un `Input` (`h-10`), para que convivan en
+      // una misma fila.
+      newClassName = `${newClassName} h-10`;
       break;
   }
 
   if (icon) {
-    newClassName = `${newClassName} p-0 shrink-0 ${ICON_WIDTHS[size ?? 'md']}`;
+    newClassName = `${newClassName} p-0 shrink-0 ${ICON_WIDTHS[size ?? 'xs']}`;
   }
 
   const handlePress = () => {

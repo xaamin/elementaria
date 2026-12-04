@@ -14,9 +14,10 @@ import { InputIcon, InputSlot } from '@/components/z/input';
 import { Portal } from '@/components/z/portal';
 import { Pressable } from '@/components/z/pressable';
 import { ScrollView } from '@/components/z/scroll-view';
-import { Text } from '@/components/z/text';
 
 import { Box, type BoxRef } from '../box';
+import { Text } from '../text';
+import { TEXT_LABEL } from '../typography';
 import { VStack } from '../vstack';
 import { InputField } from './Input';
 import type { InputFieldProps, InputRef } from './Input';
@@ -179,7 +180,9 @@ const FixedAutocomplete = ({
     >
       {label && (
         <FormControlLabel>
-          <FormControlLabelText>{label}</FormControlLabelText>
+          <FormControlLabelText className={TEXT_LABEL}>
+            {label}
+          </FormControlLabelText>
         </FormControlLabel>
       )}
 
@@ -283,7 +286,6 @@ const FixedAutocomplete = ({
                           >
                             <Text
                               className={cn(
-                                'text-base',
                                 index === activeIndex
                                   ? 'text-typography-0'
                                   : 'text-typography-900',
@@ -312,7 +314,7 @@ const FixedAutocomplete = ({
               )}
               {showNoResults && (
                 <Box className="bg-background-0 border border-outline-300 rounded-md px-4 py-3">
-                  <Text className="text-typography-500 text-base text-center">
+                  <Text className="text-typography-500 text-center">
                     {noResults}
                   </Text>
                 </Box>

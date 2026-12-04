@@ -1,7 +1,9 @@
 import type { PropsWithChildren } from 'react';
 
 import { FormControlLabel } from '@/components/z/form-control';
-import { Text } from '@/components/z/text';
+
+import { Text } from '../text';
+import { TEXT_LABEL } from '../typography';
 
 export type LabelProps = PropsWithChildren;
 
@@ -10,7 +12,9 @@ const Label = ({ children }: LabelProps) => {
 
   return (
     <FormControlLabel>
-      {isStringChild === 'string' && <Text>{children}</Text>}
+      {isStringChild === 'string' && (
+        <Text className={TEXT_LABEL}>{children}</Text>
+      )}
       {isStringChild !== 'string' && children}
     </FormControlLabel>
   );

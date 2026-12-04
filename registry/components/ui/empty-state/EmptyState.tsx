@@ -3,6 +3,7 @@ import { cn } from '@/components/cn';
 import { Button, type ButtonVariant } from '../button';
 import { Image } from '../image';
 import { Text } from '../text';
+import { TEXT_TITLE } from '../typography';
 import { VStack } from '../vstack';
 import emptyList from './list-empty.png';
 
@@ -39,7 +40,9 @@ const EmptyState = ({
       />
 
       <VStack className="items-center gap-2">
-        {!!title && <Text className="font-medium text-lg">{title}</Text>}
+        {!!title && (
+          <Text className={`${TEXT_TITLE} font-medium`}>{title}</Text>
+        )}
 
         <VStack>
           {lines.map((line, index) => (

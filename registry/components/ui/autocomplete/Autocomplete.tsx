@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ComponentRef, ComponentType, ReactNode, Ref } from 'react';
-import { ActivityIndicator, FlatList, Text, View } from 'react-native';
+import { ActivityIndicator, FlatList, View } from 'react-native';
 import type {
   FlatListProps,
   ListRenderItemInfo,
@@ -15,6 +15,7 @@ import { useElementariaLang } from '@/components/hooks/useElementariaLang';
 import type { InputRef } from '../form';
 import { Input } from '../form/Input';
 import { Pressable } from '../pressable';
+import { Text } from '../text';
 
 export type AutocompleteSearchResult<Item> =
   | Item[]

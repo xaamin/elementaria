@@ -82,6 +82,43 @@ La lista completa está en el tipo `ElementariaTexts`; los textos con datos son
 funciones. Los componentes los leen con `useElementariaLang()` y se vuelven a
 pintar cuando cambian.
 
+## Tipografía
+
+Los componentes no fijan tamaños de texto: usan la escala del tema, unas
+variables CSS del bloque de `global.css`.
+
+| Variable (tamaño / interlineado)            | Valor   | Uso                                                         |
+| ------------------------------------------- | ------- | ----------------------------------------------------------- |
+| `--text-body` / `--text-body-leading`       | 14/20px | `Text`, valores de campos, celdas, opciones y enlaces       |
+| `--text-label` / `--text-label-leading`     | 14/20px | etiquetas de campos y encabezados de tablas o acordeones    |
+| `--text-caption` / `--text-caption-leading` | 12/16px | texto secundario                                            |
+| `--text-title` / `--text-title-leading`     | 18/28px | títulos de modales, confirmaciones, avisos y estados vacíos |
+| `--text-heading` / `--text-heading-leading` | 20/28px | `Heading` sin `size`                                        |
+
+Para cambiar la escala de tu proyecto, redefine las variables **fuera** del
+bloque `elementaria:theme` (lo de adentro pertenece al registro y `update` lo
+reemplaza). Todos los componentes la siguen sin configurar nada más:
+
+```css
+/* después de elementaria:theme:end */
+@layer theme {
+  :root {
+    --text-body: 16px;
+    --text-body-leading: 24px;
+    --text-label: 16px;
+    --text-label-leading: 24px;
+  }
+}
+```
+
+En tus pantallas, usa `Text` sin `size` para el texto normal: así sigue la
+escala. Un `size` explícito (`size="md"`) o una clase de tamaño (`text-lg`)
+fija un tamaño que ya no cambia con ella. En un componente propio, usa las
+clases de `@/components/ui/typography` (`TEXT_BODY`, `TEXT_LABEL`...): son
+valores arbitrarios sobre esas variables, porque `tailwind-merge` 1.x tomaría
+una utilidad como `text-body` por un color. Los detalles están en
+[docs/tema.md](docs/tema.md#escala-tipografica).
+
 ## Estructura del registro
 
 ```

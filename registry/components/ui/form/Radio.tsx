@@ -12,6 +12,7 @@ import {
 
 import { accessibleName } from '../accessibility';
 import { withFrozenProps } from '../primitive';
+import { TEXT_BODY } from '../typography';
 import { Error } from './Error';
 import type { ErrorItem } from './Error';
 
@@ -58,7 +59,9 @@ const Radio = (props: RadioProps) => {
         <RadioIndicator>
           <RadioIcon as={CircleIcon} />
         </RadioIndicator>
-        <RadioLabel>{label}</RadioLabel>
+        <RadioLabel className={rest.size === undefined ? TEXT_BODY : undefined}>
+          {label}
+        </RadioLabel>
       </TheRadio>
       <Error error={error} />
     </RadioGroup>

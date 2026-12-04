@@ -61,7 +61,8 @@
       "registryDependencies": [
         "base",
         "form",
-        "pressable"
+        "pressable",
+        "text"
       ],
       "dependencies": {},
       "devDependencies": {},
@@ -123,7 +124,8 @@
         "components/ui/dom-view-props.tsx",
         "components/ui/dom-view-props.types.ts",
         "components/ui/dom-view-props.web.tsx",
-        "components/ui/primitive.ts"
+        "components/ui/primitive.ts",
+        "components/ui/typography.ts"
       ],
       "registryDependencies": [],
       "dependencies": {
@@ -142,6 +144,7 @@
       "registryDependencies": [
         "base",
         "box",
+        "form",
         "hstack",
         "pressable",
         "text",
@@ -438,7 +441,8 @@
         "components/ui/form/Select.tsx",
         "components/ui/form/Text.tsx",
         "components/ui/form/Textarea.tsx",
-        "components/ui/form/index.tsx"
+        "components/ui/form/index.tsx",
+        "components/ui/form/placeholder.ts"
       ],
       "registryDependencies": [
         "base",
@@ -461,7 +465,6 @@
         "z/radio",
         "z/scroll-view",
         "z/select",
-        "z/text",
         "z/textarea"
       ],
       "dependencies": {

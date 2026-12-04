@@ -14,6 +14,7 @@ import { AlertText, Alert as TheAlert } from '@/components/z/alert';
 import { Heading } from '../heading';
 import { CloseIcon, Icon } from '../icon';
 import { Pressable } from '../pressable';
+import { TEXT_TITLE } from '../typography';
 import {
   isToneVariant,
   OUTLINE_CLASSES,
@@ -60,7 +61,7 @@ const AlertHeading = forwardRef<
     <Heading
       ref={ref}
       size="md"
-      className={twMerge('mb-2', className)}
+      className={twMerge(TEXT_TITLE, 'mb-2', className)}
     >
       {children}
     </Heading>
@@ -72,7 +73,7 @@ const AlertDescription = forwardRef<VStackRef, AlertDescriptionProps>(
     return (
       <VStack
         ref={ref}
-        className={twMerge('mb-2', className)}
+        className={twMerge(TEXT_TITLE, 'mb-2', className)}
         {...rest}
       >
         {children}

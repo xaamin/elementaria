@@ -31,6 +31,7 @@ import {
 } from '../dropdown/menuLayerContext';
 import { Heading, type HeadingProps } from '../heading';
 import { withFrozenProps } from '../primitive';
+import { TEXT_TITLE } from '../typography';
 
 export type ModalProps = PropsWithChildren & {
   isOpen?: boolean;
@@ -179,7 +180,7 @@ const ModalTitle = (props: ModalTitleProps) => {
   return (
     <Heading
       size="md"
-      className={cn('pb-2', className)}
+      className={cn(TEXT_TITLE, 'pb-2', className)}
       {...rest}
     />
   );

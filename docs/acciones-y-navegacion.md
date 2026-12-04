@@ -14,7 +14,7 @@ El barrel exporta `Button` y los tipos `ButtonProps`, `ButtonTextProps`,
 | `children`                | Obligatorio, `ReactNode`. Texto, numeros o composicion.                                                                                                                                                                                                 |
 | `variant`                 | `primary`. Mapea color y presentacion; ver tabla siguiente.                                                                                                                                                                                             |
 | `outline`                 | Presentacion con borde y fondo transparente conservando el color de la variante; se ignora con `link`.                                                                                                                                                  |
-| `size`                    | `xs`, `sm`, `md`, `lg`, `xl`; sin valor agrega `h-14`.                                                                                                                                                                                                  |
+| `size`                    | `xs`, `sm`, `md`, `lg`, `xl`; sin valor agrega `h-10`, la altura de `Input`.                                                                                                                                                                            |
 | `disabled`                | Deshabilita y bloquea el handler local.                                                                                                                                                                                                                 |
 | `isDisabled`              | Se reenvia a la primitiva. No es el guard explicito del handler.                                                                                                                                                                                        |
 | `indeterminate`           | Spinner antes de hijos y bloqueo de la accion.                                                                                                                                                                                                          |
@@ -64,7 +64,7 @@ valor fuera de la union (por ejemplo, desde JavaScript) se ve neutro solid.
 
 Las clases de altura son xs `h-10`, sm `h-12`, md `h-14`, lg `h-16`,
 xl `h-[72px]`. Con `icon`, los anchos respectivos son `w-10`, `w-12`,
-`w-14`, `w-16` y `w-[72px]`; sin `size` usa `h-14 w-14`.
+`w-14`, `w-16` y `w-[72px]`; sin `size` usa `h-10 w-10`, como `xs`.
 El wrapper consume `size` y no lo transmite a `TheButton`;
 la tipografia de los hijos no se ajusta necesariamente con esas alturas.
 
@@ -442,7 +442,8 @@ contenido colapsado con `aria-hidden` e `inert`. En pruebas, expandir el item
 con su trigger antes de interactuar con su contenido.
 
 `size` de la raiz no se ignora: se comparte por contexto y fija el tamano de
-`Accordion.Title` (sm `text-sm`, md `text-base`, lg `text-lg`, siempre en
+`Accordion.Title` (sm `text-sm`, md —el default— `--text-label` de la
+[escala tipografica](tema.md#escala-tipografica), lg `text-lg`, siempre en
 peso medio); el `size` del propio titulo no tiene efecto. `variant` (`filled` por
 defecto, o `unfilled`) se comparte igual y conserva el fondo de v3: con
 `filled` la raiz agrega `bg-white shadow-hard-2` y los items

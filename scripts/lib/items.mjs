@@ -13,6 +13,7 @@ const BASE_PREFIXES = [
   'components/hooks/',
   'components/lib/',
   'components/ui/primitive.ts',
+  'components/ui/typography.ts',
   'components/ui/dom-view-props',
   'components/ui/accessibility/',
 ];
