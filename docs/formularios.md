@@ -565,7 +565,7 @@ de `useValidator`.
 
 ## Switch
 
-Fuente: [switch/index.tsx](../switch/index.tsx).
+Fuente: [switch/Switch.tsx](../switch/Switch.tsx).
 
 | Prop                                              | Contrato                                                                                        |
 | ------------------------------------------------- | ----------------------------------------------------------------------------------------------- |

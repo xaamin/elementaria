@@ -13,7 +13,7 @@ import { VStack } from '@/components/ui/vstack';
 
 export type UploadFileCollection = FileList | readonly File[];
 
-export interface UploadFileListProps {
+export interface FileListUploaderProps {
   files: UploadFileCollection;
   allowDelete?: boolean;
   onRenderAttributes?: (file: File, index?: number) => ReactNode;
@@ -21,13 +21,13 @@ export interface UploadFileListProps {
   onDelete: (index: number, file?: File) => void;
 }
 
-const UploadFileList = ({
+const FileListUploader = ({
   files,
   allowDelete = true,
   onDelete,
   onRenderAttributes,
   onRenderActions,
-}: UploadFileListProps) => {
+}: FileListUploaderProps) => {
   const { removeFile } = useElementariaLang();
 
   return (
@@ -80,4 +80,4 @@ const UploadFileList = ({
   );
 };
 
-export { UploadFileList };
+export { FileListUploader };

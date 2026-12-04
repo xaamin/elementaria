@@ -164,6 +164,7 @@
     "box": {
       "type": "component",
       "files": [
+        "components/ui/box/Box.tsx",
         "components/ui/box/index.tsx",
         "components/ui/box/types.ts",
         "components/ui/box/types.web.ts"
@@ -231,6 +232,7 @@
     "center": {
       "type": "component",
       "files": [
+        "components/ui/center/Center.tsx",
         "components/ui/center/index.tsx",
         "components/ui/center/types.ts",
         "components/ui/center/types.web.ts"
@@ -276,6 +278,7 @@
     "datatable": {
       "type": "component",
       "files": [
+        "components/ui/datatable/DataTable.tsx",
         "components/ui/datatable/index.tsx"
       ],
       "registryDependencies": [
@@ -298,6 +301,7 @@
     "divider": {
       "type": "component",
       "files": [
+        "components/ui/divider/Divider.tsx",
         "components/ui/divider/index.tsx"
       ],
       "registryDependencies": [
@@ -390,7 +394,8 @@
     "file-uploader": {
       "type": "component",
       "files": [
-        "components/ui/file-uploader/UploadFileList.tsx",
+        "components/ui/file-uploader/FileListUploader.tsx",
+        "components/ui/file-uploader/FileUploader.tsx",
         "components/ui/file-uploader/index.tsx"
       ],
       "registryDependencies": [
@@ -430,6 +435,7 @@
         "components/ui/form/Error.tsx",
         "components/ui/form/FileInput.tsx",
         "components/ui/form/FixedAutocomplete.tsx",
+        "components/ui/form/Form.tsx",
         "components/ui/form/Group.tsx",
         "components/ui/form/HelperText.tsx",
         "components/ui/form/Input.tsx",
@@ -500,6 +506,7 @@
     "heading": {
       "type": "component",
       "files": [
+        "components/ui/heading/Heading.tsx",
         "components/ui/heading/index.tsx",
         "components/ui/heading/types.ts",
         "components/ui/heading/types.web.ts"
@@ -519,6 +526,7 @@
     "hstack": {
       "type": "component",
       "files": [
+        "components/ui/hstack/HStack.tsx",
         "components/ui/hstack/index.tsx",
         "components/ui/hstack/types.ts",
         "components/ui/hstack/types.web.ts"
@@ -535,6 +543,7 @@
     "icon": {
       "type": "component",
       "files": [
+        "components/ui/icon/Icon.tsx",
         "components/ui/icon/index.tsx",
         "components/ui/icon/svg-web.d.ts"
       ],
@@ -553,6 +562,7 @@
     "image": {
       "type": "component",
       "files": [
+        "components/ui/image/Image.tsx",
         "components/ui/image/index.tsx"
       ],
       "registryDependencies": [
@@ -587,6 +597,7 @@
     "loading": {
       "type": "component",
       "files": [
+        "components/ui/loading/Loading.tsx",
         "components/ui/loading/index.tsx"
       ],
       "registryDependencies": [
@@ -638,6 +649,7 @@
     "portal": {
       "type": "component",
       "files": [
+        "components/ui/portal/Portal.tsx",
         "components/ui/portal/index.tsx"
       ],
       "registryDependencies": [
@@ -650,6 +662,7 @@
     "pressable": {
       "type": "component",
       "files": [
+        "components/ui/pressable/Pressable.tsx",
         "components/ui/pressable/index.tsx"
       ],
       "registryDependencies": [
@@ -664,6 +677,7 @@
     "preview-controls": {
       "type": "component",
       "files": [
+        "components/ui/preview-controls/PreviewControls.tsx",
         "components/ui/preview-controls/index.tsx"
       ],
       "registryDependencies": [
@@ -736,6 +750,7 @@
     "spinner": {
       "type": "component",
       "files": [
+        "components/ui/spinner/Spinner.tsx",
         "components/ui/spinner/index.tsx"
       ],
       "registryDependencies": [
@@ -784,6 +799,7 @@
     "sticky-footer": {
       "type": "component",
       "files": [
+        "components/ui/sticky-footer/StickyFooter.tsx",
         "components/ui/sticky-footer/index.tsx"
       ],
       "registryDependencies": [
@@ -797,6 +813,7 @@
     "switch": {
       "type": "component",
       "files": [
+        "components/ui/switch/Switch.tsx",
         "components/ui/switch/index.tsx"
       ],
       "registryDependencies": [
@@ -812,6 +829,7 @@
     "tabs": {
       "type": "component",
       "files": [
+        "components/ui/tabs/Tabs.tsx",
         "components/ui/tabs/index.tsx"
       ],
       "registryDependencies": [
@@ -827,6 +845,7 @@
     "text": {
       "type": "component",
       "files": [
+        "components/ui/text/Text.tsx",
         "components/ui/text/index.tsx",
         "components/ui/text/types.ts",
         "components/ui/text/types.web.ts"
@@ -866,6 +885,7 @@
     "toast": {
       "type": "component",
       "files": [
+        "components/ui/toast/Toast.tsx",
         "components/ui/toast/index.tsx"
       ],
       "registryDependencies": [
@@ -879,6 +899,7 @@
     "tooltip": {
       "type": "component",
       "files": [
+        "components/ui/tooltip/Tooltip.tsx",
         "components/ui/tooltip/TooltipArrow.tsx",
         "components/ui/tooltip/index.tsx",
         "components/ui/tooltip/tooltipArrowContext.ts"
@@ -908,6 +929,7 @@
     "view": {
       "type": "component",
       "files": [
+        "components/ui/view/View.tsx",
         "components/ui/view/index.tsx"
       ],
       "registryDependencies": [
@@ -920,6 +942,7 @@
     "vstack": {
       "type": "component",
       "files": [
+        "components/ui/vstack/VStack.tsx",
         "components/ui/vstack/index.tsx",
         "components/ui/vstack/types.ts",
         "components/ui/vstack/types.web.ts"
