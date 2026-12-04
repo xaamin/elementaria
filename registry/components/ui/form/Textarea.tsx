@@ -1,6 +1,7 @@
 import type { ComponentProps } from 'react';
 import type { TextInput, View } from 'react-native';
 
+import { cn } from '@/components/cn';
 import {
   TextareaInput as TheTextareaInput,
   Textarea as TheTextareaPrimitive,
@@ -10,6 +11,7 @@ import { accessibleName } from '../accessibility';
 import { withFrozenProps } from '../primitive';
 import type { InputWrapperProps } from './InputWrapper';
 import { InputWrapper } from './InputWrapper';
+import { placeholderClassName } from './placeholder';
 
 type TextareaRootProps = ComponentProps<typeof View> & {
   variant?: string | number;
@@ -76,6 +78,7 @@ const Textarea = (props: TextareaProps) => {
       >
         <TextareaInput
           {...rest}
+          className={cn(placeholderClassName, rest.className)}
           aria-label={accessibleName(rest, label)}
         />
       </TheTextarea>

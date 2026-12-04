@@ -11,6 +11,7 @@ import { Text } from '@/components/ui/text';
 
 import type { InputWrapperProps } from './InputWrapper';
 import { InputWrapper } from './InputWrapper';
+import { placeholderTextClassName } from './placeholder';
 
 export type FileInputAsset = DocumentPickerAsset;
 
@@ -160,7 +161,12 @@ const FileInput = (props: FileInputProps) => {
           size={20}
           color="currentColor"
         />
-        <Text className="min-w-0 flex-1 text-typography-700">
+        <Text
+          className={cn(
+            'min-w-0 flex-1',
+            files.length ? 'text-typography-700' : placeholderTextClassName,
+          )}
+        >
           {files.length
             ? files.map((file) => file.name).join(', ')
             : placeholder}

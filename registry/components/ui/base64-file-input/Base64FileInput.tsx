@@ -11,6 +11,7 @@ import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
 
+import { placeholderTextClassName } from '../form/placeholder';
 import { HStack } from '../hstack';
 
 export type Base64FileValue = {
@@ -207,7 +208,7 @@ function Base64FileInput(props: Base64FileInputProps) {
 
         {!filename &&
           !multiple &&
-          renderContent(placeholder, 'text-md text-typography-500')}
+          renderContent(placeholder, `text-md ${placeholderTextClassName}`)}
 
         {showFileName && filename && (
           <Text className="text-sm">{filename}</Text>
