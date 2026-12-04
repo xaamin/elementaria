@@ -21,6 +21,7 @@ import { accessibleName } from '../accessibility';
 import { withFrozenProps } from '../primitive';
 import type { InputWrapperProps } from './InputWrapper';
 import { InputWrapper } from './InputWrapper';
+import { placeholderClassName } from './placeholder';
 
 export interface SelectOption {
   value: string;
@@ -154,7 +155,7 @@ const Select = (props: SelectProps) => {
             placeholder={placeholder}
             value={selectedItem?.label ?? ''}
             onChange={noOpFn}
-            className="flex-1"
+            className={`flex-1 ${placeholderClassName}`}
           />
           <SelectIcon
             className="mr-3"

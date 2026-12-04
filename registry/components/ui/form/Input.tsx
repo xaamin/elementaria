@@ -2,6 +2,7 @@ import type { ComponentProps, ComponentType, Ref } from 'react';
 import { useState } from 'react';
 import type { TextInput, TextInputInstance } from 'react-native';
 
+import { cn } from '@/components/cn';
 import { useElementariaLang } from '@/components/hooks/useElementariaLang';
 import {
   InputIcon,
@@ -16,6 +17,7 @@ import type { FileInputProps } from './FileInput';
 import { FileInput } from './FileInput';
 import { InputRoot } from './InputRoot';
 import type { InputWrapperProps } from './InputWrapper';
+import { placeholderClassName } from './placeholder';
 
 export type InputRef = TextInputInstance;
 
@@ -92,6 +94,7 @@ export const InputField = (props: InputFieldProps) => {
   return (
     <PrimitiveField
       {...props}
+      className={cn(placeholderClassName, props.className)}
       aria-label={accessibleName(props)}
     />
   );
