@@ -78,6 +78,12 @@ export type DataTableProps<T> = {
    * of the pagination links; the table keeps `pagination`
    */
   loadMore?: DataTableLoadMore;
+  /**
+   * Empty space after the last row or card, inside the scroll, so the end of
+   * the list can scroll out from under a floating bar without moving the list
+   * or its pagination
+   */
+  bottomSpace?: number;
 } & (
   | { rowKey?: string | ((item: T) => RowKey); rowSelection?: undefined }
   | { rowKey: string | ((item: T) => RowKey); rowSelection: RowSelection<T> }
@@ -404,6 +410,7 @@ const DataTable = <T extends object>(props: DataTableProps<T>) => {
     cards,
     renderCard,
     loadMore,
+    bottomSpace,
     ...rest
   } = props;
 
@@ -489,6 +496,7 @@ const DataTable = <T extends object>(props: DataTableProps<T>) => {
           renderCard={renderCard}
           empty={isEmpty ? empty : null}
           loadMore={loadMore}
+          bottomSpace={bottomSpace}
         />
       )}
       {!showCards && (
@@ -496,6 +504,7 @@ const DataTable = <T extends object>(props: DataTableProps<T>) => {
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{
             flexGrow: 1,
+            paddingBottom: bottomSpace,
           }}
           className="flex-grow flex-1 overflow-x-auto"
         >

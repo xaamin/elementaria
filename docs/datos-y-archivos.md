@@ -31,6 +31,7 @@ transparente: muestran la superficie que contiene la tabla.
 | `cards`              | `'mobile'` (cards debajo de `md`, 768 de ancho de ventana) o `'always'`. Sin ella, siempre tabla. Ver [cards](#cards-en-movil).                                                                                                    |
 | `renderCard`         | `(item, index) => ReactNode`: dibuja cada card en lugar de la armada con `card` de las columnas. Sin `cards`, equivale a `cards="mobile"`.                                                                                         |
 | `loadMore`           | Con cards: `{ hasMore, loading?, onLoadMore }`. La lista (un `FlatList` virtualizado) pide la siguiente pagina al llegar al final y oculta la paginacion; el consumidor agrega la pagina a `data`. La tabla conserva `pagination`. |
+| `bottomSpace`        | Espacio vacio, en pixeles, despues de la ultima fila o card y dentro del scroll: deja desplazar el final de la lista fuera de una barra flotante (`BulkActionBar`) sin mover la lista ni su paginacion.                            |
 
 ### Columnas
 
