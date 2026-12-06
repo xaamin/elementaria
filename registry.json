@@ -177,6 +177,26 @@
       "devDependencies": {},
       "expo": []
     },
+    "bulk-action-bar": {
+      "type": "component",
+      "files": [
+        "components/ui/bulk-action-bar/BulkActionBar.tsx",
+        "components/ui/bulk-action-bar/index.tsx"
+      ],
+      "registryDependencies": [
+        "base",
+        "box",
+        "button",
+        "hstack",
+        "text",
+        "tooltip"
+      ],
+      "dependencies": {
+        "lucide-react-native": "^0.510.0"
+      },
+      "devDependencies": {},
+      "expo": []
+    },
     "button": {
       "type": "component",
       "files": [
@@ -629,6 +649,38 @@
         "z/modal"
       ],
       "dependencies": {},
+      "devDependencies": {},
+      "expo": []
+    },
+    "navigation": {
+      "type": "component",
+      "files": [
+        "components/ui/navigation/NavDrawer.tsx",
+        "components/ui/navigation/NavItemButton.tsx",
+        "components/ui/navigation/NavigationProvider.tsx",
+        "components/ui/navigation/Sidebar.tsx",
+        "components/ui/navigation/TabBar.tsx",
+        "components/ui/navigation/index.tsx",
+        "components/ui/navigation/navigationClasses.ts",
+        "components/ui/navigation/types.ts"
+      ],
+      "registryDependencies": [
+        "base",
+        "box",
+        "divider",
+        "drawer",
+        "heading",
+        "hstack",
+        "icon",
+        "pressable",
+        "scroll-view",
+        "text",
+        "variants",
+        "vstack"
+      ],
+      "dependencies": {
+        "lucide-react-native": "^0.510.0"
+      },
       "devDependencies": {},
       "expo": []
     },

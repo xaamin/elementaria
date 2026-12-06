@@ -23,6 +23,7 @@ export type ElementariaTexts = {
   loadResultsError: string;
   typeToSearch: string;
   enterValue: string;
+  editableHint: string;
   requiredField: string;
   showPassword: string;
   hidePassword: string;
@@ -36,6 +37,10 @@ export type ElementariaTexts = {
   removeFile: (name: string) => string;
   selectAllRows: string;
   selectRow: (row: number) => string;
+  /** Count of a `BulkActionBar`: `3 selected` */
+  selectedCount: (count: number) => string;
+  clearSelection: string;
+  bulkActions: string;
   previousPage: string;
   nextPage: string;
   /** `1-10 of 30` */
@@ -55,6 +60,10 @@ export type ElementariaTexts = {
   decreaseQuantity: string;
   increaseQuantity: string;
   step: (step: number, title: string) => string;
+  /** The tab of a `TabBar` that opens the rest of the destinations */
+  more: string;
+  /** Accessible name of a navigation item with a count: `Inbox, 3` */
+  navBadge: (label: string, count: number) => string;
 };
 
 export const defaultElementariaTexts: ElementariaTexts = {
@@ -75,6 +84,7 @@ export const defaultElementariaTexts: ElementariaTexts = {
   loadResultsError: "We couldn't load the results.",
   typeToSearch: 'Type to search...',
   enterValue: 'Enter a value...',
+  editableHint: 'Enter to save · Esc to cancel',
   requiredField: 'This field is required',
   showPassword: 'Show password',
   hidePassword: 'Hide password',
@@ -88,6 +98,9 @@ export const defaultElementariaTexts: ElementariaTexts = {
   removeFile: (name) => `Remove ${name}`,
   selectAllRows: 'Select all rows',
   selectRow: (row) => `Select row ${row}`,
+  selectedCount: (count) => `${count} selected`,
+  clearSelection: 'Clear selection',
+  bulkActions: 'Actions on the selection',
   previousPage: 'Previous page',
   nextPage: 'Next page',
   pageRange: (range, total) => `${range} of ${total}`,
@@ -106,6 +119,8 @@ export const defaultElementariaTexts: ElementariaTexts = {
   decreaseQuantity: 'Decrease quantity',
   increaseQuantity: 'Increase quantity',
   step: (step, title) => `Step ${step}: ${title}`,
+  more: 'More',
+  navBadge: (label, count) => `${label}, ${count}`,
 };
 
 let texts = defaultElementariaTexts;

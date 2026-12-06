@@ -1,5 +1,6 @@
 import { Check, PencilIcon, X } from 'lucide-react-native';
-import { ReactNode, useState } from 'react';
+import { ReactNode, useRef, useState } from 'react';
+import { Platform } from 'react-native';
 
 import { useElementariaLang } from '@/components/hooks/useElementariaLang';
 
@@ -19,6 +20,12 @@ export interface EditableProps {
   placeholder?: ReactNode;
   onSave: (value: string) => void;
   validate?: (value: string) => string | void;
+  /**
+   * `buttons` (default) saves and cancels with its buttons; `keyboard` has no
+   * buttons: Enter or the return key saves, Escape cancels and leaving the
+   * field saves a valid value (an invalid one goes back to the previous)
+   */
+  actions?: 'buttons' | 'keyboard';
 }
 
 const Editable = ({
@@ -29,9 +36,16 @@ const Editable = ({
   required = false,
   type = 'text',
   placeholder: placeholderProp,
+  actions = 'buttons',
   ...inputProps
 }: EditableProps) => {
-  const { enterValue, requiredField, save, cancel } = useElementariaLang();
+  const { enterValue, requiredField, save, cancel, editableHint } =
+    useElementariaLang();
+
+  const withKeyboard = actions === 'keyboard';
+
+  // Saving or cancelling unmounts the field, which can blur it once more
+  const closing = useRef(false);
 
   const placeholder = placeholderProp ?? enterValue;
 
@@ -40,6 +54,7 @@ const Editable = ({
   const [error, setError] = useState('');
 
   const handleEdit = () => {
+    closing.current = false;
     setError(validateField(value) || '');
     setIsEditing(true);
   };
@@ -65,12 +80,14 @@ const Editable = ({
       return;
     }
 
+    closing.current = true;
     setIsEditing(false);
     setError('');
     onSave(value);
   };
 
   const handleCancel = () => {
+    closing.current = true;
     setValue(`${initialValue ?? ''}`);
     setIsEditing(false);
     setError('');
@@ -82,13 +99,44 @@ const Editable = ({
   };
 
   const handleKeyPress: NonNullable<InputTextProps['onKeyPress']> = (e) => {
-    if (e.nativeEvent.key === 'Enter' && !error) {
+    // With the keyboard, Enter saves through onSubmitEditing
+    if (e.nativeEvent.key === 'Enter' && !error && !withKeyboard) {
       handleSave();
     }
     if (e.nativeEvent.key === 'Escape') {
       handleCancel();
     }
   };
+
+  const handleBlur = () => {
+    if (closing.current) {
+      return;
+    }
+
+    if (validateField(value)) {
+      handleCancel();
+
+      return;
+    }
+
+    if (value === `${initialValue ?? ''}`) {
+      closing.current = true;
+      setIsEditing(false);
+
+      return;
+    }
+
+    handleSave();
+  };
+
+  const keyboardProps = withKeyboard
+    ? {
+        returnKeyType: 'done' as const,
+        onSubmitEditing: handleSave,
+        onBlur: handleBlur,
+        helpText: Platform.OS === 'web' ? editableHint : undefined,
+      }
+    : {};
 
   const labelDisplay = label || placeholder;
 
@@ -111,30 +159,33 @@ const Editable = ({
               isFieldDirty={value !== undefined}
               onKeyPress={handleKeyPress}
               accessibilityLabel={typeof label === 'string' ? label : undefined}
+              {...keyboardProps}
               {...inputProps}
             />
           </VStack>
 
-          <HStack className="gap-2">
-            <Button
-              variant="primary"
-              disabled={!!error}
-              accessibilityLabel={save}
-              onPress={handleSave}
-            >
-              <Check
-                size={16}
-                color="white"
-              />
-            </Button>
-            <Button
-              variant="secondary"
-              accessibilityLabel={cancel}
-              onPress={handleCancel}
-            >
-              <X size={16} />
-            </Button>
-          </HStack>
+          {!withKeyboard && (
+            <HStack className="gap-2">
+              <Button
+                variant="primary"
+                disabled={!!error}
+                accessibilityLabel={save}
+                onPress={handleSave}
+              >
+                <Check
+                  size={16}
+                  color="white"
+                />
+              </Button>
+              <Button
+                variant="secondary"
+                accessibilityLabel={cancel}
+                onPress={handleCancel}
+              >
+                <X size={16} />
+              </Button>
+            </HStack>
+          )}
         </HStack>
       )}
 
