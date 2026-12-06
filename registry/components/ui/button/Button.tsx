@@ -9,6 +9,7 @@ import {
   useContext,
 } from 'react';
 import type {
+  AccessibilityState,
   ColorValue,
   Pressable,
   Text,
@@ -26,6 +27,7 @@ import {
   Button as TheButton,
 } from '@/components/z/button';
 
+import { platformAccessibilityProps } from '../accessibility';
 import { withFrozenProps } from '../primitive';
 import {
   FOCUS_RING_CLASSES,
@@ -80,6 +82,11 @@ const ICON_WIDTHS = {
 
 export interface ButtonProps {
   accessibilityLabel?: string;
+  /**
+   * Estado accesible: `selected` para la opcion elegida de un grupo,
+   * `expanded` para un boton que abre un menu. En web se traduce a `aria-*`.
+   */
+  accessibilityState?: AccessibilityState;
   isFocused?: boolean;
   isDisabled?: boolean;
   autoFocus?: boolean;
@@ -462,7 +469,7 @@ const ButtonBase = (props: ButtonProps) => {
 
   return (
     <ButtonStyleContext.Provider value={style}>
-      <ButtonRoot {...newProps}>
+      <ButtonRoot {...platformAccessibilityProps(newProps)}>
         {indeterminate && <ButtonSpinner />}
         {renderChildren()}
       </ButtonRoot>

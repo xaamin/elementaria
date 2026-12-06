@@ -1,6 +1,7 @@
 import { isWeb } from '@gluestack-ui/utils/nativewind-utils';
 import { ChevronLeft, ChevronRight } from 'lucide-react-native';
 import { Fragment, type ReactNode } from 'react';
+import { useWindowDimensions } from 'react-native';
 
 import { cn } from '@/components/cn';
 import { useElementariaLang } from '@/components/hooks/useElementariaLang';
@@ -20,15 +21,36 @@ import { ScrollView } from '../scroll-view';
 import { Text } from '../text';
 import { TEXT_BODY, TEXT_LABEL } from '../typography';
 import { VStack } from '../vstack';
+import { DataTableCards } from './DataTableCards';
 
 export type DynamicProps = {
   [key: string]: unknown;
+};
+
+/**
+ * Where a column goes in the card of its row: `title` and `subtitle` on the
+ * left, `aside` (an amount) and `actions` (its menu) on the right, `badge`
+ * together below them and `meta` as «name value» lines
+ */
+export type DataTableCardRole =
+  'title' | 'subtitle' | 'aside' | 'badge' | 'meta' | 'actions';
+
+/** The next page of the cards, asked when their list reaches its end */
+export type DataTableLoadMore = {
+  /** Whether there is a next page to ask for */
+  hasMore: boolean;
+  /** A page on its way: no other is asked and a spinner closes the list */
+  loading?: boolean;
+  /** Asks for the next page, which the consumer appends to `data` */
+  onLoadMore: () => void;
 };
 
 export type Column<T> = {
   name: string;
   dataKey: string;
   visible?: boolean;
+  /** Its place in the card of the row; without it, the card leaves it out */
+  card?: DataTableCardRole;
   cell?: (value: any, item: T) => ReactNode | string;
   header?: (column: Column<T>) => ReactNode;
   onCell?: (item: T) => DynamicProps;
@@ -44,6 +66,18 @@ export type DataTableProps<T> = {
   pagination?: SimplePaginationLinksProps;
   onRow?: (item: T, index: number) => DynamicProps;
   empty?: ReactNode;
+  /**
+   * Cards instead of the table: `mobile` below the `md` breakpoint (768) and
+   * `always` on every screen. With `renderCard` and no `cards`, `mobile`.
+   */
+  cards?: 'mobile' | 'always';
+  /** Draws each card instead of the one built from the `card` of the columns */
+  renderCard?: (item: T, index: number) => ReactNode;
+  /**
+   * With cards, the next page loads when their list reaches its end instead
+   * of the pagination links; the table keeps `pagination`
+   */
+  loadMore?: DataTableLoadMore;
 } & (
   | { rowKey?: string | ((item: T) => RowKey); rowSelection?: undefined }
   | { rowKey: string | ((item: T) => RowKey); rowSelection: RowSelection<T> }
@@ -62,7 +96,7 @@ export type RowSelection<T> = {
   disabled?: boolean;
 };
 
-type SelectionState<T> = {
+export type SelectionState<T> = {
   selectedKeys: Set<RowKey>;
   allSelected: boolean;
   partiallySelected: boolean;
@@ -103,6 +137,9 @@ export type SimplePaginationLinksProps = {
   perPage: number;
   onPaginationChange: (pagination: PaginationChange) => void;
 };
+
+/** The `md` breakpoint: below it, `cards="mobile"` draws cards */
+const CARDS_BREAKPOINT = 768;
 
 // The table primitive sets `text-[16px] leading-[22px] px-6 py-[14px]` and a
 // weight of its own on every cell: take the type scale and a denser padding.
@@ -364,8 +401,19 @@ const DataTable = <T extends object>(props: DataTableProps<T>) => {
     empty,
     rowSelection,
     rowKey,
+    cards,
+    renderCard,
+    loadMore,
     ...rest
   } = props;
+
+  const { width } = useWindowDimensions();
+
+  const cardsMode = cards ?? (renderCard ? 'mobile' : undefined);
+
+  const showCards =
+    cardsMode === 'always' ||
+    (cardsMode === 'mobile' && width < CARDS_BREAKPOINT);
 
   const { currentPage = 1 } = pagination || {};
 
@@ -431,33 +479,49 @@ const DataTable = <T extends object>(props: DataTableProps<T>) => {
 
   return (
     <>
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={{
-          flexGrow: 1,
-        }}
-        className="flex-grow flex-1 overflow-x-auto"
-      >
-        <VStack className="flex-1">
-          <Table className={cn('w-full', className)}>
-            <TableHeading
-              columns={visibleColumns}
-              selection={selection}
-              empty={data.length === 0}
-            />
-            <TableContent
-              columns={visibleColumns}
-              data={data}
-              rowKey={rowKey}
-              selection={selection}
-              {...rest}
-            />
-          </Table>
-          {isEmpty && empty}
-        </VStack>
-      </ScrollView>
+      {showCards && (
+        <DataTableCards
+          columns={visibleColumns}
+          data={data}
+          keyOf={(item, index) => getRowKey(item, index, rowKey)}
+          onRow={rest.onRow}
+          selection={selection}
+          renderCard={renderCard}
+          empty={isEmpty ? empty : null}
+          loadMore={loadMore}
+        />
+      )}
+      {!showCards && (
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={{
+            flexGrow: 1,
+          }}
+          className="flex-grow flex-1 overflow-x-auto"
+        >
+          <VStack className="flex-1">
+            <Table className={cn('w-full', className)}>
+              <TableHeading
+                columns={visibleColumns}
+                selection={selection}
+                empty={data.length === 0}
+              />
+              <TableContent
+                columns={visibleColumns}
+                data={data}
+                rowKey={rowKey}
+                selection={selection}
+                {...rest}
+              />
+            </Table>
+            {isEmpty && empty}
+          </VStack>
+        </ScrollView>
+      )}
 
-      {!!pagination && !isEmpty && <SimplePaginationLinks {...pagination} />}
+      {!!pagination && !isEmpty && !(showCards && loadMore) && (
+        <SimplePaginationLinks {...pagination} />
+      )}
     </>
   );
 };

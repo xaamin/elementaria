@@ -6,6 +6,7 @@ import type {
 } from 'react';
 import type { Pressable, ScrollView, View } from 'react-native';
 
+import { cn } from '@/components/cn';
 import { useMounted } from '@/components/hooks/useMounted';
 import {
   DrawerBackdrop,
@@ -29,6 +30,8 @@ export interface DrawerProps {
   anchor?: 'left' | 'right' | 'top' | 'bottom';
   onClose: () => void;
   children?: React.ReactNode;
+  /** Classes added to the panel, such as a maximum width (`max-w-[500px]`) */
+  contentClassName?: string;
 }
 
 export type DrawerHeaderProps = ComponentProps<typeof View> &
@@ -74,6 +77,7 @@ const BaseDrawer = ({
   isOpen,
   onClose,
   children,
+  contentClassName: extraClassName,
 }: PropsWithChildren<DrawerProps>) => {
   // With @gluestack-ui/core 5 an overlay first rendered open never unmounts
   // after closing (its exit animation no longer resets the overlay state), so
@@ -94,7 +98,7 @@ const BaseDrawer = ({
       onClose={onClose}
     >
       <DrawerBackdrop />
-      <DrawerContent className={contentClassName}>
+      <DrawerContent className={cn(contentClassName, extraClassName)}>
         <MenuLayerContext.Provider value={MENU_LAYER_DIALOG}>
           {children}
         </MenuLayerContext.Provider>

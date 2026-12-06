@@ -529,7 +529,9 @@ filtro del selector cuando todos sus elementos son MIME. En ambos casos, cada
 archivo elegido se comprueba despues contra `accept` y un archivo que no
 coincide rechaza toda la seleccion, sin llamar `onChange`.
 
-Muestra los nombres de la ultima seleccion valida separados por comas, pero
+Muestra los nombres de la ultima seleccion valida separados por comas (los
+tres primeros; el resto lo resume `moreFiles(count)` de
+[`useElementariaLang`](../README.md#textos-e-idioma), «and 11 more»), pero
 no permite quitarlos; para listas editables usar
 [FileUploader](datos-y-archivos.md#fileuploader). Mientras el selector esta
 abierto la zona queda ocupada (`busy`) e ignora nuevas pulsaciones. No acepta
