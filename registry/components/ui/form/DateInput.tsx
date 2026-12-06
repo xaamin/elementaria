@@ -19,12 +19,15 @@ import { useElementariaLang } from '@/components/hooks/useElementariaLang';
 import type { ElementariaTexts } from '@/components/lib/elementariaLang';
 import { Box } from '@/components/ui/box';
 import { Button } from '@/components/ui/button';
+import { Drawer } from '@/components/ui/drawer';
+import { Heading } from '@/components/ui/heading';
 import { Icon } from '@/components/ui/icon';
 import { Modal } from '@/components/ui/modal';
 import type { PressableProps } from '@/components/ui/pressable';
 import { Pressable } from '@/components/ui/pressable';
 import { ScrollView } from '@/components/ui/scroll-view';
 import { Text } from '@/components/ui/text';
+import { TEXT_TITLE } from '@/components/ui/typography';
 import {
   Popover,
   PopoverBackdrop,
@@ -39,6 +42,10 @@ export type { DateInputProps } from './DateInput.types';
 type CalendarView = 'days' | 'years' | 'months';
 
 const YEARS_PER_PAGE = 12;
+
+// Below `md` the calendar opens as a full-width bottom sheet: a centered modal
+// on a phone squeezes the grid and wraps its actions.
+const SHEET_MAX_WIDTH = 768;
 
 const MONTHS = Array.from({ length: 12 }, (_, month) => month);
 
@@ -90,6 +97,7 @@ export function DateInput({
   const selectedDay = validDay(value);
   const usePanel =
     presentation === 'auto' && Platform.OS === 'web' && width >= 768;
+  const useSheet = !usePanel && width < SHEET_MAX_WIDTH;
   const fieldLabel =
     accessibilityLabel ?? (typeof label === 'string' ? label : texts.date);
   const viewDate = fromDateId(monthId);
@@ -411,7 +419,28 @@ export function DateInput({
       ) : (
         renderTrigger()
       )}
-      {!usePanel && isOpen && !blocked && (
+      {useSheet && isOpen && !blocked && (
+        <Drawer
+          isOpen
+          anchor="bottom"
+          onClose={closeCalendar}
+          contentClassName="h-auto max-h-[90%] px-4 pb-8 pt-5"
+        >
+          <Drawer.Header className="mb-2">
+            <Heading
+              size="md"
+              className={TEXT_TITLE}
+            >
+              {fieldLabel}
+            </Heading>
+          </Drawer.Header>
+          <Drawer.Body>{calendarContent}</Drawer.Body>
+          <Drawer.Footer className="mt-2 flex-row justify-end gap-2">
+            {actions}
+          </Drawer.Footer>
+        </Drawer>
+      )}
+      {!usePanel && !useSheet && isOpen && !blocked && (
         <Modal
           isOpen
           size="sm"
