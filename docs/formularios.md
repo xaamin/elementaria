@@ -218,10 +218,14 @@ Hoy emite el dia ISO y cierra; Limpiar emite `''`; Cancelar, Escape, atras o
 cerrar el modal no cambian el valor. No incluye horas ni convierte zonas horarias.
 Cada campo aisla su seleccion mediante un identificador de calendario propio.
 
-`presentation="modal"` es el valor predeterminado y mantiene el modal en todas
-las plataformas. Con `presentation="auto"`, web muestra un panel anclado al
-campo desde `md` (768 px); en `xs` y `sm` (menos de 768 px), iOS y Android
-mantiene el modal. El panel tiene 360 px de ancho, limitado por la ventana;
+Con menos de 768 px de ancho (`xs` y `sm`), en todas las plataformas, el
+calendario se abre en una hoja inferior a todo el ancho (`Drawer` con
+`anchor="bottom"`) con el mismo titulo y las mismas acciones del modal; desde
+`md` se abre en el modal centrado.
+`presentation="modal"` es el valor predeterminado y mantiene ese comportamiento
+en todas las plataformas. Con `presentation="auto"`, web muestra un panel
+anclado al campo desde `md` (768 px); en `xs` y `sm`, y en iOS y Android,
+mantiene la hoja inferior o el modal. El panel tiene 360 px de ancho, limitado por la ventana;
 prefiere abrir debajo y puede abrir arriba si no hay espacio. Usa el overlay
 de Popover para no quedar recortado por el formulario, cierra al pulsar fuera
 o Escape, devuelve el foco al campo y conserva las mismas acciones del modal.

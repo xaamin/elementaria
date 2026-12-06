@@ -478,6 +478,8 @@
         "base",
         "box",
         "button",
+        "drawer",
+        "heading",
         "hstack",
         "icon",
         "modal",
