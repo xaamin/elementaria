@@ -29,6 +29,8 @@ export type DataTableCardsProps<T> = {
   renderCard?: (item: T, index: number) => ReactNode;
   empty?: ReactNode;
   loadMore?: DataTableLoadMore;
+  /** Empty space after the last card, inside the scroll */
+  bottomSpace?: number;
 };
 
 /** The value of a column for an item, as the table cell shows it */
@@ -70,6 +72,7 @@ const DataTableCards = <T extends object & { [key: string]: any }>({
   renderCard,
   empty,
   loadMore,
+  bottomSpace,
 }: DataTableCardsProps<T>) => {
   const { selectRow } = useElementariaLang();
 
@@ -211,6 +214,9 @@ const DataTableCards = <T extends object & { [key: string]: any }>({
       onEndReachedThreshold={0.5}
       showsVerticalScrollIndicator={false}
       style={{ flex: 1 }}
+      contentContainerStyle={
+        bottomSpace ? { paddingBottom: bottomSpace } : undefined
+      }
     />
   );
 };
