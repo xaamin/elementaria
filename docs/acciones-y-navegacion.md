@@ -454,6 +454,292 @@ de cada item se ignora. Un `className` propio reemplaza el default completo
 un color fijo, no un token del tema.
 `Accordion.Trigger` envuelve un string en `Accordion.Title`.
 
+## BulkActionBar
+
+Fuente: [BulkActionBar.tsx](../bulk-action-bar/BulkActionBar.tsx).
+
+Barra flotante con las acciones sobre las filas seleccionadas de un listado
+(acciones masivas): el conteo, un boton para quitar la seleccion y un boton
+de solo icono por accion. No dibuja nada con `count` en cero.
+
+```tsx
+import { DownloadIcon, RefreshCwIcon } from 'lucide-react-native';
+
+import { BulkActionBar } from '@/components/ui/bulk-action-bar';
+import type { BulkAction } from '@/components/ui/bulk-action-bar';
+
+const actions: BulkAction[] = [
+  {
+    id: 'refresh',
+    icon: RefreshCwIcon,
+    label: 'Actualizar',
+    onPress: refresh,
+    loading: refreshing,
+  },
+  {
+    id: 'download',
+    icon: DownloadIcon,
+    label: 'Descargar',
+    onPress: download,
+    disabled: !canDownload,
+  },
+];
+
+<VStack className="relative min-h-0 flex-1">
+  <VStack
+    className={selected.length ? 'min-h-0 flex-1 pb-20' : 'min-h-0 flex-1'}
+  >
+    <DataTable
+      columns={columns}
+      data={rows}
+      rowKey="id"
+      rowSelection={{ selectedRowKeys, onChange }}
+    />
+  </VStack>
+  <BulkActionBar
+    count={selected.length}
+    actions={actions}
+    onClearSelection={clear}
+  />
+</VStack>;
+```
+
+| Prop                 | Contrato                                                                                                                                     |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `count`              | Elementos seleccionados, obligatorio. Con `0` (o menos) retorna `null`.                                                                      |
+| `actions`            | `BulkAction[]`: `{ id?, icon, label, onPress, disabled?, loading? }`. `id` es la clave; sin ella, `label`.                                   |
+| `onClearSelection`   | Lo llama el primer boton (icono `X`).                                                                                                        |
+| `label`              | Texto del conteo; por omision `selectedCount(count)` de los textos (`3 selected`).                                                           |
+| `clearLabel`         | Nombre del boton para quitar la seleccion; por omision `clearSelection` (`Clear selection`).                                                 |
+| `accessibilityLabel` | Nombre de la barra (rol `toolbar`); por omision `bulkActions` (`Actions on the selection`).                                                  |
+| `variant`            | `dark` (por omision) o `light`. Usan las superficies fijas del tema (`bg-fixed-dark`, `bg-fixed-light`), que no se invierten en modo oscuro. |
+| `className`          | Clases del contenedor de posicion (`absolute bottom-3 left-0 right-0 items-center px-4`).                                                    |
+
+- Cada accion es un `Button` con `icon` y `rounded` en la variante de la
+  barra; su `label` es el `accessibilityLabel` y, en web, un `Tooltip`
+  arriba del boton. `loading` cambia el icono por el spinner (`indeterminate`)
+  y lo marca `busy`; `disabled` lo bloquea.
+- La pastilla mide hasta `max-w-[500px]`, centrada, con `shadow-lg`.
+- Es absoluta: el contenedor debe ser `relative` y reservar espacio inferior
+  mientras se ve (por ejemplo `pb-20` en el listado) para no tapar la ultima
+  fila. Colocarla dentro del area de contenido del layout, no fuera de el, para
+  que no cubra las pestanas de movil.
+- No guarda la seleccion ni ejecuta las acciones: el consumidor controla
+  `rowSelection`, el estado de carga, los errores y limpia la seleccion.
+- En nativo el rol `toolbar` no se expone como elemento accesible propio
+  (React Native solo lo anuncia en vistas `accessible`); sus botones si.
+
+## Navegacion: Sidebar, TabBar y NavDrawer
+
+Fuente: [navigation/](../navigation/index.ts).
+
+La navegacion de una app: la barra lateral (`Sidebar`), las pestanas al pie
+de una pantalla angosta (`TabBar`) y los destinos en un drawer
+(`NavDrawer`, el «More» de `TabBar`). No dependen de ningun router: cada
+proyecto les da la ruta actual y la forma de navegar con un adaptador en
+`NavigationProvider`.
+
+### Adaptador del router
+
+```tsx
+import { usePathname, useRouter, type Href } from 'expo-router';
+
+import { NavigationProvider } from '@/components/ui/navigation';
+
+const ExpoNavigationProvider = ({ children }: PropsWithChildren) => {
+  const pathname = usePathname();
+  const { navigate } = useRouter();
+
+  return (
+    <NavigationProvider
+      value={{ pathname, navigate: (href) => navigate(href as Href) }}
+    >
+      {children}
+    </NavigationProvider>
+  );
+};
+```
+
+| Miembro de `NavigationAdapter` | Contrato                                                                                                                |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| `pathname`                     | Ruta actual, como `/invoices/12`.                                                                                       |
+| `navigate(href)`               | Abre una ruta. Con Expo Router conviene `navigate` (no `push`) para que un `Tabs` cambie a la pestana ya montada.       |
+| `isActive?(pathname, href)`    | Cuando un item esta activo. Por omision `isNavItemActive`: la ruta es su `href` o una subruta, por segmentos completos. |
+
+- Se monta una vez, arriba de los layouts. Sin proveedor los componentes se
+  dibujan igual: nada esta activo y pulsar no hace nada.
+- `activeHref` y `onNavigate(href, item)` de cada componente ganan al
+  proveedor: para navegar por estado (un asistente, pestanas dentro de un
+  modal), la documentacion o las pruebas sin router.
+- Pulsar el item de la ruta actual no navega; desde una subruta si
+  (regresa al item).
+
+### Items y grupos
+
+```tsx
+import { FileCheck2Icon, FileTextIcon, InboxIcon } from 'lucide-react-native';
+
+import type { NavGroup, NavItem } from '@/components/ui/navigation';
+
+const tabs: NavItem[] = [
+  { href: '/invoices', label: 'Facturas', icon: FileTextIcon },
+  { href: '/inbox', label: 'Buzon', icon: InboxIcon, badge: 3 },
+  {
+    href: '/status',
+    label: 'Estatus',
+    icon: FileCheck2Icon,
+    classNames: { item: { active: 'bg-amber-100' } },
+  },
+];
+
+const groups: NavGroup[] = [
+  { label: 'Herramientas', items: tabs },
+  { label: 'Ajustes', items: [settings] },
+];
+```
+
+| `NavItem`            | Contrato                                                                                                   |
+| -------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `href`               | Ruta que abre; tambien decide cuando esta activo. Es la clave del item.                                    |
+| `label`              | Texto y nombre accesible.                                                                                  |
+| `icon`, `activeIcon` | Componentes de icono (`lucide-react-native`); `activeIcon` reemplaza a `icon` mientras esta activo.        |
+| `badge`              | Un numero (se muestra hasta `99+` y se anuncia con `navBadge(label, count)`: `Inbox, 3`) o un `ReactNode`. |
+| `disabled`           | No navega, se anuncia deshabilitado y lleva `opacity-50`.                                                  |
+| `accessibilityLabel` | Reemplaza el nombre accesible completo, conteo incluido.                                                   |
+| `classNames`         | Clases de este item, sobre las del componente.                                                             |
+
+La insignia va sobre el icono; un item sin icono la muestra despues del
+texto.
+
+### Sidebar
+
+```tsx
+<Sidebar
+  items={groups}
+  variant="expanded"
+  tone="primary"
+  header={<Logo />}
+  footer={<AccountMenu />}
+/>
+```
+
+| Prop                             | Contrato                                                                                     |
+| -------------------------------- | -------------------------------------------------------------------------------------------- |
+| `items`                          | `NavGroup[]`.                                                                                |
+| `variant`                        | `mini` (por omision): un riel de `w-16` con solo iconos. `expanded`: `w-[260px]` con textos. |
+| `tone`                           | Colores del item activo; `neutral` por omision.                                              |
+| `size`                           | `sm`, `md` (por omision) o `lg`: icono, alto del item y texto.                               |
+| `showGroupLabels`                | Titulos de los grupos; por omision solo en `expanded`.                                       |
+| `header`, `footer`               | Arriba de los items y al pie de la barra (por ejemplo, el menu de la cuenta).                |
+| `classNames`                     | `SidebarClassNames`: ver [Personalizacion](#personalizacion).                                |
+| `renderItem`, `renderGroupLabel` | Dibujan el contenido de cada item o titulo de grupo.                                         |
+| `activeHref`, `onNavigate`       | Reemplazan al proveedor.                                                                     |
+
+Los items son `button` con `selected` cuando estan activos. En `mini`, un
+item sin icono muestra su texto. Los iconos miden `xl` en el riel, `lg` en las
+pestanas y `md` en las filas (`size="md"`); `sm` y `lg` los ajustan. Los grupos van
+en un `ScrollView`; `header` y `footer` quedan fijos.
+
+### TabBar
+
+```tsx
+<TabBar
+  items={tabs}
+  more={[{ items: [usage] }, { items: [settings] }]}
+  classNames={{ root: 'md:hidden' }}
+/>
+```
+
+| Prop                       | Contrato                                                                                                        |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `items`                    | `NavItem[]`, los destinos mas usados; conviene no pasar de cuatro.                                              |
+| `more`                     | `NavGroup[]` del drawer de «More». Sin ellos (y sin sobrantes de `maxItems`) no hay «More».                     |
+| `maxItems`                 | Pestanas visibles contando «More»; las que sobran van primero en su drawer, como un grupo mas.                  |
+| `showLabels`               | Textos bajo los iconos; `true` por omision.                                                                     |
+| `moreLabel`, `moreIcon`    | Texto e icono de «More»; por omision `more` de los textos (`More`) y tres puntos.                               |
+| `tone`                     | Colores de la pestana activa; `primary` por omision.                                                            |
+| `size`                     | `sm`, `md` o `lg`.                                                                                              |
+| `classNames`               | `TabBarClassNames`: las partes del item mas `root` y `more` (clases de la pestana «More», sobre las de `item`). |
+| `drawerClassNames`         | `NavDrawerClassNames` del drawer de «More».                                                                     |
+| `renderItem`               | Dibuja cada pestana, «More» incluida (su `href` es `#more`); no los items del drawer.                           |
+| `activeHref`, `onNavigate` | Reemplazan al proveedor; tambien los usa el drawer.                                                             |
+
+- La barra es `tablist` y cada pestana `tab` con `selected`. En nativo el
+  `tablist` no es un elemento accesible propio (React Native solo anuncia
+  roles en vistas `accessible`); sus pestanas si.
+- «More» queda seleccionada cuando la ruta es de un item de su drawer.
+- Ocupa su lugar en el layout (`shrink-0`): no hace falta reservar espacio.
+  No se oculta sola en pantallas anchas; usa `classNames.root` (`md:hidden`).
+
+### NavDrawer
+
+```tsx
+<NavDrawer
+  isOpen={open}
+  onClose={() => setOpen(false)}
+  title="Menu"
+  groups={groups}
+/>
+```
+
+| Prop                                                         | Contrato                                                                                                          |
+| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| `isOpen`, `onClose`, `title`, `groups`                       | Obligatorios. Cada grupo va separado del anterior con un `Divider`.                                               |
+| `anchor`, `drawerSize`                                       | Lado y ancho del `Drawer`; `left` y `lg` por omision.                                                             |
+| `tone`, `size`                                               | Como en `Sidebar`; `neutral` y `md` por omision.                                                                  |
+| `showGroupLabels`                                            | Titulos de los grupos; ocultos por omision.                                                                       |
+| `footer`                                                     | Despues de los grupos.                                                                                            |
+| `classNames`                                                 | `NavDrawerClassNames`: las del item mas `content` (el panel), `title`, `body`, `group`, `groupLabel` y `divider`. |
+| `renderItem`, `renderGroupLabel`, `activeHref`, `onNavigate` | Como en `Sidebar`.                                                                                                |
+
+Elegir un item cierra el drawer y despues navega.
+
+### Personalizacion
+
+Cuatro niveles, del mas simple al mas completo; se combinan.
+
+1. **`tone`**: el color del item activo con una prop, de las variantes de
+   `ToneVariant` (`primary`, `neutral`, `success`...). En `Sidebar` y
+   `NavDrawer` llena el item (`bg-primary-50`) y colorea icono y texto
+   (`text-primary-600`); en `TabBar` solo colorea.
+2. **`classNames`**: clases por parte. Las partes de cada item (`item`,
+   `icon`, `label`) aceptan un string o un objeto por estado
+   (`NavStateClasses`); `badge` y `badgeText` son strings.
+
+   ```tsx
+   <Sidebar
+     items={groups}
+     classNames={{
+       root: 'w-20 bg-slate-900 border-slate-800',
+       group: 'gap-2',
+       item: {
+         base: 'rounded-full',
+         hover: 'bg-slate-800',
+         pressed: 'bg-slate-700',
+         active: 'bg-emerald-600',
+         disabled: 'opacity-40',
+       },
+       icon: { base: 'text-slate-400', active: 'text-white' },
+       badge: 'bg-amber-500',
+       footer: 'border-t border-slate-800',
+     }}
+   />
+   ```
+
+3. **`classNames` de cada item**, sobre las del componente.
+4. **`renderItem(item, state)`**: dibuja el contenido. El componente
+   conserva el `Pressable`, la navegacion, el nombre accesible, el
+   `selected` y el hover; `state` trae `{ active, hovered, pressed, disabled }`.
+
+- Los estados se aplican en este orden y los ultimos ganan: `base`,
+  `hover` (solo web), `pressed`, `active`, `disabled`.
+- Todo pasa por `cn` (`tailwind-merge`): una clase propia reemplaza la del
+  componente en lugar de chocar con ella (`bg-slate-900` sustituye a
+  `bg-background-50`). Orden: valores por omision, `tone`, `classNames` del
+  componente y `classNames` del item.
+- Escribe clases completas y literales; NativeWind no detecta las armadas
+  con plantillas (`bg-${color}-600`).
+
 ## PanelOptions
 
 Fuente: [PanelOptions.tsx](../panel-options/PanelOptions.tsx).

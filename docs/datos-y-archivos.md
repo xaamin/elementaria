@@ -370,10 +370,16 @@ Fuente: [Editable.tsx](../editable/Editable.tsx).
 | `validate(value)` | Retorna mensaje string o void; con error bloquea Guardar.                                                     |
 | `type`            | `'text'` por defecto; se pasa al `Input` de edicion.                                                          |
 | `placeholder`     | `enterValue` de [`useElementariaLang`](../README.md#textos-e-idioma) por defecto; al campo solo si es string. |
+| `actions`         | `'buttons'` por defecto; `'keyboard'` edita sin botones (ver abajo).                                          |
 
 Muestra `label || placeholder` junto al lapiz; no representa automaticamente
 `value` como etiqueta. Al pulsar el boton entra a edicion con un campo
 nombrado por `label` y los botones "Guardar" y "Cancelar". Enter guarda si no hay error; Escape cancela.
+Con `actions="keyboard"` no hay botones: Enter o la tecla de retorno
+(`returnKeyType="done"`) guarda, Escape cancela y salir del campo guarda un
+valor valido o regresa al anterior si no lo es; en web el campo muestra la
+ayuda `editableHint` («Enter to save · Esc to cancel»). Sirve en movil, donde
+cerrar el teclado o tocar fuera guarda.
 La validacion requerida muestra el texto `requiredField` de [`useElementariaLang`](../README.md#textos-e-idioma).
 
 La validacion corre al entrar a edicion, al cambiar el texto y de nuevo al
