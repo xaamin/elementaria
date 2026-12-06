@@ -5,7 +5,8 @@
 ## DataTable
 
 Fuente: [datatable/DataTable.tsx](../datatable/DataTable.tsx).
-Exports: `DataTable`, tipos `Column<T>`, `PaginationChange`,
+Exports: `DataTable`, tipos `Column<T>`, `DataTableCardRole`,
+`DataTableLoadMore`, `PaginationChange`,
 `DataTableProps<T>`, `SimplePaginationLinksProps`, `DynamicProps`,
 `RowKey`, `RowSelection<T>` y `SelectionChange<T>`.
 
@@ -15,18 +16,21 @@ con cabecera sticky web y una fila espaciadora tras cada fila de datos.
 La cabecera, las filas sin franja y las espaciadoras tienen fondo
 transparente: muestran la superficie que contiene la tabla.
 
-| Prop                 | Contrato                                                                                                                                          |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `columns`            | `Column<T>[]`, obligatoria.                                                                                                                       |
-| `data`               | `T[]`, obligatoria. Pasar `[]` durante la inicializacion, no `undefined`.                                                                         |
-| `className`          | Clase de la tabla, no del ScrollView.                                                                                                             |
-| `stripped`           | Booleano; este es el nombre implementado, no `striped`. Aplica fondo `muted` a las filas de indice par (0, 2, ...); las demas son transparentes.  |
-| `hoverable`          | `true` por defecto; agrega fondo hover `muted`.                                                                                                   |
-| `onRow(item, index)` | Devuelve props dinamicas para la fila. Con `onPress` u `onClick` agrega `cursor-pointer`.                                                         |
-| `rowKey`             | Nombre del campo de clave o `(item: T) => string \| number`; obligatorio con `rowSelection`. Sin seleccion es opcional y usa indices si se omite. |
-| `rowSelection`       | Seleccion controlada con `selectedRowKeys` y `onChange({ selectedRowKeys, selectedRows })`. Agrega checkboxes de cabecera y filas.                |
-| `empty`              | ReactNode para vacio de primera pagina. No hay vacio automatico.                                                                                  |
-| `pagination`         | Objeto de paginacion simple; no recorta `data`: el consumidor carga cada pagina.                                                                  |
+| Prop                 | Contrato                                                                                                                                                                                                                           |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `columns`            | `Column<T>[]`, obligatoria.                                                                                                                                                                                                        |
+| `data`               | `T[]`, obligatoria. Pasar `[]` durante la inicializacion, no `undefined`.                                                                                                                                                          |
+| `className`          | Clase de la tabla, no del ScrollView.                                                                                                                                                                                              |
+| `stripped`           | Booleano; este es el nombre implementado, no `striped`. Aplica fondo `muted` a las filas de indice par (0, 2, ...); las demas son transparentes.                                                                                   |
+| `hoverable`          | `true` por defecto; agrega fondo hover `muted`.                                                                                                                                                                                    |
+| `onRow(item, index)` | Devuelve props dinamicas para la fila. Con `onPress` u `onClick` agrega `cursor-pointer`.                                                                                                                                          |
+| `rowKey`             | Nombre del campo de clave o `(item: T) => string \| number`; obligatorio con `rowSelection`. Sin seleccion es opcional y usa indices si se omite.                                                                                  |
+| `rowSelection`       | Seleccion controlada con `selectedRowKeys` y `onChange({ selectedRowKeys, selectedRows })`. Agrega checkboxes de cabecera y filas.                                                                                                 |
+| `empty`              | ReactNode para vacio de primera pagina. No hay vacio automatico.                                                                                                                                                                   |
+| `pagination`         | Objeto de paginacion simple; no recorta `data`: el consumidor carga cada pagina.                                                                                                                                                   |
+| `cards`              | `'mobile'` (cards debajo de `md`, 768 de ancho de ventana) o `'always'`. Sin ella, siempre tabla. Ver [cards](#cards-en-movil).                                                                                                    |
+| `renderCard`         | `(item, index) => ReactNode`: dibuja cada card en lugar de la armada con `card` de las columnas. Sin `cards`, equivale a `cards="mobile"`.                                                                                         |
+| `loadMore`           | Con cards: `{ hasMore, loading?, onLoadMore }`. La lista (un `FlatList` virtualizado) pide la siguiente pagina al llegar al final y oculta la paginacion; el consumidor agrega la pagina a `data`. La tabla conserva `pagination`. |
 
 ### Columnas
 
@@ -37,6 +41,7 @@ type Column<T> = {
   name: string;
   dataKey: string;
   visible?: boolean;
+  card?: 'title' | 'subtitle' | 'aside' | 'badge' | 'meta' | 'actions';
   cell?: (value: any, item: T) => ReactNode | string;
   header?: (column: Column<T>) => ReactNode;
   onCell?: (item: T) => { [key: string]: unknown };
@@ -68,6 +73,52 @@ tipo de `item` en consumidores.
   conserva con la `className` de `onCell`. Cada celda es un `Text`, salvo la
   que contiene el checkbox de seleccion: el contenido de `cell` queda dentro
   de ese texto. Comprobar anchos y scroll horizontal.
+
+### Cards en movil
+
+Con `cards`, cada fila se dibuja como una card (`DataTableCards.tsx`) cuando
+la ventana es angosta (`'mobile'`) o siempre (`'always'`). Cada columna va
+donde dice su `card` y conserva su `cell`; las columnas sin `card` no salen
+en la card (tampoco su encabezado):
+
+| `card`     | Lugar en la card                                                         |
+| ---------- | ------------------------------------------------------------------------ |
+| `title`    | Arriba a la izquierda, en negritas (por ejemplo, el UUID o el nombre).   |
+| `subtitle` | Debajo del titulo, como texto secundario.                                |
+| `aside`    | Arriba a la derecha, como un importe.                                    |
+| `actions`  | Arriba a la derecha, despues de `aside`: el menu de la fila.             |
+| `badge`    | Juntos en una fila debajo del titulo, sin el nombre de la columna.       |
+| `meta`     | Una linea por columna: su `name` a la izquierda y el valor a la derecha. |
+
+Las cards son un `FlatList` (`components/ui/flat-list`) con
+`accessibilityRole="list"`, fuera del ScrollView de la tabla: solo dibuja
+las que se ven. Con `loadMore` llama `onLoadMore` al acercarse al final
+(`hasMore` y sin `loading`) y muestra un `Spinner` mientras llega; el
+consumidor agrega esa pagina a las anteriores, y al cambiar filtros o la
+pagina de la tabla las reemplaza.
+
+La seleccion pone el checkbox de la fila al inicio de la card y `onRow`
+con `onPress` u `onClick` la vuelve presionable. Con `renderCard` el
+consumidor dibuja la card completa: recibe el `item` y su indice, y la
+tabla solo pone la clave, la separacion, el vacio y la paginacion (sin
+checkbox ni `onRow`).
+
+```tsx
+const columns: Column<Factura>[] = [
+  { name: 'UUID', dataKey: 'uuid', card: 'title' },
+  { name: 'Emisor', dataKey: 'emisor', card: 'meta' },
+  { name: 'Total', dataKey: 'total', card: 'aside' },
+  { name: 'Estatus', dataKey: 'estatus', card: 'badge', cell: estatusBadge },
+  { name: 'Acciones', dataKey: 'id', card: 'actions', cell: menuDeFila },
+];
+
+<DataTable
+  columns={columns}
+  data={facturas}
+  rowKey="id"
+  cards="mobile"
+/>;
+```
 
 En [web](../../z/table/index.web.tsx) la base representa table/tr/td DOM:
 las props de `onRow` se reenvian sin traducir eventos. Para interaccion
@@ -413,7 +464,7 @@ para nativo usar [`Input type="file"`](#archivos-con-input-typefile) o
 | `files`                  | `UploadFileCollection`: `FileList` o arreglo readonly de `File`; representa la seleccion controlada. |
 | `onChange(files)`        | Recibe `File[]` con la seleccion combinada con archivos existentes.                                  |
 | `onDelete(index, file?)` | Opcional; si existe, el consumidor actualiza `files`.                                                |
-| `showSelectedFilesList`  | `true`; muestra `FileListUploader`.                                                                    |
+| `showSelectedFilesList`  | `true`; muestra `FileListUploader`.                                                                  |
 | `hideOnSelectFiles`      | `false`; tiene una discrepancia de render descrita abajo.                                            |
 | `label`                  | `clickToUpload` de [`useElementariaLang`](../README.md#textos-e-idioma).                             |
 | `containerClassName`     | Clases combinadas con `p-4 gap-4`.                                                                   |

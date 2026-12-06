@@ -279,14 +279,18 @@
       "type": "component",
       "files": [
         "components/ui/datatable/DataTable.tsx",
+        "components/ui/datatable/DataTableCards.tsx",
         "components/ui/datatable/index.tsx"
       ],
       "registryDependencies": [
         "base",
         "button",
         "checkbox",
+        "flat-list",
         "hstack",
+        "pressable",
         "scroll-view",
+        "spinner",
         "text",
         "vstack",
         "z/table"

@@ -15,6 +15,9 @@ import { placeholderTextClassName } from './placeholder';
 
 export type FileInputAsset = DocumentPickerAsset;
 
+/** The names shown of a selection; the rest are counted (`and 11 more`) */
+const VISIBLE_FILES = 3;
+
 export type FileInputProps = InputWrapperProps & {
   accept?: string;
   multiple?: boolean;
@@ -26,7 +29,7 @@ export type FileInputProps = InputWrapperProps & {
 };
 
 const FileInput = (props: FileInputProps) => {
-  const { selectFile, fileRejected } = useElementariaLang();
+  const { selectFile, fileRejected, moreFiles } = useElementariaLang();
 
   const {
     children,
@@ -55,6 +58,16 @@ const FileInput = (props: FileInputProps) => {
   const [selecting, setSelecting] = useState(false);
   const pending = useRef(false);
   const blocked = disabled || isDisabled || isReadOnly || selecting;
+  const hidden = files.length - VISIBLE_FILES;
+  let selected = files
+    .slice(0, VISIBLE_FILES)
+    .map((file) => file.name)
+    .join(', ');
+
+  if (hidden > 0) {
+    selected = `${selected} ${moreFiles(hidden)}`;
+  }
+
   async function handlePress() {
     if (blocked || pending.current) {
       return;
@@ -167,9 +180,7 @@ const FileInput = (props: FileInputProps) => {
             files.length ? 'text-typography-700' : placeholderTextClassName,
           )}
         >
-          {files.length
-            ? files.map((file) => file.name).join(', ')
-            : placeholder}
+          {files.length ? selected : placeholder}
         </Text>
       </Pressable>
       {children}

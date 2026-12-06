@@ -31,6 +31,8 @@ export type ElementariaTexts = {
   clickToUpload: string;
   fileReadError: string;
   fileRejected: (name: string) => string;
+  /** After the first names of a long selection: `and 11 more` */
+  moreFiles: (count: number) => string;
   removeFile: (name: string) => string;
   selectAllRows: string;
   selectRow: (row: number) => string;
@@ -82,6 +84,7 @@ export const defaultElementariaTexts: ElementariaTexts = {
   fileReadError: "We couldn't read the file. Try again.",
   fileRejected: (name) =>
     `We don't accept the format of ${name}. Choose another file.`,
+  moreFiles: (count) => `and ${count} more`,
   removeFile: (name) => `Remove ${name}`,
   selectAllRows: 'Select all rows',
   selectRow: (row) => `Select row ${row}`,
