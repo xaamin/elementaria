@@ -144,7 +144,12 @@ const NavDrawer = ({
                     renderItem={renderItem}
                     onPress={() => {
                       onClose();
-                      navigate(item);
+
+                      if (item.onPress) {
+                        item.onPress();
+                      } else {
+                        navigate(item);
+                      }
                     }}
                   />
                 ))}

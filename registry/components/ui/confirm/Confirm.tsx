@@ -2,6 +2,7 @@ import { ReactNode } from 'react';
 
 import { useElementariaLang } from '@/components/hooks/useElementariaLang';
 import { Button } from '@/components/ui/button';
+import type { ButtonVariant } from '@/components/ui/button';
 import { Heading } from '@/components/ui/heading';
 import { ScrollView } from '@/components/ui/scroll-view';
 import { Text } from '@/components/ui/text';
@@ -15,6 +16,8 @@ export interface ConfirmProps {
   description?: ReactNode;
   cancelText?: ReactNode;
   confirmText?: ReactNode;
+  /** The color of the confirm button: `danger` for what cannot be undone. `primary` by default */
+  confirmVariant?: ButtonVariant;
   children?: ReactNode;
   onConfirm: () => void;
   onCancel: () => void;
@@ -27,6 +30,7 @@ const Confirm = ({
   children,
   cancelText,
   confirmText,
+  confirmVariant,
   onConfirm,
   onCancel,
 }: ConfirmProps) => {
@@ -63,6 +67,7 @@ const Confirm = ({
         </Button>
         <Button
           size="md"
+          variant={confirmVariant}
           onPress={onConfirm}
         >
           {confirmText ?? confirm}

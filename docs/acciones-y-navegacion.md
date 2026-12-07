@@ -255,9 +255,11 @@ nuevo debe proveer ese contexto si puede contener menus.
 | `false`                | Foco en la lista.       | Foco en la lista; la primera flecha va al primer o al ultimo item habilitado. |
 
 El trigger `Dropdown.Toggle` se transforma en `Button` con las props que
-proporciona Gluestack para abrir el menu. Su valor por defecto es size sm;
-la variante es light cuando es el trigger directo y la de `Button`
-(`primary`) cuando esta dentro de otro elemento. Sus props se aplican
+proporciona Gluestack para abrir el menu. Como trigger directo su valor por
+defecto es size sm y la variante light; dentro de otro elemento (un grupo de
+botones) toma el `size` del primer boton hermano (sin el, el alto por
+defecto de `Button`, igual que sus vecinos) y la variante de `Button`
+(`primary`), asi el boton dividido no queda mas alto que su boton principal. Sus props se aplican
 despues de las de apertura: un `onPress` propio sustituye el handler y el
 toggle ya no abre el menu.
 
@@ -604,6 +606,7 @@ const groups: NavGroup[] = [
 | `label`              | Texto y nombre accesible.                                                                                  |
 | `icon`, `activeIcon` | Componentes de icono (`lucide-react-native`); `activeIcon` reemplaza a `icon` mientras esta activo.        |
 | `badge`              | Un numero (se muestra hasta `99+` y se anuncia con `navBadge(label, count)`: `Inbox, 3`) o un `ReactNode`. |
+| `onPress`            | Opcional: en lugar de abrir `href`, hace esto (abrir un panel, como unas notificaciones); `href` solo identifica al item (uno que ninguna ruta tenga, como `#alerts`). |
 | `disabled`           | No navega, se anuncia deshabilitado y lleva `opacity-50`.                                                  |
 | `accessibilityLabel` | Reemplaza el nombre accesible completo, conteo incluido.                                                   |
 | `classNames`         | Clases de este item, sobre las del componente.                                                             |
@@ -657,6 +660,7 @@ en un `ScrollView`; `header` y `footer` quedan fijos.
 | `maxItems`                 | Pestanas visibles contando «More»; las que sobran van primero en su drawer, como un grupo mas.                  |
 | `showLabels`               | Textos bajo los iconos; `true` por omision.                                                                     |
 | `moreLabel`, `moreIcon`    | Texto e icono de «More»; por omision `more` de los textos (`More`) y tres puntos.                               |
+| `moreBadge`                | Numero o contenido sobre «More», como los avisos sin leer de sus items.                                          |
 | `tone`                     | Colores de la pestana activa; `primary` por omision.                                                            |
 | `size`                     | `sm`, `md` o `lg`.                                                                                              |
 | `classNames`               | `TabBarClassNames`: las partes del item mas `root` y `more` (clases de la pestana «More», sobre las de `item`). |

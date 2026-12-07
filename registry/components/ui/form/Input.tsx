@@ -94,7 +94,9 @@ export const InputField = (props: InputFieldProps) => {
   return (
     <PrimitiveField
       {...props}
-      className={cn(placeholderClassName, props.className)}
+      // min-w-0: in a narrow column the field shrinks instead of overflowing
+      // its root (which clips the first characters)
+      className={cn('min-w-0', placeholderClassName, props.className)}
       aria-label={accessibleName(props)}
     />
   );
