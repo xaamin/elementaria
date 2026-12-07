@@ -283,6 +283,7 @@ Fuente: [Confirm.tsx](../confirm/Confirm.tsx).
 | `children`              | Contenido adicional bajo la descripcion, en un `ScrollView`.       |
 | `cancelText`            | `'Cancelar'`.                                                      |
 | `confirmText`           | `'Confirmar'`.                                                     |
+| `confirmVariant`        | Color del boton de confirmar (`ButtonVariant`); `danger` para lo que no se deshace. Por omision, `primary`. |
 | `onConfirm`, `onCancel` | Callbacks obligatorios, sin argumentos.                            |
 
 ```tsx
@@ -293,6 +294,7 @@ import { Confirm } from '@/components/ui/confirm';
   title="Eliminar registro"
   description="Esta accion no se puede deshacer."
   confirmText="Eliminar"
+  confirmVariant="danger"
   onConfirm={onConfirmDelete}
   onCancel={onCloseConfirm}
 />;

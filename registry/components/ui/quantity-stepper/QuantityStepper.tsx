@@ -65,7 +65,7 @@ const QuantityStepper = ({
         size={size}
         icon={rounded}
         rounded={rounded}
-        className={cn(buttonClassName)}
+        className={cn('self-center', buttonClassName)}
         accessibilityLabel={decreaseQuantity}
         onPress={handleDecreaseQuantity}
       >
@@ -93,7 +93,7 @@ const QuantityStepper = ({
         size={size}
         icon={rounded}
         rounded={rounded}
-        className={cn(buttonClassName)}
+        className={cn('self-center', buttonClassName)}
         accessibilityLabel={increaseQuantity}
         onPress={handleIncreaseQuantity}
       >

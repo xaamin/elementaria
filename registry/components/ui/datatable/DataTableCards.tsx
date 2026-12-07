@@ -3,6 +3,7 @@ import { Fragment, type ReactNode } from 'react';
 import { cn } from '@/components/cn';
 import { useElementariaLang } from '@/components/hooks/useElementariaLang';
 
+import { Box } from '../box';
 import { Checkbox } from '../checkbox';
 import { FlatList } from '../flat-list';
 import { HStack } from '../hstack';
@@ -31,6 +32,11 @@ export type DataTableCardsProps<T> = {
   loadMore?: DataTableLoadMore;
   /** Empty space after the last card, inside the scroll */
   bottomSpace?: number;
+  /**
+   * A window from `md` up: each card is one row, with the columns side by
+   * side (media, title, metas with their name, aside and actions)
+   */
+  wide?: boolean;
 };
 
 /** The value of a column for an item, as the table cell shows it */
@@ -48,9 +54,20 @@ const valueOf = <T extends { [key: string]: any }>(
 };
 
 /** Plain strings and numbers need a `Text` on native */
-const asNode = (value: ReactNode, className: string): ReactNode => {
+const asNode = (
+  value: ReactNode,
+  className: string,
+  numberOfLines?: number,
+): ReactNode => {
   if (typeof value === 'string' || typeof value === 'number') {
-    return <Text className={className}>{value}</Text>;
+    return (
+      <Text
+        className={className}
+        numberOfLines={numberOfLines}
+      >
+        {value}
+      </Text>
+    );
   }
 
   return value;
@@ -73,12 +90,14 @@ const DataTableCards = <T extends object & { [key: string]: any }>({
   empty,
   loadMore,
   bottomSpace,
+  wide = false,
 }: DataTableCardsProps<T>) => {
   const { selectRow } = useElementariaLang();
 
   const withRole = (role: DataTableCardRole) =>
     columns.filter((column) => column.card === role);
 
+  const medias = withRole('media');
   const titles = withRole('title');
   const subtitles = withRole('subtitle');
   const asides = withRole('aside');
@@ -103,6 +122,9 @@ const DataTableCards = <T extends object & { [key: string]: any }>({
               }
             />
           )}
+          {medias.map((column) => (
+            <Fragment key={column.dataKey}>{valueOf(column, item)}</Fragment>
+          ))}
           <VStack className="min-w-0 flex-1 gap-1">
             {titles.map((column) => (
               <Fragment key={column.dataKey}>
@@ -164,6 +186,88 @@ const DataTableCards = <T extends object & { [key: string]: any }>({
     );
   };
 
+  // From `md` up a card is a row: the title block takes the free width and
+  // each meta is a column with its name above the value
+  const renderWide = (item: T, index: number) => {
+    const key = keyOf(item, index);
+
+    return (
+      <HStack className="items-center gap-4 lg:gap-6">
+        {!!selection && (
+          <Checkbox
+            aria-label={selectRow(index + 1)}
+            accessibilityLabel={selectRow(index + 1)}
+            isChecked={selection.selectedKeys.has(key)}
+            isDisabled={selection.disabled}
+            onChange={(checked) => selection.onToggleRow(item, index, checked)}
+          />
+        )}
+        {medias.map((column) => (
+          <Fragment key={column.dataKey}>{valueOf(column, item)}</Fragment>
+        ))}
+        <VStack className="min-w-0 flex-1 gap-1">
+          {titles.map((column) => (
+            <Fragment key={column.dataKey}>
+              {asNode(
+                valueOf(column, item),
+                'text-lg font-semibold text-typography-900',
+              )}
+            </Fragment>
+          ))}
+          {subtitles.map((column) => (
+            <Fragment key={column.dataKey}>
+              {asNode(
+                valueOf(column, item),
+                `${TEXT_BODY} text-typography-600`,
+              )}
+            </Fragment>
+          ))}
+          {badges.length > 0 && (
+            <HStack className="mt-1 flex-wrap items-center gap-2">
+              {badges.map((column) => (
+                <Fragment key={column.dataKey}>
+                  {asNode(valueOf(column, item), TEXT_CAPTION)}
+                </Fragment>
+              ))}
+            </HStack>
+          )}
+        </VStack>
+        {metas.map((column) => (
+          <VStack
+            key={column.dataKey}
+            className="w-32 min-w-0 shrink gap-1 lg:w-44"
+          >
+            <Text
+              className={`${TEXT_CAPTION} text-typography-500`}
+              numberOfLines={1}
+            >
+              {column.name}
+            </Text>
+            {asNode(
+              valueOf(column, item),
+              'text-base font-medium text-typography-900',
+              1,
+            )}
+          </VStack>
+        ))}
+        {asides.map((column) => (
+          <Box
+            key={column.dataKey}
+            className="min-w-24 items-end"
+          >
+            {asNode(
+              valueOf(column, item),
+              'text-xl font-semibold text-right text-typography-900',
+            )}
+          </Box>
+        ))}
+        {actions.map((column) => (
+          <Fragment key={column.dataKey}>{valueOf(column, item)}</Fragment>
+        ))}
+      </HStack>
+    );
+  };
+
   const renderItem = (item: T, index: number) => {
     if (renderCard) {
       return renderCard(item, index);
@@ -174,9 +278,11 @@ const DataTableCards = <T extends object & { [key: string]: any }>({
 
     const className = cn(
       'rounded-lg border border-outline-200 bg-background-0 p-3',
-      { 'web:cursor-pointer': pressable },
+      { 'px-6 py-5': wide, 'web:cursor-pointer': pressable },
       rowProps?.className as string | undefined,
     );
+
+    const content = wide ? renderWide(item, index) : renderDefault(item, index);
 
     if (pressable) {
       return (
@@ -184,12 +290,12 @@ const DataTableCards = <T extends object & { [key: string]: any }>({
           {...rowProps}
           className={className}
         >
-          {renderDefault(item, index)}
+          {content}
         </Pressable>
       );
     }
 
-    return <VStack className={className}>{renderDefault(item, index)}</VStack>;
+    return <VStack className={className}>{content}</VStack>;
   };
 
   const nextPage = () => {

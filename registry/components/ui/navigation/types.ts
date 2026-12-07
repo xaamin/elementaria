@@ -56,6 +56,11 @@ export interface NavItem {
   accessibilityLabel?: string;
   /** Classes of this item, over the ones of the component */
   classNames?: NavItemClassNames;
+  /**
+   * Does this instead of opening `href`, such as opening a panel; `href`
+   * still identifies the item (use one that no route matches, as `#alerts`)
+   */
+  onPress?: () => void;
 }
 
 /** Items shown together; groups are separated from each other */

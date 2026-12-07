@@ -38,6 +38,8 @@ export interface TabBarProps {
   maxItems?: number;
   /** Labels below the icons; `true` by default */
   showLabels?: boolean;
+  /** A count or content over «More», as unread notices inside it */
+  moreBadge?: NavItem['badge'];
   /** Text of «More»; `more` of the texts by default */
   moreLabel?: string;
   /** Icon of «More»; three dots by default */
@@ -64,6 +66,7 @@ export interface TabBarProps {
 const TabBar = ({
   items,
   more = [],
+  moreBadge,
   maxItems,
   showLabels = true,
   moreLabel,
@@ -106,6 +109,7 @@ const TabBar = ({
     href: '#more',
     label,
     icon: moreIcon,
+    badge: moreBadge,
     classNames: { item: classNames?.more },
   };
 
@@ -130,7 +134,7 @@ const TabBar = ({
             showLabel={showLabels}
             classNames={classNames}
             renderItem={renderItem}
-            onPress={() => navigate(item)}
+            onPress={() => (item.onPress ? item.onPress() : navigate(item))}
           />
         ))}
         {hasMore && (

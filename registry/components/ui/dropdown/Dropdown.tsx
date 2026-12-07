@@ -16,6 +16,7 @@ import {
 } from '@/components/z/menu';
 
 import { Button } from '../button';
+import type { ButtonProps } from '../button';
 import { TEXT_BODY } from '../typography';
 import { DropdownDivider } from './DropdownDivider';
 import { DropdownItem } from './DropdownItem';
@@ -181,6 +182,20 @@ const DropdownBase = (props: DropdownProps) => {
               );
             }
 
+            // Inside a group (a split button), the toggle takes the size of
+            // the other buttons, so it is not taller than them
+            const siblingSize = React.Children.toArray(
+              element.props.children ?? [],
+            )
+              .filter(
+                (child): child is React.ReactElement<DropdownChildProps> =>
+                  isValidElement<DropdownChildProps>(child) &&
+                  child.type !== DropdownToggle,
+              )
+              .map(
+                (child) => (child.props as Pick<ButtonProps, 'size'>).size,
+              )[0];
+
             const newChildren = React.Children.map(
               element.props.children ?? [],
               (child) => {
@@ -190,7 +205,7 @@ const DropdownBase = (props: DropdownProps) => {
                 ) {
                   return (
                     <Button
-                      size="sm"
+                      size={siblingSize}
                       {...triggerProps}
                       {...child.props}
                     />

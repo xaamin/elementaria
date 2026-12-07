@@ -42,7 +42,8 @@ type Column<T> = {
   name: string;
   dataKey: string;
   visible?: boolean;
-  card?: 'title' | 'subtitle' | 'aside' | 'badge' | 'meta' | 'actions';
+  card?:
+    'media' | 'title' | 'subtitle' | 'aside' | 'badge' | 'meta' | 'actions';
   cell?: (value: any, item: T) => ReactNode | string;
   header?: (column: Column<T>) => ReactNode;
   onCell?: (item: T) => { [key: string]: unknown };
@@ -84,12 +85,21 @@ en la card (tampoco su encabezado):
 
 | `card`     | Lugar en la card                                                         |
 | ---------- | ------------------------------------------------------------------------ |
+| `media`    | Al inicio, antes del titulo: una imagen o un avatar.                     |
 | `title`    | Arriba a la izquierda, en negritas (por ejemplo, el UUID o el nombre).   |
 | `subtitle` | Debajo del titulo, como texto secundario.                                |
 | `aside`    | Arriba a la derecha, como un importe.                                    |
 | `actions`  | Arriba a la derecha, despues de `aside`: el menu de la fila.             |
 | `badge`    | Juntos en una fila debajo del titulo, sin el nombre de la columna.       |
 | `meta`     | Una linea por columna: su `name` a la izquierda y el valor a la derecha. |
+
+Con `cards="always"` y la ventana desde `md` (768), cada card es una fila:
+`media`, el bloque del titulo (con `subtitle` y los `badge` debajo), una
+columna por cada `meta` con su `name` arriba del valor (en una linea, con
+puntos suspensivos si no cabe), `aside` en grande y `actions` al final. Es
+la forma de listar con tarjetas en todos los tamanos sin escribir un
+`renderCard`: las mismas columnas dan la card del telefono y la fila de la
+tableta o el escritorio.
 
 Las cards son un `FlatList` (`components/ui/flat-list`) con
 `accessibilityRole="list"`, fuera del ScrollView de la tabla: solo dibuja

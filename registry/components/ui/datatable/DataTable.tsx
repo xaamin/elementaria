@@ -28,12 +28,13 @@ export type DynamicProps = {
 };
 
 /**
- * Where a column goes in the card of its row: `title` and `subtitle` on the
- * left, `aside` (an amount) and `actions` (its menu) on the right, `badge`
- * together below them and `meta` as «name value» lines
+ * Where a column goes in the card of its row: `media` (an image or avatar)
+ * first, `title` and `subtitle` on the left, `aside` (an amount) and
+ * `actions` (its menu) on the right, `badge` together below them and `meta`
+ * as «name value» lines (from `md` up, a column each, with the name above)
  */
 export type DataTableCardRole =
-  'title' | 'subtitle' | 'aside' | 'badge' | 'meta' | 'actions';
+  'media' | 'title' | 'subtitle' | 'aside' | 'badge' | 'meta' | 'actions';
 
 /** The next page of the cards, asked when their list reaches its end */
 export type DataTableLoadMore = {
@@ -497,6 +498,7 @@ const DataTable = <T extends object>(props: DataTableProps<T>) => {
           empty={isEmpty ? empty : null}
           loadMore={loadMore}
           bottomSpace={bottomSpace}
+          wide={width >= CARDS_BREAKPOINT}
         />
       )}
       {!showCards && (
