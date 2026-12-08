@@ -8,6 +8,7 @@ import type { Pressable, ScrollView, View } from 'react-native';
 
 import { cn } from '@/components/cn';
 import { useMounted } from '@/components/hooks/useMounted';
+import { useTopmostEscape } from '@/components/hooks/useTopmostEscape';
 import {
   DrawerBackdrop,
   DrawerBody as TheDrawerBody,
@@ -84,6 +85,9 @@ const BaseDrawer = ({
   // it is always mounted closed and opened after the first render.
   const mounted = useMounted();
 
+  // With a drawer (or a modal) over this one, Escape closes only the one on top
+  const isEscapeForAnother = useTopmostEscape(isOpen);
+
   let contentClassName: string | undefined;
 
   if (size === 'xs' || size === 'xl') {
@@ -95,7 +99,11 @@ const BaseDrawer = ({
       size={size}
       anchor={anchor}
       isOpen={mounted && isOpen}
-      onClose={onClose}
+      onClose={() => {
+        if (!isEscapeForAnother()) {
+          onClose();
+        }
+      }}
     >
       <DrawerBackdrop />
       <DrawerContent className={cn(contentClassName, extraClassName)}>

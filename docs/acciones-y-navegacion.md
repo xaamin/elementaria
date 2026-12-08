@@ -11,10 +11,8 @@ El barrel exporta `Button` y los tipos `ButtonProps`, `ButtonTextProps`,
 
 | Prop                      | Valor por defecto / efecto                                                                                                                                                                                                                              |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `children`                | Obligatorio, `ReactNode`. Texto, numeros o composicion.                                                                                                                                                                                                 |
 | `variant`                 | `primary`. Mapea color y presentacion; ver tabla siguiente.                                                                                                                                                                                             |
 | `outline`                 | Presentacion con borde y fondo transparente conservando el color de la variante; se ignora con `link`.                                                                                                                                                  |
-| `size`                    | `xs`, `sm`, `md`, `lg`, `xl`; sin valor agrega `h-10`, la altura de `Input`.                                                                                                                                                                            |
 | `disabled`                | Deshabilita y bloquea el handler local.                                                                                                                                                                                                                 |
 | `isDisabled`              | Se reenvia a la primitiva. No es el guard explicito del handler.                                                                                                                                                                                        |
 | `indeterminate`           | Spinner antes de hijos y bloqueo de la accion.                                                                                                                                                                                                          |
@@ -136,6 +134,74 @@ Configurar cada boton directamente. Los extremos se calculan sobre los hijos
 validos, de modo que los botones condicionales ocultos no alteran los radios;
 solo el primero y el ultimo conservan las esquinas exteriores redondeadas y
 los siguientes omiten su borde izquierdo para no duplicar la separacion.
+
+## Fab
+
+Fuente: [Fab.tsx](../fab/Fab.tsx).
+
+Para qué sirve: un boton redondo que flota sobre el contenido y resume algo
+que sigue en curso mientras el usuario trabaja (por ejemplo, exportaciones que
+se generan en segundo plano); al pulsarlo, la pantalla abre el detalle
+(normalmente un `Drawer`). No es la accion principal de un formulario: esa va
+en `FormLayout`.
+
+| Prop                                                | Contrato                                                                                                                                                                                                                       |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `accessibilityLabel`                                | Obligatorio: nombre accesible, con el estado («Tus exportaciones: 2 en curso»).                                                                                                                                                |
+| `icon`                                              | Componente de icono (`lucide-react-native`).                                                                                                                                                                                   |
+| `onPress`                                           | Accion al pulsarlo; no se dispara al terminar de arrastrarlo.                                                                                                                                                                  |
+| `label`                                             | Texto corto junto al boton mientras el puntero esta encima o tiene foco (web). En nativo no se muestra.                                                                                                                        |
+| `badge`                                             | Conteo sobre el boton; oculto con `0` o sin el.                                                                                                                                                                                |
+| `badgeVariant`                                      | Color del conteo con la receta suave de `Badge` (`SOFT_CLASSES`): `neutral` (por omision), `success`, `warning`, `danger`.                                                                                                     |
+| `variant`                                           | Color del boton, un tono mas claro que el conteo: `neutral` (por omision: superficie con contorno primario) o `success`, `warning`, `danger` (fondo `-50`, borde `-300`, contorno e icono de `OUTLINE_CLASSES`).               |
+| `progress`                                          | Contorno del boton (el color del icono): `0`–`100` lo llena como anillo de avance (y se anuncia como `accessibilityValue`), `null` lo hace girar como spinner; sin el, contorno completo y quieto. Con `progress` esta `busy`. |
+| `draggable`                                         | Se puede arrastrar; al soltarlo se pega al borde lateral mas cercano y conserva su distancia al fondo.                                                                                                                         |
+| `position` / `defaultPosition` / `onPositionChange` | Posicion (`{ side: 'left' \| 'right', bottom }`), controlada o no; por omision abajo a la derecha. Controlala para conservarla entre pantallas.                                                                                |
+| `className`                                         | Clases del boton.                                                                                                                                                                                                              |
+
+Ocupa su contenedor (`absolute inset-0`, sin bloquear los toques alrededor):
+rendéralo como ultimo hijo del area de contenido, por encima de las pestañas
+de movil. Aparece con una animacion de escala. El arrastre usa `PanResponder`
+(tactil y mouse) y no tiene alternativa de teclado: no pongas en la posicion
+nada que el usuario necesite. Mide 56 px y siempre es el boton redondo con
+icono. Consumidor real:
+[ExportacionesFlotantes](../../../apps/satsync/components/ExportacionesFlotantes.tsx).
+
+El arrastre vive en `useFloatingDrag` de
+[components/hooks](../../hooks/useFloatingDrag.ts) (`FloatingPosition`,
+`FLOATING_MARGIN`): sigue al dedo o al puntero, al soltar se pega al borde
+lateral mas cercano y `pressEndsDrag()` evita que el clic que termina un
+arrastre ejecute la accion. Con `bottomEdge`, si se suelta cerca del borde de
+abajo se queda ahi, en cualquier punto (`FloatingEdgePosition`, con `x`; cerca
+de una esquina va a la esquina), y `bottomEdgeBlocked` lo manda a su orilla
+mientras algo ocupa el centro de abajo. El `Fab` no los usa: su `FabPosition`
+no cambia. Usalo para otro elemento flotante que se arrastre
+igual (una mascota, por ejemplo) en lugar de copiar la logica.
+
+```tsx
+import { DownloadIcon } from 'lucide-react-native';
+import { useState } from 'react';
+
+import { Fab, type FabPosition } from '@/components/ui/fab';
+
+function Exports({ count, onOpen }: { count: number; onOpen: () => void }) {
+  const [position, setPosition] = useState<FabPosition>();
+
+  return (
+    <Fab
+      draggable
+      icon={DownloadIcon}
+      badge={count}
+      progress={null}
+      label={`${count} in progress`}
+      accessibilityLabel={`Exports: ${count} in progress`}
+      position={position}
+      onPositionChange={setPosition}
+      onPress={onOpen}
+    />
+  );
+}
+```
 
 ## Pressable
 
@@ -600,16 +666,16 @@ const groups: NavGroup[] = [
 ];
 ```
 
-| `NavItem`            | Contrato                                                                                                   |
-| -------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `href`               | Ruta que abre; tambien decide cuando esta activo. Es la clave del item.                                    |
-| `label`              | Texto y nombre accesible.                                                                                  |
-| `icon`, `activeIcon` | Componentes de icono (`lucide-react-native`); `activeIcon` reemplaza a `icon` mientras esta activo.        |
-| `badge`              | Un numero (se muestra hasta `99+` y se anuncia con `navBadge(label, count)`: `Inbox, 3`) o un `ReactNode`. |
+| `NavItem`            | Contrato                                                                                                                                                               |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `href`               | Ruta que abre; tambien decide cuando esta activo. Es la clave del item.                                                                                                |
+| `label`              | Texto y nombre accesible.                                                                                                                                              |
+| `icon`, `activeIcon` | Componentes de icono (`lucide-react-native`); `activeIcon` reemplaza a `icon` mientras esta activo.                                                                    |
+| `badge`              | Un numero (se muestra hasta `99+` y se anuncia con `navBadge(label, count)`: `Inbox, 3`) o un `ReactNode`.                                                             |
 | `onPress`            | Opcional: en lugar de abrir `href`, hace esto (abrir un panel, como unas notificaciones); `href` solo identifica al item (uno que ninguna ruta tenga, como `#alerts`). |
-| `disabled`           | No navega, se anuncia deshabilitado y lleva `opacity-50`.                                                  |
-| `accessibilityLabel` | Reemplaza el nombre accesible completo, conteo incluido.                                                   |
-| `classNames`         | Clases de este item, sobre las del componente.                                                             |
+| `disabled`           | No navega, se anuncia deshabilitado y lleva `opacity-50`.                                                                                                              |
+| `accessibilityLabel` | Reemplaza el nombre accesible completo, conteo incluido.                                                                                                               |
+| `classNames`         | Clases de este item, sobre las del componente.                                                                                                                         |
 
 La insignia va sobre el icono; un item sin icono la muestra despues del
 texto.
@@ -631,7 +697,6 @@ texto.
 | `items`                          | `NavGroup[]`.                                                                                |
 | `variant`                        | `mini` (por omision): un riel de `w-16` con solo iconos. `expanded`: `w-[260px]` con textos. |
 | `tone`                           | Colores del item activo; `neutral` por omision.                                              |
-| `size`                           | `sm`, `md` (por omision) o `lg`: icono, alto del item y texto.                               |
 | `showGroupLabels`                | Titulos de los grupos; por omision solo en `expanded`.                                       |
 | `header`, `footer`               | Arriba de los items y al pie de la barra (por ejemplo, el menu de la cuenta).                |
 | `classNames`                     | `SidebarClassNames`: ver [Personalizacion](#personalizacion).                                |
@@ -660,9 +725,8 @@ en un `ScrollView`; `header` y `footer` quedan fijos.
 | `maxItems`                 | Pestanas visibles contando «More»; las que sobran van primero en su drawer, como un grupo mas.                  |
 | `showLabels`               | Textos bajo los iconos; `true` por omision.                                                                     |
 | `moreLabel`, `moreIcon`    | Texto e icono de «More»; por omision `more` de los textos (`More`) y tres puntos.                               |
-| `moreBadge`                | Numero o contenido sobre «More», como los avisos sin leer de sus items.                                          |
+| `moreBadge`                | Numero o contenido sobre «More», como los avisos sin leer de sus items.                                         |
 | `tone`                     | Colores de la pestana activa; `primary` por omision.                                                            |
-| `size`                     | `sm`, `md` o `lg`.                                                                                              |
 | `classNames`               | `TabBarClassNames`: las partes del item mas `root` y `more` (clases de la pestana «More», sobre las de `item`). |
 | `drawerClassNames`         | `NavDrawerClassNames` del drawer de «More».                                                                     |
 | `renderItem`               | Dibuja cada pestana, «More» incluida (su `href` es `#more`); no los items del drawer.                           |
