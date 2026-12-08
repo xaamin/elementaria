@@ -246,7 +246,7 @@ limitaciones ante reordenamientos.
 
 Referencias: [ListLayout](../../../core/layout/ListLayout.tsx) compone
 busqueda/acciones/carga, pero no representa su error ni un empty propio;
-[ListExpensesPage](../../../apps/gastify/expenses/ListExpensesPage.tsx)
+[ListGastosPage](../../../apps/gastify/gastos/ListGastosPage.tsx)
 muestra columnas con renderers, ancho, avatar, tooltip y menu.
 
 ## Autocomplete

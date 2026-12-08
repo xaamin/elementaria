@@ -153,7 +153,7 @@ const AlertBase = (props: AlertProps) => {
   const newProps = {
     variant: 'default',
     ...rest,
-    className: twMerge(root, shapeClassName, `mb-3 ${className}`),
+    className: twMerge(root, shapeClassName, 'mb-3', className),
   } as const;
 
   if (props.show === false) {

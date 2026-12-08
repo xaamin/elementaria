@@ -9,6 +9,8 @@ export type ElementariaTexts = {
   locale: string;
   close: string;
   closeAlert: string;
+  /** Button of a notification that opens what does not fit in it */
+  viewDetails: string;
   cancel: string;
   confirm: string;
   save: string;
@@ -70,6 +72,7 @@ export const defaultElementariaTexts: ElementariaTexts = {
   locale: 'en-US',
   close: 'Close',
   closeAlert: 'Close notice',
+  viewDetails: 'View details',
   cancel: 'Cancel',
   confirm: 'Confirm',
   save: 'Save',

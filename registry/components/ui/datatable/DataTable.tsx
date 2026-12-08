@@ -318,8 +318,8 @@ const TableRows = <T extends object & { [key: string]: any }>(
           {...rowProps}
           className={cn(
             className,
-            rowProps?.className as string | undefined,
             'border rounded-sm',
+            rowProps?.className as string | undefined,
           )}
         >
           {cells}
