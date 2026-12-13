@@ -377,10 +377,26 @@ import { Text } from '@/components/ui/text';
 `content`, y opcionalmente `leftIcon`/`rightIcon`.
 Las claves deben ser unicas.
 
-`activeTab` inicializa estado interno y actualizaciones truthy del prop
-lo resincronizan. Pulsar una tab cambia ese estado, pero no existe callback
-`onChange`. Sin `activeTab` no elige automaticamente la primera y no muestra
-contenido; si la clave deja de existir tampoco hay fallback.
+Sin `onChange`, `activeTab` inicializa estado interno y actualizaciones
+truthy del prop lo resincronizan; pulsar una tab cambia ese estado. Sin
+`activeTab` no elige automaticamente la primera y no muestra contenido; si
+la clave deja de existir tampoco hay fallback.
+
+`onChange(tabKey)` se llama cuando el usuario elige una tab distinta de la
+activa. Con `activeTab` y `onChange` el componente es **controlado**: muestra
+siempre `activeTab` y pulsar una tab solo emite `onChange`; el consumidor
+actualiza `activeTab` (por ejemplo, desde un parametro de la ruta). Con
+`onChange` y sin `activeTab`, conserva el estado interno y solo avisa.
+
+```tsx
+const [tab, setTab] = useState('general');
+
+<Tabs
+  activeTab={tab}
+  onChange={setTab}
+  tabs={tabs}
+/>;
+```
 
 Solo representa el contenido activo; el anterior se desmonta, por lo que
 un formulario dentro puede perder estado local. No usarlo como router ni

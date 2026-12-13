@@ -16,7 +16,16 @@ export interface Tab {
 
 export interface TabsProps {
   tabs?: Tab[];
+  /**
+   * The active tab. Alone, it sets the initial tab (and a new truthy value
+   * resyncs it); with `onChange`, the tab shown is always this one.
+   */
   activeTab?: string;
+  /**
+   * Called with the `tabKey` of the tab the user selects. With `activeTab`
+   * the component is controlled: the consumer updates `activeTab`.
+   */
+  onChange?: (tabKey: string) => void;
 }
 
 const EMPTY_TABS: Tab[] = [];
@@ -59,16 +68,31 @@ const TabItem = ({
 const Tabs = ({
   tabs = EMPTY_TABS,
   activeTab: initialActiveTab,
+  onChange,
 }: TabsProps) => {
-  const [activeTab, setActiveTab] = useState<string | undefined>(
+  const [internalActiveTab, setActiveTab] = useState<string | undefined>(
     initialActiveTab,
   );
+
+  const isControlled = !!onChange && initialActiveTab !== undefined;
+
+  const activeTab = isControlled ? initialActiveTab : internalActiveTab;
 
   useEffect(() => {
     if (initialActiveTab) {
       setActiveTab(initialActiveTab);
     }
   }, [initialActiveTab]);
+
+  const select = (tabKey: string) => {
+    if (!isControlled) {
+      setActiveTab(tabKey);
+    }
+
+    if (tabKey !== activeTab) {
+      onChange?.(tabKey);
+    }
+  };
 
   return (
     <>
@@ -81,7 +105,7 @@ const Tabs = ({
             key={tab.tabKey}
             tab={tab}
             isActive={activeTab === tab.tabKey}
-            onPress={() => setActiveTab(tab.tabKey)}
+            onPress={() => select(tab.tabKey)}
           />
         ))}
       </View>
