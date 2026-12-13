@@ -1,10 +1,17 @@
 import { isWeb } from '@gluestack-ui/utils/nativewind-utils';
-import { ChevronLeft, ChevronRight } from 'lucide-react-native';
+import {
+  ArrowDown,
+  ArrowUp,
+  ArrowUpDown,
+  ChevronLeft,
+  ChevronRight,
+} from 'lucide-react-native';
 import { Fragment, type ReactNode } from 'react';
 import { useWindowDimensions } from 'react-native';
 
 import { cn } from '@/components/cn';
 import { useElementariaLang } from '@/components/hooks/useElementariaLang';
+import { defaultElementariaTexts } from '@/components/lib/elementariaLang';
 
 import {
   Table,
@@ -17,6 +24,8 @@ import {
 import { Button } from '../button';
 import { Checkbox } from '../checkbox';
 import { HStack } from '../hstack';
+import { Icon } from '../icon';
+import { Pressable } from '../pressable';
 import { ScrollView } from '../scroll-view';
 import { Text } from '../text';
 import { TEXT_BODY, TEXT_LABEL } from '../typography';
@@ -56,6 +65,19 @@ export type Column<T> = {
   header?: (column: Column<T>) => ReactNode;
   onCell?: (item: T) => DynamicProps;
   onHeader?: () => DynamicProps;
+  /**
+   * The header becomes a button that emits `onSortChange`; the table does
+   * not sort `data` itself
+   */
+  sortable?: boolean;
+  /** The `sortBy` it emits; `dataKey` by default */
+  sortKey?: string;
+};
+
+/** The order of a sortable column, emitted by `onSortChange` */
+export type DataTableSort = {
+  sortBy: string;
+  sortDirection: 'ASC' | 'DESC';
 };
 
 export type DataTableProps<T> = {
@@ -85,6 +107,16 @@ export type DataTableProps<T> = {
    * or its pagination
    */
   bottomSpace?: number;
+  /** The `sortKey` (or `dataKey`) of the sorted column */
+  sortBy?: string;
+  /** Direction of `sortBy`; `ASC` when omitted */
+  sortDirection?: 'ASC' | 'DESC';
+  /**
+   * Called when the header of a `sortable` column is pressed: a new column
+   * starts `ASC` and the sorted one toggles `ASC` ↔ `DESC`. The consumer
+   * loads the sorted rows and updates `sortBy`/`sortDirection`.
+   */
+  onSortChange?: (sort: DataTableSort) => void;
 } & (
   | { rowKey?: string | ((item: T) => RowKey); rowSelection?: undefined }
   | { rowKey: string | ((item: T) => RowKey); rowSelection: RowSelection<T> }
@@ -117,6 +149,9 @@ type TableHeadingProps<T> = {
   columns: Column<T>[];
   selection?: SelectionState<T>;
   empty: boolean;
+  sortBy?: string;
+  sortDirection?: 'ASC' | 'DESC';
+  onSortChange?: (sort: DataTableSort) => void;
 };
 
 type TableRowsProps<T> = {
@@ -139,9 +174,16 @@ export interface PaginationChange {
 }
 
 export type SimplePaginationLinksProps = {
+  /** Rows of the current page */
   count: number;
   currentPage: number;
   perPage: number;
+  /**
+   * Rows of every page (the server's total). The range reads
+   * `1–25 of 1,234` and «Next» stops at the last page; without it, «Next»
+   * stays enabled while a page comes full (`count >= perPage`)
+   */
+  total?: number;
   onPaginationChange: (pagination: PaginationChange) => void;
 };
 
@@ -155,10 +197,25 @@ const HEAD_CLASSES = `${TEXT_LABEL} bg-background-0 px-4 py-2`;
 
 const DATA_CLASSES = `${TEXT_BODY} font-normal px-4 py-2`;
 
-const TableHeading = <T extends object>(props: TableHeadingProps<T>) => {
-  const { columns, selection, empty } = props;
+// The pressable of a sortable header does not inherit the cell's text styles
+const SORT_LABEL_CLASSES = `${TEXT_LABEL} font-bold text-foreground/80`;
 
-  const { selectAllRows } = useElementariaLang();
+const SORT_ICONS = {
+  ascending: ArrowUp,
+  descending: ArrowDown,
+  none: ArrowUpDown,
+} as const;
+
+const TableHeading = <T extends object>(props: TableHeadingProps<T>) => {
+  const { columns, selection, empty, sortBy, sortDirection, onSortChange } =
+    props;
+
+  const {
+    selectAllRows,
+    sortedAscending = defaultElementariaTexts.sortedAscending,
+    sortedDescending = defaultElementariaTexts.sortedDescending,
+    notSorted = defaultElementariaTexts.notSorted,
+  } = useElementariaLang();
 
   const cells = [];
   const className = cn(HEAD_CLASSES, !isWeb ? 'w-32 z-10' : 'z-10');
@@ -185,8 +242,68 @@ const TableHeading = <T extends object>(props: TableHeadingProps<T>) => {
   }
 
   for (const column of columns) {
-    const { name, header, dataKey, onHeader } = column;
+    const { name, header, dataKey, onHeader, sortable } = column;
     const headerProps = !!onHeader ? onHeader() : {};
+
+    if (sortable) {
+      const key = column.sortKey ?? dataKey;
+      const direction = key === sortBy ? (sortDirection ?? 'ASC') : undefined;
+      const ariaSort =
+        direction === 'ASC'
+          ? 'ascending'
+          : direction === 'DESC'
+            ? 'descending'
+            : 'none';
+      const state =
+        ariaSort === 'ascending'
+          ? sortedAscending
+          : ariaSort === 'descending'
+            ? sortedDescending
+            : notSorted;
+
+      const content = header?.(column) ?? name;
+
+      const onPress = () => {
+        onSortChange?.({
+          sortBy: key,
+          sortDirection: direction === 'ASC' ? 'DESC' : 'ASC',
+        });
+      };
+
+      cells.push(
+        <TableHead
+          key={dataKey}
+          {...headerProps}
+          className={cn(
+            className,
+            headerProps?.className as string | undefined,
+          )}
+          {...(isWeb ? { 'aria-sort': ariaSort } : { useRNView: true })}
+        >
+          <Pressable
+            onPress={onPress}
+            accessibilityRole="button"
+            {...(isWeb ? {} : { accessibilityLabel: `${name}, ${state}` })}
+            className="flex-row items-center gap-1 self-start"
+          >
+            {typeof content === 'string' || typeof content === 'number' ? (
+              <Text className={SORT_LABEL_CLASSES}>{content}</Text>
+            ) : (
+              content
+            )}
+            <Icon
+              as={SORT_ICONS[ariaSort]}
+              size="xs"
+              className={
+                direction ? 'text-foreground/80' : 'text-typography-400'
+              }
+            />
+          </Pressable>
+        </TableHead>,
+      );
+
+      continue;
+    }
 
     cells.push(
       <TableHead
@@ -348,11 +465,15 @@ const TableContent = <T extends object>(props: TableContentProps<T>) => {
 };
 
 const SimplePaginationLinks = (props: SimplePaginationLinksProps) => {
-  const { perPage, currentPage, count, onPaginationChange } = props;
+  const { perPage, currentPage, count, total, onPaginationChange } = props;
 
-  const { previousPage, nextPage, pageRange } = useElementariaLang();
+  const { previousPage, nextPage, pageRange, locale } = useElementariaLang();
 
-  const hasNextPage = count > 0 && count >= perPage;
+  const hasTotal = typeof total === 'number';
+
+  const hasNextPage = hasTotal
+    ? currentPage * perPage < total
+    : count > 0 && count >= perPage;
 
   const prev = () => {
     if (currentPage > 1) {
@@ -366,9 +487,22 @@ const SimplePaginationLinks = (props: SimplePaginationLinksProps) => {
     }
   };
 
-  const total = currentPage * perPage;
   const past = (currentPage - 1) * perPage;
-  const display = `${past + 1}-${past + count}`;
+
+  let label: string;
+
+  if (hasTotal) {
+    const format = new Intl.NumberFormat(locale).format;
+    const from = count > 0 ? past + 1 : past;
+
+    label = pageRange(
+      `${format(from)}–${format(past + count)}`,
+      total,
+      format(total),
+    );
+  } else {
+    label = pageRange(`${past + 1}-${past + count}`, currentPage * perPage);
+  }
 
   return (
     <HStack className="justify-end items-center">
@@ -383,7 +517,7 @@ const SimplePaginationLinks = (props: SimplePaginationLinksProps) => {
         <ChevronLeft />
       </Button>
       <VStack className="px-3 justify-center">
-        <Text>{pageRange(display, total)}</Text>
+        <Text>{label}</Text>
       </VStack>
       <Button
         size="md"
@@ -412,6 +546,9 @@ const DataTable = <T extends object>(props: DataTableProps<T>) => {
     renderCard,
     loadMore,
     bottomSpace,
+    sortBy,
+    sortDirection,
+    onSortChange,
     ...rest
   } = props;
 
@@ -516,6 +653,9 @@ const DataTable = <T extends object>(props: DataTableProps<T>) => {
                 columns={visibleColumns}
                 selection={selection}
                 empty={data.length === 0}
+                sortBy={sortBy}
+                sortDirection={sortDirection}
+                onSortChange={onSortChange}
               />
               <TableContent
                 columns={visibleColumns}
