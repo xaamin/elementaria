@@ -13,6 +13,10 @@ export interface EmptyStateProps {
   description: string | string[];
   image?: string;
   imageClassName?: string;
+  /** Clases de la columna raiz, sobre las de por defecto */
+  className?: string;
+  /** Clases de cada linea de la descripcion, sobre el texto secundario centrado */
+  descriptionClassName?: string;
   buttonText?: string;
   buttonVariant?: ButtonVariant;
   buttonAction?: () => void;
@@ -23,6 +27,8 @@ const EmptyState = ({
   description,
   image = emptyList,
   imageClassName,
+  className,
+  descriptionClassName,
   alt,
   buttonText,
   buttonAction,
@@ -31,7 +37,7 @@ const EmptyState = ({
   const lines = typeof description === 'string' ? [description] : description;
 
   return (
-    <VStack className="items-center gap-4">
+    <VStack className={cn('items-center gap-4', className)}>
       <Image
         src={image}
         size="none"
@@ -41,13 +47,16 @@ const EmptyState = ({
 
       <VStack className="items-center gap-2">
         {!!title && (
-          <Text className={`${TEXT_TITLE} font-medium`}>{title}</Text>
+          <Text className={`${TEXT_TITLE} text-center font-medium`}>{title}</Text>
         )}
 
-        <VStack>
+        <VStack className="items-center">
           {lines.map((line, index) => (
             <Text
-              className="font-medium"
+              className={cn(
+                'text-center text-typography-500',
+                descriptionClassName,
+              )}
               key={`line-${index}`}
             >
               {line}
