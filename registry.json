@@ -114,7 +114,9 @@
         "components/hooks/useDomLayout.ts",
         "components/hooks/useElementariaLang.ts",
         "components/hooks/useEscapeCloseGuard.ts",
+        "components/hooks/useFloatingDrag.ts",
         "components/hooks/useMounted.ts",
+        "components/hooks/useTopmostEscape.ts",
         "components/lib/elementariaLang.ts",
         "components/lib/formatBytes.ts",
         "components/ui/accessibility/accessibleName.ts",
@@ -151,7 +153,7 @@
         "vstack"
       ],
       "dependencies": {
-        "expo-document-picker": "~58.0.4",
+        "expo-document-picker": "~58.0.5",
         "expo-file-system": "~58.0.13",
         "lucide-react-native": "^0.510.0"
       },
@@ -304,6 +306,7 @@
       ],
       "registryDependencies": [
         "base",
+        "box",
         "button",
         "checkbox",
         "flat-list",
@@ -415,6 +418,27 @@
       "devDependencies": {},
       "expo": []
     },
+    "fab": {
+      "type": "component",
+      "files": [
+        "components/ui/fab/Fab.tsx",
+        "components/ui/fab/index.tsx"
+      ],
+      "registryDependencies": [
+        "base",
+        "icon",
+        "text",
+        "toaster",
+        "variants"
+      ],
+      "dependencies": {
+        "react-native-svg": "15.16.0"
+      },
+      "devDependencies": {},
+      "expo": [
+        "react-native-svg"
+      ]
+    },
     "file-uploader": {
       "type": "component",
       "files": [
@@ -501,7 +525,7 @@
       ],
       "dependencies": {
         "@marceloterreiro/flash-calendar": "^2.0.0",
-        "expo-document-picker": "~58.0.4",
+        "expo-document-picker": "~58.0.5",
         "lucide-react-native": "^0.510.0",
         "tailwind-merge": "^1.14.0"
       },
@@ -611,8 +635,8 @@
         "z/link"
       ],
       "dependencies": {
-        "expo-router": "~58.0.30",
-        "expo-web-browser": "~58.0.7"
+        "expo-router": "~58.0.34",
+        "expo-web-browser": "~58.1.0"
       },
       "devDependencies": {},
       "expo": [
@@ -928,7 +952,9 @@
         "nativewind-env.d.ts"
       ],
       "css": "global.css",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "toaster"
+      ],
       "dependencies": {
         "@gluestack-ui/core": "^5.0.15",
         "nativewind": "^5.0.0-rc.1",
@@ -951,6 +977,36 @@
         "z/toast"
       ],
       "dependencies": {},
+      "devDependencies": {},
+      "expo": []
+    },
+    "toaster": {
+      "type": "component",
+      "files": [
+        "components/ui/toaster/ToastCard.tsx",
+        "components/ui/toaster/ToastDetailModal.tsx",
+        "components/ui/toaster/ToasterContext.ts",
+        "components/ui/toaster/ToasterProvider.tsx",
+        "components/ui/toaster/index.tsx",
+        "components/ui/toaster/types.ts",
+        "components/ui/toaster/useToaster.ts",
+        "components/ui/toaster/useToasterAvoid.ts"
+      ],
+      "registryDependencies": [
+        "base",
+        "box",
+        "button",
+        "hstack",
+        "icon",
+        "modal",
+        "text",
+        "vstack",
+        "z/safe-area-view"
+      ],
+      "dependencies": {
+        "@gluestack-ui/core": "^5.0.15",
+        "lucide-react-native": "^0.510.0"
+      },
       "devDependencies": {},
       "expo": []
     },
