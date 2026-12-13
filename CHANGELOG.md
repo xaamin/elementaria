@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.2.0](https://github.com/xaamin/elementaria/compare/v0.1.1...v0.2.0) (2026-12-13)
+
+### Features
+
+* **datatable:** add bottomSpace, empty space after the last row or card inside the scroll ([3066c60](https://github.com/xaamin/elementaria/commit/3066c602122c6d94bd28d07b7be06864754f6c90))
+* **datatable:** total row count in the pagination and sorting by column ([d3ee050](https://github.com/xaamin/elementaria/commit/d3ee0508cfc5568791ff8ea557fbd02902738be3))
+* **form:** RadioGroup with exclusive, controllable selection ([9d4124a](https://github.com/xaamin/elementaria/commit/9d4124ac78ed14b7e2c556afcaf7bd1b657eebac))
+* **form:** DateInput opening in a full-width bottom sheet on a phone ([6ed9e1a](https://github.com/xaamin/elementaria/commit/6ed9e1ab43d08b00b9d28dbebcb85081085fe009))
+* FileInput summing up a long selection («and 11 more»), DataTable cards that load more on mobile, Drawer contentClassName and Button accessibilityState ([a1cf147](https://github.com/xaamin/elementaria/commit/a1cf147bbe4965e35510b750426e7f954c73cafe))
+* add the navigation (Sidebar, TabBar, NavDrawer and NavigationProvider), BulkActionBar and Editable ([5392d77](https://github.com/xaamin/elementaria/commit/5392d778e7bb999792c04b4be40a7ea93183ddd7))
+* add the split dropdown toggle size, Confirm confirmVariant, NavItem onPress and TabBar moreBadge, DataTable cards and the stepper and input fixes ([5052861](https://github.com/xaamin/elementaria/commit/50528613ccb508126d3524311321054ae0f95fd6))
+* add Toaster (useToaster), Fab, Escape closing only the topmost overlay and className precedence fixes ([46fcd6f](https://github.com/xaamin/elementaria/commit/46fcd6f2ff6cd4a5982fd5d7e35f515342ab3ffa))
+* add the English texts of the components, setElementariaLang and Progress ([5c67851](https://github.com/xaamin/elementaria/commit/5c67851215ee2e8c3f65d975d1688ec085180d2f))
+* add the type scale of the theme and document it ([8dac511](https://github.com/xaamin/elementaria/commit/8dac51111584b86f8bd10cb0b4f24a889a932caf))
+* **tabs:** onChange, controlled with activeTab ([f201b05](https://github.com/xaamin/elementaria/commit/f201b0574d56564734dc7374f7aee42600267067))
+
+### Bug Fixes
+
+* **import:** skip the CLAUDE.md guide of components/ui ([12c1eee](https://github.com/xaamin/elementaria/commit/12c1eee9f29e2078b59b9f3e6d1d4432a5f0fc3c))
+* **modal:** cap the content height so a long body scrolls instead of overflowing the screen ([f6f17ff](https://github.com/xaamin/elementaria/commit/f6f17ff026f372b63c154b7f27760263096833f4))
+
 ## [0.1.1](https://github.com/xaamin/elementaria/compare/v0.1.0...v0.1.1) (2026-12-02)
 
 ### Features
