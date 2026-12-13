@@ -47,6 +47,8 @@ export interface NavDrawerProps {
   size?: NavSize;
   /** Titles of the groups; hidden by default */
   showGroupLabels?: boolean;
+  /** Before the groups, such as a selector of the active account */
+  header?: ReactNode;
   /** After the groups */
   footer?: ReactNode;
   classNames?: NavDrawerClassNames;
@@ -72,6 +74,7 @@ const NavDrawer = ({
   tone = 'neutral',
   size = 'md',
   showGroupLabels = false,
+  header,
   footer,
   classNames,
   renderItem,
@@ -126,6 +129,7 @@ const NavDrawer = ({
       </Drawer.Header>
       <Drawer.Body>
         <VStack className={cn('gap-2', classNames?.body)}>
+          {header}
           {groups.map((group, index) => (
             <Fragment key={group.label ?? index}>
               {index > 0 && <Divider className={classNames?.divider} />}
