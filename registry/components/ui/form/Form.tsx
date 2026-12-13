@@ -13,6 +13,7 @@ import { HelperText } from './HelperText';
 import { Input } from './Input';
 import { Label } from './Label';
 import { Radio } from './Radio';
+import { RadioGroup } from './RadioGroup';
 import { Select } from './Select';
 import { Textarea } from './Textarea';
 
@@ -54,6 +55,7 @@ const Form = Object.assign(FormWrapper, {
   Check,
   DateInput,
   Radio,
+  RadioGroup,
   HelperText,
   Textarea,
 });

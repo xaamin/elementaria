@@ -9,6 +9,8 @@ export type ElementariaTexts = {
   locale: string;
   close: string;
   closeAlert: string;
+  /** Button of a notification that opens what does not fit in it */
+  viewDetails: string;
   cancel: string;
   confirm: string;
   save: string;
@@ -43,8 +45,20 @@ export type ElementariaTexts = {
   bulkActions: string;
   previousPage: string;
   nextPage: string;
-  /** `1-10 of 30` */
-  pageRange: (range: string, total: number) => string;
+  /**
+   * `1-10 of 30`. With the `total` of the pagination, `range` is
+   * `1–25`, `total` the row count and `formattedTotal` that count formatted
+   * with `locale` (`1,234`); without it, `formattedTotal` is undefined
+   */
+  pageRange: (range: string, total: number, formattedTotal?: string) => string;
+  /**
+   * Accessible state of a sortable column header (native). Optional so that
+   * a complete `ElementariaTexts` written before them still type-checks; a
+   * missing one is read in English
+   */
+  sortedAscending?: string;
+  sortedDescending?: string;
+  notSorted?: string;
   date: string;
   today: string;
   noDate: string;
@@ -70,6 +84,7 @@ export const defaultElementariaTexts: ElementariaTexts = {
   locale: 'en-US',
   close: 'Close',
   closeAlert: 'Close notice',
+  viewDetails: 'View details',
   cancel: 'Cancel',
   confirm: 'Confirm',
   save: 'Save',
@@ -103,7 +118,11 @@ export const defaultElementariaTexts: ElementariaTexts = {
   bulkActions: 'Actions on the selection',
   previousPage: 'Previous page',
   nextPage: 'Next page',
-  pageRange: (range, total) => `${range} of ${total}`,
+  pageRange: (range, total, formattedTotal) =>
+    `${range} of ${formattedTotal ?? total}`,
+  sortedAscending: 'sorted ascending',
+  sortedDescending: 'sorted descending',
+  notSorted: 'not sorted',
   date: 'Date',
   today: 'Today',
   noDate: 'No date',

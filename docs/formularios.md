@@ -5,8 +5,8 @@
 ## Exports y composicion
 
 El barrel [form/index.tsx](../form/index.tsx) exporta `Form`, `Input`, `Select`,
-`DateInput`, `Checkbox`, `Textarea`, `Check`, `Radio`, `Group`, `Label` y
-`HelperText`. Todos los controles de esa lista tambien existen como miembros
+`DateInput`, `Checkbox`, `Textarea`, `Check`, `Radio`, `RadioGroup`, `Group`,
+`Label` y `HelperText`. Todos los controles de esa lista tambien existen como miembros
 de `Form`, por ejemplo `Form.Input` y `Form.Group`.
 
 Importaciones directas, **no** incluidas en el barrel:
@@ -336,9 +336,63 @@ no forman automaticamente un grupo de seleccion exclusiva controlado.
 Tampoco `bind(name, { type: 'radio' })` resuelve esa agrupacion: entrega
 `onValueChange`, pero el wrapper no lo conecta a `RadioGroup`.
 
-Para seleccion exclusiva multiple, revisar la composicion de
-[las primitivas Radio](../../z/radio/index.tsx) en vez de copiar una
-agrupacion que no controla el valor.
+Para seleccion exclusiva entre varias opciones, usar
+[`RadioGroup`](#radiogroup). Dentro de un `RadioGroup`, `Radio` se une al
+grupo en lugar de crear el suyo: el grupo guarda el valor y lo emite, y el
+`onChange` del `Radio` no se usa.
+
+## RadioGroup
+
+Fuente: [RadioGroup.tsx](../form/RadioGroup.tsx). Vive en `form` (y como
+`Form.RadioGroup`) porque es un campo como `Select` o `Checkbox`: usa
+`InputWrapper` (etiqueta, ayuda, requerido y error) y compone `Radio`. Se
+instala con `add form`.
+
+```tsx
+import { RadioGroup } from '@/components/ui/form';
+
+<RadioGroup
+  label="Tipo de persona"
+  value={tipo}
+  onChange={setTipo}
+  orientation="horizontal"
+  options={[
+    { value: 'fisica', label: 'Persona fisica' },
+    { value: 'moral', label: 'Persona moral' },
+    { value: 'extranjera', label: 'Extranjera', disabled: true },
+  ]}
+/>;
+
+// o con hijos
+<RadioGroup label="Plan" defaultValue="mensual" onChange={setPlan}>
+  <Radio value="mensual" label="Mensual" />
+  <Radio value="anual" label="Anual" />
+</RadioGroup>;
+```
+
+| Prop                        | Contrato                                                                                              |
+| --------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `value`                     | Valor seleccionado: con ella el grupo es controlado (el consumidor la actualiza desde `onChange`).    |
+| `defaultValue`              | Valor inicial de un grupo no controlado.                                                              |
+| `onChange(value)`           | Valor que elige el usuario. Seleccion exclusiva: siempre un solo valor.                               |
+| `options`                   | `{ value, label, disabled? }[]`. Con ella se ignoran los hijos; sin ella, se dibujan los `Radio` hijos. |
+| `label`                     | Etiqueta visible. Si es texto, tambien nombra el grupo; si es JSX, pasar `aria-label`.                |
+| `isDisabled`                | Deshabilita todas las opciones.                                                                       |
+| `isInvalid`, `isFieldDirty` | Como `InputWrapper`: `error` se muestra con `isInvalid` o con `isFieldDirty`.                         |
+| `isRequired`                | Marca la etiqueta y publica `aria-required` en web.                                                   |
+| `error`, `helpText`         | Igual que los demas campos.                                                                           |
+| `orientation`               | `vertical` (por defecto, en columna) u `horizontal` (en fila, con salto de linea).                    |
+| `name`                      | Nombre de los `input` radio en web.                                                                   |
+| `size`                      | `sm`, `md` o `lg` de las opciones; un `Radio` hijo con `size` propio lo conserva.                     |
+| `className`                 | Clase del contenedor de las opciones; `containerClassName`, la del campo completo.                    |
+
+- Accesibilidad: el contenedor tiene rol `radiogroup` nombrado con
+  `aria-label`, `accessibilityLabel` o la etiqueta de texto, y cada opcion
+  rol `radio` con su estado `checked`. En web las flechas mueven la
+  seleccion entre las opciones habilitadas (react-aria, via la primitiva de
+  Gluestack) y `Tab` entra o sale del grupo.
+- Se construye sobre la primitiva [`RadioGroup`](../../z/radio/index.tsx);
+  `add form` ya la incluye.
 
 ## Controles especificos
 
