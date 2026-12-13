@@ -311,6 +311,7 @@
         "checkbox",
         "flat-list",
         "hstack",
+        "icon",
         "pressable",
         "scroll-view",
         "spinner",
@@ -491,12 +492,14 @@
         "components/ui/form/InputWrapper.tsx",
         "components/ui/form/Label.tsx",
         "components/ui/form/Radio.tsx",
+        "components/ui/form/RadioGroup.tsx",
         "components/ui/form/SearchBox.tsx",
         "components/ui/form/Select.tsx",
         "components/ui/form/Text.tsx",
         "components/ui/form/Textarea.tsx",
         "components/ui/form/index.tsx",
-        "components/ui/form/placeholder.ts"
+        "components/ui/form/placeholder.ts",
+        "components/ui/form/radioGroupContext.ts"
       ],
       "registryDependencies": [
         "base",
