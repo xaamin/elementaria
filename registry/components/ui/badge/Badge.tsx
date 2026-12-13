@@ -204,11 +204,16 @@ const BadgeBase: React.FC<BadgeProps> = (props) => {
   const newProps = {
     ...rest,
     variant: 'secondary',
-    className: cn(SIZE_CLASSES[badgeSize].root, badgeColors.root, className, {
-      border: outline || variant === 'light',
-      'rounded-full': pill,
-      'rounded-sm': !pill,
-    }),
+    className: cn(
+      SIZE_CLASSES[badgeSize].root,
+      badgeColors.root,
+      {
+        border: outline || variant === 'light',
+        'rounded-full': pill,
+        'rounded-sm': !pill,
+      },
+      className,
+    ),
     children:
       typeof rest.children === 'string' ? (
         <BadgeText>{rest.children}</BadgeText>

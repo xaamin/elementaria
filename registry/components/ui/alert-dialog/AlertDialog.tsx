@@ -15,6 +15,7 @@ import type {
 import { cn } from '@/components/cn';
 import { useEscapeCloseGuard } from '@/components/hooks/useEscapeCloseGuard';
 import { useMounted } from '@/components/hooks/useMounted';
+import { useTopmostEscape } from '@/components/hooks/useTopmostEscape';
 import {
   AlertDialogBackdrop,
   AlertDialogBody as TheAlertDialogBody,
@@ -97,8 +98,11 @@ const AlertDialogBase = ({
     isOpen === true && isKeyboardDismissable === false,
   );
 
+  // Escape closes only the overlay on top, not this one under it
+  const isEscapeForAnother = useTopmostEscape(isOpen === true);
+
   const handleClose = () => {
-    if (isEscapeClose()) {
+    if (isEscapeClose() || isEscapeForAnother()) {
       return;
     }
 

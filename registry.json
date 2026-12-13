@@ -114,7 +114,9 @@
         "components/hooks/useDomLayout.ts",
         "components/hooks/useElementariaLang.ts",
         "components/hooks/useEscapeCloseGuard.ts",
+        "components/hooks/useFloatingDrag.ts",
         "components/hooks/useMounted.ts",
+        "components/hooks/useTopmostEscape.ts",
         "components/lib/elementariaLang.ts",
         "components/lib/formatBytes.ts",
         "components/ui/accessibility/accessibleName.ts",
@@ -309,6 +311,7 @@
         "checkbox",
         "flat-list",
         "hstack",
+        "icon",
         "pressable",
         "scroll-view",
         "spinner",
@@ -416,6 +419,27 @@
       "devDependencies": {},
       "expo": []
     },
+    "fab": {
+      "type": "component",
+      "files": [
+        "components/ui/fab/Fab.tsx",
+        "components/ui/fab/index.tsx"
+      ],
+      "registryDependencies": [
+        "base",
+        "icon",
+        "text",
+        "toaster",
+        "variants"
+      ],
+      "dependencies": {
+        "react-native-svg": "15.16.0"
+      },
+      "devDependencies": {},
+      "expo": [
+        "react-native-svg"
+      ]
+    },
     "file-uploader": {
       "type": "component",
       "files": [
@@ -468,12 +492,14 @@
         "components/ui/form/InputWrapper.tsx",
         "components/ui/form/Label.tsx",
         "components/ui/form/Radio.tsx",
+        "components/ui/form/RadioGroup.tsx",
         "components/ui/form/SearchBox.tsx",
         "components/ui/form/Select.tsx",
         "components/ui/form/Text.tsx",
         "components/ui/form/Textarea.tsx",
         "components/ui/form/index.tsx",
-        "components/ui/form/placeholder.ts"
+        "components/ui/form/placeholder.ts",
+        "components/ui/form/radioGroupContext.ts"
       ],
       "registryDependencies": [
         "base",
@@ -929,7 +955,9 @@
         "nativewind-env.d.ts"
       ],
       "css": "global.css",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "toaster"
+      ],
       "dependencies": {
         "@gluestack-ui/core": "^5.0.15",
         "nativewind": "^5.0.0-rc.1",
@@ -952,6 +980,36 @@
         "z/toast"
       ],
       "dependencies": {},
+      "devDependencies": {},
+      "expo": []
+    },
+    "toaster": {
+      "type": "component",
+      "files": [
+        "components/ui/toaster/ToastCard.tsx",
+        "components/ui/toaster/ToastDetailModal.tsx",
+        "components/ui/toaster/ToasterContext.ts",
+        "components/ui/toaster/ToasterProvider.tsx",
+        "components/ui/toaster/index.tsx",
+        "components/ui/toaster/types.ts",
+        "components/ui/toaster/useToaster.ts",
+        "components/ui/toaster/useToasterAvoid.ts"
+      ],
+      "registryDependencies": [
+        "base",
+        "box",
+        "button",
+        "hstack",
+        "icon",
+        "modal",
+        "text",
+        "vstack",
+        "z/safe-area-view"
+      ],
+      "dependencies": {
+        "@gluestack-ui/core": "^5.0.15",
+        "lucide-react-native": "^0.510.0"
+      },
       "devDependencies": {},
       "expo": []
     },

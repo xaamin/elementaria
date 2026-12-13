@@ -13,6 +13,7 @@ import { cn } from '@/components/cn';
 import { useElementariaLang } from '@/components/hooks/useElementariaLang';
 import { useEscapeCloseGuard } from '@/components/hooks/useEscapeCloseGuard';
 import { useMounted } from '@/components/hooks/useMounted';
+import { useTopmostEscape } from '@/components/hooks/useTopmostEscape';
 import { CloseIcon, Icon } from '@/components/z/icon';
 import {
   ModalBackdrop,
@@ -80,6 +81,9 @@ const ModalBase = forwardRef<ComponentRef<typeof View>, ModalProps>(
       isOpen && isKeyboardDismissable === false,
     );
 
+    // Escape closes only the overlay on top, not this one under it
+    const isEscapeForAnother = useTopmostEscape(isOpen);
+
     useEffect(() => {
       if (show !== isOpen) {
         setIsOpen(show);
@@ -87,7 +91,7 @@ const ModalBase = forwardRef<ComponentRef<typeof View>, ModalProps>(
     }, [show]);
 
     const handleClose = () => {
-      if (isEscapeClose()) {
+      if (isEscapeClose() || isEscapeForAnother()) {
         return;
       }
 

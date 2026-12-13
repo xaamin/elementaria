@@ -15,6 +15,7 @@ import { withFrozenProps } from '../primitive';
 import { TEXT_BODY } from '../typography';
 import { Error } from './Error';
 import type { ErrorItem } from './Error';
+import { useRadioGroupContext } from './radioGroupContext';
 
 type RadioPrimitiveProps = ComponentProps<typeof View> &
   ComponentProps<typeof Pressable> & {
@@ -42,7 +43,35 @@ export type RadioProps = RadioPrimitiveProps & {
 const Radio = (props: RadioProps) => {
   const { label, error, disabled, isInvalid, onChange, ...rest } = props;
 
+  const group = useRadioGroupContext();
+
   const ariaLabel = accessibleName(rest, label);
+
+  // Inside a `RadioGroup`, the group holds the value and reports it: the radio
+  // joins it instead of creating its own, and its `onChange` is not used
+  if (group) {
+    const size = rest.size ?? group.size;
+
+    return (
+      <>
+        <TheRadio
+          isInvalid={isInvalid}
+          isDisabled={disabled}
+          {...rest}
+          size={size}
+          aria-label={ariaLabel}
+        >
+          <RadioIndicator>
+            <RadioIcon as={CircleIcon} />
+          </RadioIndicator>
+          <RadioLabel className={size === undefined ? TEXT_BODY : undefined}>
+            {label}
+          </RadioLabel>
+        </TheRadio>
+        <Error error={error} />
+      </>
+    );
+  }
 
   const handleChange = (selected: string) => {
     onChange?.(selected === rest.value);

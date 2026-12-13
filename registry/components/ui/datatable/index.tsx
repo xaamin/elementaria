@@ -4,6 +4,7 @@ export type {
   DataTableCardRole,
   DataTableLoadMore,
   DataTableProps,
+  DataTableSort,
   DynamicProps,
   PaginationChange,
   RowKey,

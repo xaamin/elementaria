@@ -11,7 +11,7 @@
 | Listado sin registros               | `EmptyState`.                                               |
 | Mensaje persistente en contenido    | `Alert`.                                                    |
 | Error HTTP de guardado              | `FormLayout.error` / `ResponseError`, no un error de campo. |
-| Notificacion transitoria            | `useToast` + `Toast`.                                       |
+| Resultado de una accion del usuario | `useToaster` (pila de toasts; errores con detalle).         |
 | Ayuda breve anclada a un elemento   | `Tooltip`.                                                  |
 | Confirmacion binaria                | `Confirm`.                                                  |
 | Dialogo con contenido personalizado | `AlertDialog` o `Modal`, segun el flujo.                    |
@@ -20,7 +20,8 @@
 
 Estos componentes no ejecutan solicitudes ni conocen permisos. El consumidor
 debe abrir/cerrar, mantener `busy`, presentar fallos y sincronizar el resultado.
-`UIThemeProvider` ya monta `OverlayProvider` y `ToastProvider` (en nativo a
+`UIThemeProvider` ya monta `ToasterProvider` (por fuera, para que un drawer o
+un modal tambien notifique), `OverlayProvider` y `ToastProvider` (en nativo a
 traves del `GluestackUIProvider` de `components/z`, en web directamente); no
 montar proveedores nuevos por cada uso.
 
@@ -164,7 +165,64 @@ const [visible, setVisible] = useState(true);
 </Alert>;
 ```
 
+## Toaster y useToaster
+
+Fuentes: [ToasterProvider](../toaster/ToasterProvider.tsx),
+[ToastCard](../toaster/ToastCard.tsx), [useToaster](../toaster/useToaster.ts),
+[tipos](../toaster/types.ts).
+
+Para que sirve: avisar el resultado de algo que pidio el usuario (guardado,
+eliminado, una accion masiva, un proceso que termino) sin ocupar espacio en
+la pantalla. Reemplaza al `Alert` de resultado; `Alert` queda para lo que
+sigue siendo cierto mientras se ve la pantalla.
+
+```tsx
+import { useToaster } from '@/components/ui/toaster';
+
+const { success, danger } = useToaster();
+
+success({ title: 'Saved', description: 'The limit is set.' });
+
+danger({
+  title: "We couldn't save",
+  description: message,
+  detail: <ErrorList errors={errors} />, // «View details» lo abre en un modal
+  action: { label: 'Retry', onPress: retry },
+});
+```
+
+| Opcion        | Contrato                                                                                                                                                                     |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`       | Obligatorio.                                                                                                                                                                 |
+| `description` | Texto debajo (hasta 3 lineas).                                                                                                                                               |
+| `variant`     | `neutral` (por omision), `success`, `danger`, `warning`, `info`; los atajos llevan la variante en su nombre.                                                                 |
+| `duration`    | Milisegundos; `null` lo deja hasta que el usuario lo cierre. 4000 por omision; `null` en `danger` y con `detail`.                                                            |
+| `action`      | `{ label, onPress, icon?, accessibilityLabel? }`: un boton dentro; al pulsarlo se cierra. Con `icon`, un texto corto («Excel») y el nombre completo en `accessibilityLabel`. |
+| `actions`     | Mas botones despues de `action` (por ejemplo, uno por archivo a descargar).                                                                                                  |
+| `detail`      | Lo que no cabe: «View details» (`viewDetails` de los textos) lo abre en un `Modal`; `detailTitle` lo titula.                                                                 |
+| `dismissible` | Boton de cerrar; `true` por omision.                                                                                                                                         |
+| `id`          | Con el de una notificacion en pantalla, la reemplaza.                                                                                                                        |
+| `onDismiss`   | Al salir, por el usuario o por su tiempo.                                                                                                                                    |
+
+`show` devuelve el id; `dismiss(id)` y `dismissAll()` las quitan. Fuera de un
+`ToasterProvider`, `useToaster` lanza un error.
+
+La pila: la mas nueva al frente y hasta `visibleToasts` (3) asomando detras,
+mas pequenas. Con el puntero encima (web) se abren hacia adentro de la
+pantalla hasta `expandedToasts` (5) y el tiempo de todas se detiene; en el
+telefono el primer toque las abre y el siguiente cierra la tarjeta. Un clic en
+una tarjeta la quita. `placement="auto"` la pone abajo a la derecha desde
+`md` y arriba en el telefono (lejos de las pestañas y del `Fab`). Los errores
+se anuncian como `alert` y lo demas como `status`.
+
+En las apps, `useRequestToast` de `@/hooks/useRequestToast` arma los avisos de
+una peticion (`failed(error, title)`, `bulk(notice)`); en las pruebas,
+`wrapper: UIProviders` de `@/testing/UIProviders`.
+
 ## Toast y useToast
+
+El `Toast` de Gluestack se conserva por compatibilidad; las pantallas nuevas
+usan `useToaster`.
 
 Fuente: [ui/toast](../toast/Toast.tsx),
 [z/toast](../../z/toast/index.tsx).
@@ -219,7 +277,7 @@ la operacion, no al pulsar el boton.
 
 Referencias reales:
 [NewSalePage](../../../apps/makinpos/sales/NewSalePage.tsx),
-[ExpenseApprovalContainer](../../../apps/gastify/expenses/containers/ExpenseApprovalContainer.tsx).
+[GastoApprovalContainer](../../../apps/gastify/gastos/containers/GastoApprovalContainer.tsx).
 Conservar los contratos actuales aunque consumidores antiguos no sigan todas
 las convenciones de hooks.
 
@@ -275,16 +333,16 @@ foco y tacto. Un tooltip no es un dialogo de formulario.
 
 Fuente: [Confirm.tsx](../confirm/Confirm.tsx).
 
-| Prop                    | Contrato                                                           |
-| ----------------------- | ------------------------------------------------------------------ |
-| `isOpen`                | Booleano opcional que controla apertura.                           |
-| `title`                 | `ReactNode` obligatorio, dentro de un `Heading` `md`.              |
-| `description`           | `ReactNode` opcional, dentro de un `Text` `sm`; solo si es truthy. |
-| `children`              | Contenido adicional bajo la descripcion, en un `ScrollView`.       |
-| `cancelText`            | `'Cancelar'`.                                                      |
-| `confirmText`           | `'Confirmar'`.                                                     |
+| Prop                    | Contrato                                                                                                    |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `isOpen`                | Booleano opcional que controla apertura.                                                                    |
+| `title`                 | `ReactNode` obligatorio, dentro de un `Heading` `md`.                                                       |
+| `description`           | `ReactNode` opcional, dentro de un `Text` `sm`; solo si es truthy.                                          |
+| `children`              | Contenido adicional bajo la descripcion, en un `ScrollView`.                                                |
+| `cancelText`            | `'Cancelar'`.                                                                                               |
+| `confirmText`           | `'Confirmar'`.                                                                                              |
 | `confirmVariant`        | Color del boton de confirmar (`ButtonVariant`); `danger` para lo que no se deshace. Por omision, `primary`. |
-| `onConfirm`, `onCancel` | Callbacks obligatorios, sin argumentos.                            |
+| `onConfirm`, `onCancel` | Callbacks obligatorios, sin argumentos.                                                                     |
 
 ```tsx
 import { Confirm } from '@/components/ui/confirm';
@@ -466,7 +524,7 @@ overlay renderizado abierto en su montaje no se desmonta al cerrarse.
 | Prop               | Contrato                                                                                                                                                                                                                                                                                           |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `isOpen`           | Booleano obligatorio.                                                                                                                                                                                                                                                                              |
-| `onClose`          | Callback obligatorio; solo solicita el cierre (backdrop, Escape, atras, `Drawer.Close`). El padre cierra.                                                                                                                                                                                          |
+| `onClose`          | Callback obligatorio; solo solicita el cierre (backdrop, Escape, atras, `Drawer.Close`). El padre cierra. Con varios abiertos (un drawer sobre otro, o un modal encima), Escape solo cierra el de hasta arriba (`useTopmostEscape` de `components/hooks`, tambien en `Modal` y `AlertDialog`).     |
 | `size`             | `md` por defecto. Con `left`/`right` fija el ancho: `xs` `w-1/3 sm:w-1/5`, `sm` `w-2/5 sm:w-1/4`, `md` `w-1/2`, `lg` `w-3/4`, `xl` `w-5/6`, `full`. Con `top`/`bottom`, el alto: `h-1/5`, `h-1/4`, `h-1/2`, `h-3/4`, `h-5/6`, `h-full`. El wrapper agrega `xs` y `xl`, que la plantilla no define. |
 | `anchor`           | `left` por defecto; `left`, `right`, `top`, `bottom`.                                                                                                                                                                                                                                              |
 | `children`         | Contenido del panel.                                                                                                                                                                                                                                                                               |

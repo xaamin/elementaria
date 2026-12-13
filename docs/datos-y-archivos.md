@@ -6,7 +6,7 @@
 
 Fuente: [datatable/DataTable.tsx](../datatable/DataTable.tsx).
 Exports: `DataTable`, tipos `Column<T>`, `DataTableCardRole`,
-`DataTableLoadMore`, `PaginationChange`,
+`DataTableLoadMore`, `DataTableSort`, `PaginationChange`,
 `DataTableProps<T>`, `SimplePaginationLinksProps`, `DynamicProps`,
 `RowKey`, `RowSelection<T>` y `SelectionChange<T>`.
 
@@ -31,6 +31,9 @@ transparente: muestran la superficie que contiene la tabla.
 | `cards`              | `'mobile'` (cards debajo de `md`, 768 de ancho de ventana) o `'always'`. Sin ella, siempre tabla. Ver [cards](#cards-en-movil).                                                                                                    |
 | `renderCard`         | `(item, index) => ReactNode`: dibuja cada card en lugar de la armada con `card` de las columnas. Sin `cards`, equivale a `cards="mobile"`.                                                                                         |
 | `loadMore`           | Con cards: `{ hasMore, loading?, onLoadMore }`. La lista (un `FlatList` virtualizado) pide la siguiente pagina al llegar al final y oculta la paginacion; el consumidor agrega la pagina a `data`. La tabla conserva `pagination`. |
+| `sortBy`             | `sortKey` (o `dataKey`) de la columna ordenada. Ver [ordenamiento](#ordenamiento-por-columna).                                                                                                                                     |
+| `sortDirection`      | `'ASC' \| 'DESC'` de `sortBy`; sin ella, `ASC`.                                                                                                                                                                                    |
+| `onSortChange`       | `({ sortBy, sortDirection }) => void`, al pulsar el encabezado de una columna `sortable`.                                                                                                                                           |
 | `bottomSpace`        | Espacio vacio, en pixeles, despues de la ultima fila o card y dentro del scroll: deja desplazar el final de la lista fuera de una barra flotante (`BulkActionBar`) sin mover la lista ni su paginacion.                            |
 
 ### Columnas
@@ -48,6 +51,8 @@ type Column<T> = {
   header?: (column: Column<T>) => ReactNode;
   onCell?: (item: T) => { [key: string]: unknown };
   onHeader?: () => { [key: string]: unknown };
+  sortable?: boolean;
+  sortKey?: string;
 };
 ```
 
@@ -75,6 +80,47 @@ tipo de `item` en consumidores.
   conserva con la `className` de `onCell`. Cada celda es un `Text`, salvo la
   que contiene el checkbox de seleccion: el contenido de `cell` queda dentro
   de ese texto. Comprobar anchos y scroll horizontal.
+
+### Ordenamiento por columna
+
+```tsx
+const [sort, setSort] = useState<DataTableSort>({
+  sortBy: 'nombre',
+  sortDirection: 'ASC',
+});
+
+const columns: Column<Cliente>[] = [
+  { name: 'Nombre', dataKey: 'nombre', sortable: true },
+  { name: 'Alta', dataKey: 'creado', sortable: true, sortKey: 'created_at' },
+];
+
+<DataTable
+  columns={columns}
+  data={rows}
+  sortBy={sort.sortBy}
+  sortDirection={sort.sortDirection}
+  onSortChange={setSort}
+/>;
+```
+
+- La tabla **no ordena en memoria**: solo emite `onSortChange` y muestra el
+  estado de `sortBy`/`sortDirection`. El consumidor pide las filas
+  ordenadas (por ejemplo, junto con `PaginationChange`) y actualiza las props.
+- El encabezado de una columna `sortable` es un boton con una flecha: arriba
+  (`ASC`), abajo (`DESC`) o doble y atenuada (sin ordenar). Pulsar una columna
+  distinta emite `ASC`; pulsar la ordenada alterna `ASC` → `DESC` → `ASC`.
+- `sortKey` es el valor de `sortBy` que se emite (el campo del servidor);
+  sin ella se usa `dataKey`.
+- Web: la celda `th` publica `aria-sort` (`ascending`, `descending` o
+  `none`). Nativo: el boton se nombra `«name», sorted ascending` (textos
+  `sortedAscending`, `sortedDescending` y `notSorted` de
+  `setElementariaLang`, opcionales: sin ellos se leen en ingles), porque
+  `accessibilityState` no tiene orden.
+- `header(column)` sigue personalizando el contenido; la flecha se agrega
+  despues. En nativo la celda pasa a `useRNView`.
+- Las cards (`cards`, `renderCard`) **ignoran el ordenamiento**: no muestran
+  encabezados. Si la pantalla ordena en movil, ofrecer el orden con un control
+  propio (por ejemplo, un `Select`).
 
 ### Cards en movil
 
@@ -172,6 +218,7 @@ es ilustrativo, no reemplaza reglas de moneda/redondeo del dominio.
     count: rows.length,
     currentPage: page,
     perPage: 20,
+    total: response.total, // opcional
     onPaginationChange,
   }}
 />
@@ -185,14 +232,23 @@ producen ordenamiento.
 | Campo         | Semantica real                                                                                              |
 | ------------- | ----------------------------------------------------------------------------------------------------------- |
 | `count`       | Cantidad de filas de la pagina, no total global.                                                            |
+| `total`       | Opcional: total de filas de todas las paginas (el del servidor). Cambia el texto y el boton Siguiente.      |
 | `currentPage` | Base uno.                                                                                                   |
 | `perPage`     | Tamano de pagina usado para decidir siguiente y el texto.                                                   |
 | Anterior      | Habilitado cuando pagina > 1.                                                                               |
-| Siguiente     | Habilitado con count > 0 y count >= perPage. Puede ofrecer una pagina vacia si el total es multiplo exacto. |
+| Siguiente     | Sin `total`: habilitado con count > 0 y count >= perPage (puede ofrecer una pagina vacia si el total es multiplo exacto). Con `total`: habilitado mientras `currentPage * perPage < total`. |
 
-La etiqueta muestra `inicio-fin de currentPage * perPage`; ese ultimo
-numero **no es el total real del servidor**. No anunciar un conteo global
+Con `total`, la etiqueta muestra `inicio–fin of total` con los numeros
+formateados con el `locale` de `setElementariaLang` (`1–25 of 1,234`).
+Sin `total`, conserva `inicio-fin of currentPage * perPage`; ese ultimo
+numero **no es el total real del servidor**: no anunciar un conteo global
 basandose en ella. El callback debe disparar la carga/sincronizacion externa.
+
+El texto sale de `pageRange(range, total, formattedTotal?)`: con `total`,
+`range` ya viene formateado y `formattedTotal` es el total formateado; sin
+`total`, `formattedTotal` es `undefined`. Un `pageRange` propio con dos
+parametros sigue funcionando (mostraria `total` sin formato); para el
+formato, usar el tercero: `(range, total, formatted) => \`${range} de ${formatted ?? total}\``.
 
 El estado vacio solo se muestra si `currentPage === 1 && data.length === 0`;
 en ese caso tampoco se muestran los enlaces de paginacion.
@@ -246,7 +302,7 @@ limitaciones ante reordenamientos.
 
 Referencias: [ListLayout](../../../core/layout/ListLayout.tsx) compone
 busqueda/acciones/carga, pero no representa su error ni un empty propio;
-[ListExpensesPage](../../../apps/gastify/expenses/ListExpensesPage.tsx)
+[ListGastosPage](../../../apps/gastify/gastos/ListGastosPage.tsx)
 muestra columnas con renderers, ancho, avatar, tooltip y menu.
 
 ## Autocomplete

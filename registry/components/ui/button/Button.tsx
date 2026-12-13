@@ -365,7 +365,7 @@ const ButtonBase = (props: ButtonProps) => {
     color = variant;
   }
 
-  let newClassName = `self-start ${className}`;
+  let newClassName = `self-start`;
 
   // `ghost` is the outline shape without a border: transparent background
   // that tints on hover. Inside `cn` so `border-0` replaces `border`.
@@ -445,7 +445,7 @@ const ButtonBase = (props: ButtonProps) => {
   };
 
   const newProps = {
-    className: cn(newClassName),
+    className: cn(newClassName, className),
     variant: newVariant === 'link' ? 'link' : 'default',
     onPress: handlePress,
     isDisabled: disabled || indeterminate || props.isDisabled,
