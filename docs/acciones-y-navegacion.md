@@ -742,6 +742,7 @@ en un `ScrollView`; `header` y `footer` quedan fijos.
 | `showLabels`               | Textos bajo los iconos; `true` por omision.                                                                     |
 | `moreLabel`, `moreIcon`    | Texto e icono de «More»; por omision `more` de los textos (`More`) y tres puntos.                               |
 | `moreBadge`                | Numero o contenido sobre «More», como los avisos sin leer de sus items.                                         |
+| `moreHeader`               | Contenido arriba del drawer de «More», antes de sus items (como un selector de la empresa activa); opcional.    |
 | `tone`                     | Colores de la pestana activa; `primary` por omision.                                                            |
 | `classNames`               | `TabBarClassNames`: las partes del item mas `root` y `more` (clases de la pestana «More», sobre las de `item`). |
 | `drawerClassNames`         | `NavDrawerClassNames` del drawer de «More».                                                                     |
@@ -772,7 +773,7 @@ en un `ScrollView`; `header` y `footer` quedan fijos.
 | `anchor`, `drawerSize`                                       | Lado y ancho del `Drawer`; `left` y `lg` por omision.                                                             |
 | `tone`, `size`                                               | Como en `Sidebar`; `neutral` y `md` por omision.                                                                  |
 | `showGroupLabels`                                            | Titulos de los grupos; ocultos por omision.                                                                       |
-| `footer`                                                     | Despues de los grupos.                                                                                            |
+| `header`, `footer`                                           | Antes y despues de los grupos.                                                                                    |
 | `classNames`                                                 | `NavDrawerClassNames`: las del item mas `content` (el panel), `title`, `body`, `group`, `groupLabel` y `divider`. |
 | `renderItem`, `renderGroupLabel`, `activeHref`, `onNavigate` | Como en `Sidebar`.                                                                                                |
 

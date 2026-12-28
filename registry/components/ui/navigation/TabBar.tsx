@@ -1,5 +1,5 @@
 import { EllipsisIcon } from 'lucide-react-native';
-import { useState, type ElementType } from 'react';
+import { useState, type ElementType, type ReactNode } from 'react';
 
 import { cn } from '@/components/cn';
 import { useElementariaLang } from '@/components/hooks/useElementariaLang';
@@ -44,6 +44,8 @@ export interface TabBarProps {
   moreLabel?: string;
   /** Icon of «More»; three dots by default */
   moreIcon?: ElementType;
+  /** Content at the top of the drawer of «More», above its items */
+  moreHeader?: ReactNode;
   /** Colors of the active tab; `primary` by default */
   tone?: NavTone;
   size?: NavSize;
@@ -71,6 +73,7 @@ const TabBar = ({
   showLabels = true,
   moreLabel,
   moreIcon = EllipsisIcon,
+  moreHeader,
   tone = 'primary',
   size = 'md',
   classNames,
@@ -157,6 +160,7 @@ const TabBar = ({
           isOpen={moreOpen}
           onClose={() => setMoreOpen(false)}
           title={label}
+          header={moreHeader}
           groups={groups}
           classNames={drawerClassNames}
           activeHref={activeHref}
