@@ -89,11 +89,13 @@ Fuente: [EmptyState.tsx](../empty-state/EmptyState.tsx).
 
 | Prop             | Contrato                                                            |
 | ---------------- | ------------------------------------------------------------------- |
-| `description`    | Obligatoria, string o string[]; cada linea es un `Text`.            |
+| `description`    | Obligatoria, string o string[]; cada linea es un `Text` centrado en color secundario. |
 | `title`          | String opcional.                                                    |
 | `image`          | String opcional; por defecto usa el recurso local `list-empty.png`. |
 | `alt`            | Texto alternativo opcional; si falta usa `title`.                   |
 | `imageClassName` | Se combina con aspecto cuadrado, ancho completo y maximo 250px.     |
+| `className`      | Clases de la columna raiz; se combinan con `items-center gap-4`.    |
+| `descriptionClassName` | Clases de cada linea de `description`, sobre `text-center text-typography-500`. |
 | `buttonText`     | Si es truthy muestra la accion.                                     |
 | `buttonAction`   | Callback de la accion.                                              |
 | `buttonVariant`  | Por defecto `light`; usa la semantica real de `Button`.             |
