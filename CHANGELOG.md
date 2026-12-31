@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.2.1](https://github.com/xaamin/elementaria/compare/v0.2.0...v0.2.1) (2026-12-31)
+
+### ⚠ BREAKING CHANGES
+
+* **toaster:** UIThemeProvider no longer mounts ToasterProvider. Projects that use useToaster must mount it once, outside of UIThemeProvider; without it, useToaster throws.
+
+### Features
+
+* add a header slot to the tab bar more drawer ([904449f](https://github.com/xaamin/elementaria/commit/904449fd622e7baa131a6af155fc9e7b8ebac1a4))
+* demo app in example/ and the component tests next to each component ([fc9e094](https://github.com/xaamin/elementaria/commit/fc9e094cc0d1cc3e822157d065b7e1c60af8bfa7))
+* **toaster:** make the toaster optional, mounted by the app instead of UIThemeProvider ([ae86092](https://github.com/xaamin/elementaria/commit/ae860924ff01264f906ed7b9479a1a53d82b2fc7))
+* **tooltip:** dark box with light text that shows in both themes, and the names of the icon-only sidebar items in a tooltip on web ([659dbf1](https://github.com/xaamin/elementaria/commit/659dbf12cadec27d7c3e8740bdad1acc917f1c29))
+
+### Bug Fixes
+
+* centre the empty state description in the secondary text colour and accept className and descriptionClassName ([d023256](https://github.com/xaamin/elementaria/commit/d023256f68fe86f48f50754f99e40fec6ad4f09f))
+* **example:** generate the API reference before the web type check ([ebb8798](https://github.com/xaamin/elementaria/commit/ebb879899818267de00be592de4f06ccb984759a))
+* **icon:** draw the named sizes with the width and height of the SVG, so its shapes keep their size on web ([8532436](https://github.com/xaamin/elementaria/commit/85324363c0188ace694489384b32ea853150fa21))
+* install the packages that flash-calendar and reanimated need and npm may not add ([9c6d88e](https://github.com/xaamin/elementaria/commit/9c6d88e838483e93c8169fdc9f2436a7f34d9dcf))
+* name the dropdown items after their text at any depth, and wrap several pieces of text in one text component ([32e3aec](https://github.com/xaamin/elementaria/commit/32e3aec8db8401f44f9e8af223d101d1221d6427))
+
 ## [0.2.0](https://github.com/xaamin/elementaria/compare/v0.1.1...v0.2.0) (2026-12-13)
 
 ### Features
