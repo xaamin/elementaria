@@ -31,6 +31,15 @@ export const THEME_EXTRA = {
   devDependencies: ['@tailwindcss/postcss'],
 };
 
+/**
+ * Paquetes que otro necesita y no instala solo (sus `peerDependencies`): npm no
+ * los agrega en proyectos con `legacy-peer-deps`, y el componente falla.
+ */
+export const COMPANIONS = {
+  '@marceloterreiro/flash-calendar': ['@shopify/flash-list'],
+  'react-native-reanimated': ['react-native-worklets'],
+};
+
 /** Paquetes que se instalan con `npx expo install` en proyectos Expo. */
 export function isExpoManaged(name) {
   return (

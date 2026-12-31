@@ -14,6 +14,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import {
+  COMPANIONS,
   THEME_CSS,
   THEME_EXTRA,
   importSpecifiers,
@@ -74,6 +75,7 @@ export function buildRegistry(registryDir, { version, peer, versions }) {
       } else if (resolved.kind === 'package') {
         if (!peer.includes(resolved.name)) {
           item.dependencies.add(resolved.name);
+          COMPANIONS[resolved.name]?.forEach(extra => item.dependencies.add(extra));
         }
       } else if (resolved.kind === 'missing') {
         errors.push(`${file}: importa "${specifier}", que no está en el registro.`);
