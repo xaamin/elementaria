@@ -10,14 +10,14 @@ puedes editarlos; el CLI te avisa cuando difieren del registro.
 El paquete no se publica en npm; se ejecuta desde GitHub fijando un tag:
 
 ```bash
-npx github:xaamin/elementaria#v0.1.0 init
-npx github:xaamin/elementaria#v0.1.0 add button modal form
+npx github:xaamin/elementaria#v0.2.1 init
+npx github:xaamin/elementaria#v0.2.1 add button modal form
 ```
 
 Recomendado: un script en el `package.json` del proyecto para fijar la versión.
 
 ```json
-{ "scripts": { "ui": "npx github:xaamin/elementaria#v0.1.0" } }
+{ "scripts": { "ui": "npx github:xaamin/elementaria#v0.2.1" } }
 ```
 
 ```bash

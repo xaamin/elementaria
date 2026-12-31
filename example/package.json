@@ -20,6 +20,7 @@
     "test": "jest",
     "pretypecheck": "node pages/docs/generate-api.cjs",
     "typecheck": "node scripts/typecheck.cjs",
+    "pretypecheck:web": "node pages/docs/generate-api.cjs",
     "typecheck:web": "node scripts/typecheck.cjs -p tsconfig.web.json",
     "lint": "cd .. && example/node_modules/.bin/eslint -c example/eslint.config.cjs registry example",
     "format": "prettier --write . ../registry/components"
