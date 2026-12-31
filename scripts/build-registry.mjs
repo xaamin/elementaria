@@ -20,6 +20,7 @@ import {
   importSpecifiers,
   isCode,
   isExpoManaged,
+  isTest,
   itemOf,
   resolveSpecifier,
   walk,
@@ -34,7 +35,7 @@ const OUTPUT = path.join(ROOT, 'registry.json');
  * @param {{ version: string, peer: string[], versions: Record<string, string> }} options
  */
 export function buildRegistry(registryDir, { version, peer, versions }) {
-  const files = walk(registryDir).filter(file => file !== THEME_CSS);
+  const files = walk(registryDir).filter(file => file !== THEME_CSS && !isTest(file));
   const items = {};
   const errors = [];
 
@@ -158,7 +159,7 @@ function main() {
     const current = fs.existsSync(OUTPUT) ? fs.readFileSync(OUTPUT, 'utf8') : '';
 
     if (current !== json) {
-      console.error('registry.json está desactualizado: ejecuta `npm run build`.');
+      console.error('registry.json está desactualizado: ejecuta `npm run build:registry`.');
       process.exit(1);
     }
 

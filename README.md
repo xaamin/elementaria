@@ -153,6 +153,7 @@ registry/
   global.css                       bloque del tema (entre marcadores)
   nativewind-env.d.ts
 registry.json                      manifiesto generado: archivos, dependencias e items requeridos
+example/                           app de Expo con los demos; corre las pruebas de los componentes
 docs/                              guías de uso y catálogo de tipos públicos
 ```
 
@@ -162,18 +163,45 @@ Las reglas de contrato y uso de los componentes están en [docs/](docs/tipos-pub
 
 ```bash
 npm ci
-npm run build     # regenera registry.json a partir de registry/
-npm run check     # falla si registry.json está desactualizado
+npm run build:registry   # regenera registry.json a partir de registry/
+npm run check            # falla si registry.json está desactualizado
 npm test
 ```
 
-- `build` asigna cada archivo a un item y deduce las dependencias de sus imports. Falla si un
+- `build:registry` asigna cada archivo a un item y deduce las dependencias de sus imports. Falla si un
   componente importa algo fuera del registro (por ejemplo, un hook de la aplicación): así el
   registro se mantiene autocontenido.
 - Las versiones de los paquetes npm se declaran en `package.json` → `elementaria.versions`.
 - Para importar los componentes de un proyecto existente (reemplaza `registry/` y `docs/`):
   `npm run import -- ../mi-proyecto`. El `global.css` del proyecto debe tener los marcadores
   `/* elementaria:theme:start */` y `/* elementaria:theme:end */`.
+
+- El script no se llama `build` a propósito: npm instala las dependencias de desarrollo de un
+  paquete de GitHub que tiene un script `build`, y cada `npx github:…` tardaría más.
+
+### Demos y pruebas de los componentes
+
+`example/` es una app de Expo con la documentación interactiva: una página por componente, con
+sus props editables, su API y ejemplos. Usa los componentes directo de `registry/`, así que un
+cambio se ve al guardar. Tiene sus propias dependencias; no llega a los proyectos que instalan
+componentes.
+
+```bash
+cd example
+npm install          # también enlaza registry/node_modules, para que los componentes encuentren sus paquetes
+npm run web          # abre http://localhost:8081/docs
+npm test             # pruebas nativas y web; `-- --selectProjects web` limita la plataforma
+npm run lint
+npm run typecheck    # y `typecheck:web`; la primera vez tarda minutos, después reutiliza su caché
+```
+
+- Las pruebas van junto a su componente (`registry/components/ui/button/Button.test.tsx`; las de
+  web, `.test.web.tsx`). El registro y el paquete las excluyen.
+- Cada demo se describe en `example/pages/docs/<componente>/<nombre>Doc.tsx`, se registra en
+  `example/pages/docs/registry.ts` y tiene sus ejemplos en `examples/`.
+- La referencia de props (`api.json`) se genera sola al iniciar o probar; no se versiona.
+- Si aparece «Cannot find module 'react'» desde `registry/`, falta el enlace: corre
+  `node scripts/link-registry.mjs` en `example/`.
 
 ### Publicar una versión
 

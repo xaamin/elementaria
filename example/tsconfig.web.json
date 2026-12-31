@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "moduleSuffixes": [".web", ""],
+    "incremental": true,
+    "tsBuildInfoFile": "./.expo/web.tsbuildinfo"
+  },
+  "include": [
+    "**/*.test.web.ts",
+    "**/*.test.web.tsx",
+    "**/*.d.ts",
+    "../registry/**/*.test.web.ts",
+    "../registry/**/*.test.web.tsx",
+    "../registry/**/*.d.ts"
+  ],
+  "exclude": ["node_modules", "../registry/node_modules"]
+}

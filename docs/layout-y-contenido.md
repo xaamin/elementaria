@@ -182,7 +182,7 @@ en nativo usa una fila con `flex-wrap` y calcula el ancho de cada columna con
 contexto, breakpoints de la ventana y el ancho medido. No inferir paridad
 entre ambas implementaciones; comprobar la plataforma de destino.
 
-Ejemplos de composicion: [Grid en /docs](../../../pages/docs/grid/examples).
+Ejemplos de composicion: [Grid en /docs](../example/pages/docs/grid/examples).
 Los ejemplos muestran estructura, no garantizan todos los estados de produccion.
 
 ## Divider

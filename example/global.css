@@ -1,0 +1,4 @@
+@import '../registry/global.css';
+
+/* Tailwind solo busca clases en esta carpeta; los componentes viven afuera */
+@source '../registry/components';

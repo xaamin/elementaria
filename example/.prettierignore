@@ -1,0 +1,5 @@
+node_modules/
+.expo/
+dist/
+pages/docs/api.json
+../registry/components/z/

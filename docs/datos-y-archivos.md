@@ -411,7 +411,7 @@ listas vacias para aparentar exito.
   Elevar el `zIndex` de los ancestros mientras `onShowResults` sea `true`.
 
 Pruebas enfocadas:
-`npm test -- --selectProjects native --runInBand --runTestsByPath components/ui/autocomplete/Autocomplete.test.tsx`.
+`npm test -- --selectProjects native Autocomplete`, en `example/`.
 
 Para un catalogo fijo, usar `Select`; para sugerencias locales, revisar
 [FixedAutocomplete](formularios.md#fixedautocomplete) con sus limites DOM.

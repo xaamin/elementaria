@@ -1,0 +1,10 @@
+node_modules/
+.expo/
+dist/
+expo-env.d.ts
+.env*
+*.tsbuildinfo
+/ios
+/android
+# Lo genera `npm run docs:api` (antes de iniciar, probar o exportar)
+pages/docs/api.json

@@ -280,11 +280,11 @@ Todos los tests de componentes, layouts y documentacion interactiva usan
 TypeScript y Jest/Expo:
 
 ```sh
-npm test -- --runInBand
-npm test -- --runInBand components/ui core/layout pages/docs
+cd example
+npm test
+npm test -- button
 npm run typecheck
-npm run typecheck:tests
-npm run typecheck:tests:web
+npm run typecheck:web
 ```
 
 `npm test` ejecuta Jest nativo/web. Los selectores `--runTestsByPath` y
@@ -298,7 +298,7 @@ en `NODE_ENV=test` un polyfill que lee `window.screen` y define
 nativo y `setupWeb.ts` declara `visualViewport` como `undefined` para que
 react-native-web siga midiendo con `documentElement.clientWidth`, como simulan
 las pruebas. `setupReanimated.ts` sustituye react-native-reanimated por
-[mocks/reanimated.tsx](../../../testing/mocks/reanimated.tsx) en ambos
+[mocks/reanimated.tsx](../example/testing/mocks/reanimated.tsx) en ambos
 proyectos: las plantillas v4/v5 animan con reanimated 4, cuyo runtime de
 worklets no existe en Jest (ni su mock oficial carga). El mock cubre solo la
 API que usan las plantillas; las animaciones terminan de inmediato. Ninguno
@@ -334,8 +334,7 @@ sin desactivarlos ni sustituir contratos por `any`.
 La migracion completa conserva las comprobaciones y regresiones locales,
 incluidas expectativas previamente fallidas: un fallo del contrato no se
 convierte en un test omitido ni en una correccion incidental del componente.
-No quedan tests `.cjs` en UI, `core/layout` ni `pages/docs`.
-`pages/docs/generate-api.cjs` es el generador de la referencia, no un test.
+`example/pages/docs/generate-api.cjs` es el generador de la referencia, no un test.
 
 La comprobacion de tipos publicos revisa todas las carpetas, los tipos
 exportados por sus implementaciones, contratos de callbacks y que las

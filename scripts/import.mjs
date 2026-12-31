@@ -59,7 +59,10 @@ function main() {
     process.exit(1);
   }
 
-  fs.rmSync(REGISTRY, { recursive: true, force: true });
+  // Las pruebas de los componentes viven en el registro, no en el proyecto
+  for (const file of walk(REGISTRY).filter(file => !isTest(file))) {
+    fs.rmSync(path.join(REGISTRY, file));
+  }
 
   for (const file of walk(components)) {
     if (!excluded(file)) {
@@ -131,7 +134,7 @@ function main() {
   console.log(
     `Importado desde ${project}: ${Object.keys(registry.items).length} items, ${used.size} paquetes.`,
   );
-  console.log('Ejecuta `npm run build` para regenerar registry.json.');
+  console.log('Ejecuta `npm run build:registry` para regenerar registry.json.');
 }
 
 main();

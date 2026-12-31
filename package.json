@@ -12,6 +12,7 @@
     "cli",
     "!cli/**/*.test.mjs",
     "registry",
+    "!registry/**/*.test.*",
     "registry.json"
   ],
   "engines": {
@@ -23,7 +24,7 @@
   },
   "scripts": {
     "import": "node scripts/import.mjs",
-    "build": "node scripts/build-registry.mjs",
+    "build:registry": "node scripts/build-registry.mjs",
     "check": "node scripts/build-registry.mjs --check",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "release": "release-it"

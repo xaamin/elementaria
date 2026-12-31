@@ -17,3 +17,28 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm test
+
+  # Pruebas de los componentes y de la app de demos, con sus propias dependencias
+  example:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: example
+    strategy:
+      fail-fast: false
+      matrix:
+        check:
+          - npm test -- --selectProjects native
+          - npm test -- --selectProjects web
+          - npm run lint
+          - npm run typecheck
+          - npm run typecheck:web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: example/package-lock.json
+      - run: npm ci
+      - run: ${{ matrix.check }}

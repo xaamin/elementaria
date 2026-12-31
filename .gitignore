@@ -1,3 +1,5 @@
 node_modules/
 .DS_Store
 *.log
+# Enlace a example/node_modules (example/scripts/link-registry.mjs)
+registry/node_modules

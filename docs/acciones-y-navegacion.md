@@ -440,7 +440,7 @@ compacto. Con `labelPlacement="active-bottom"` los circulos van en una fila
 con conectores que se colorean al completar pasos, y debajo solo se muestra
 el titulo del paso activo.
 
-El ejemplo [StepperRequest.tsx](../../../pages/docs/stepper/examples/StepperRequest.tsx),
+El ejemplo [StepperRequest.tsx](../example/pages/docs/stepper/examples/StepperRequest.tsx),
 disponible en `/docs/stepper`, combina un registro controlado con validacion
 real por paso mediante `useValidator` y una peticion antes de avanzar. Su
 codigo se muestra desde ese mismo archivo, con imports, estado y callbacks.
@@ -450,7 +450,7 @@ para el paso n (`/posts/1`, `/posts/2` y `/posts/3`). El Stepper espera la
 respuesta y bloquea la navegacion, pero no muestra ningun indicador de carga:
 el spinner, el texto `Consultando JSONPlaceholder /posts/n...` y la barra de
 solicitudes completadas pertenecen al ejemplo
-([useStepRequest](../../../pages/docs/stepper/hooks/useStepRequest.ts)). Una espera minima de 800ms hace
+([useStepRequest](../example/pages/docs/stepper/hooks/useStepRequest.ts)). Una espera minima de 800ms hace
 visible la carga incluso con respuestas rapidas.
 Los errores HTTP, de red, de formato o de timeout impiden avanzar y permiten
 reintentar desde el mismo paso. La solicitud se cancela al desmontar el ejemplo.

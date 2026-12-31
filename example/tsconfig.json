@@ -1,0 +1,29 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "types": ["jest", "node"],
+    "paths": {
+      "@/components/*": ["../registry/components/*"],
+      "@/*": ["./*"]
+    },
+    "incremental": true,
+    "tsBuildInfoFile": "./.expo/native.tsbuildinfo"
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    "../registry/**/*.ts",
+    "../registry/**/*.tsx",
+    "nativewind-env.d.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "../registry/node_modules",
+    "**/*.test.web.ts",
+    "**/*.test.web.tsx",
+    "../registry/**/*.test.web.ts",
+    "../registry/**/*.test.web.tsx"
+  ]
+}
