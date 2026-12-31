@@ -58,6 +58,28 @@ y para `init`: `--components <dir>`, `--alias <alias>`, `--css <archivo>`.
 
 `init` comprueba estos puntos y avisa; no modifica configuraciones ajenas.
 
+## Notificaciones
+
+`useToaster` es opcional: `init` no lo instala. Agrégalo y monta su proveedor
+una vez en el layout raíz, por fuera de `UIThemeProvider` para que los drawers y
+modales también puedan notificar:
+
+```bash
+npm run ui -- add toaster
+```
+
+```tsx
+import { UIThemeProvider } from '@/components/ui/theme';
+import { ToasterProvider } from '@/components/ui/toaster';
+
+<ToasterProvider>
+  <UIThemeProvider mode="light">{children}</UIThemeProvider>
+</ToasterProvider>;
+```
+
+Hasta la v0.2.0 `UIThemeProvider` montaba `ToasterProvider`. Si tu proyecto usa
+`useToaster`, agrega el proveedor al actualizar; sin él, `useToaster` lanza un error.
+
 ## Textos e idioma
 
 Los componentes traen en inglés el texto que muestran o anuncian por su cuenta

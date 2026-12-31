@@ -300,11 +300,6 @@ agrega seleccion si el consumidor no la configura.
 permite claves calculadas. Sin `rowKey` se conservan los indices y sus
 limitaciones ante reordenamientos.
 
-Referencias: [ListLayout](../../../core/layout/ListLayout.tsx) compone
-busqueda/acciones/carga, pero no representa su error ni un empty propio;
-[ListGastosPage](../../../apps/gastify/gastos/ListGastosPage.tsx)
-muestra columnas con renderers, ancho, avatar, tooltip y menu.
-
 ## Autocomplete
 
 Fuente: [Autocomplete.tsx](../autocomplete/Autocomplete.tsx).
@@ -413,8 +408,7 @@ listas vacias para aparentar exito.
 - En web cada `View` crea un contexto de apilamiento (`z-index: 0`), por lo
   que las tarjetas posteriores pueden tapar el panel. No cambiar
   `listContainerStyle` a `position: 'relative'`: desplaza el contenido.
-  Elevar el `zIndex` de los ancestros mientras `onShowResults` sea `true`,
-  como hacen `PartyCatalogSearch` y `PartyPicker` en Facturami.
+  Elevar el `zIndex` de los ancestros mientras `onShowResults` sea `true`.
 
 Pruebas enfocadas:
 `npm test -- --selectProjects native --runInBand --runTestsByPath components/ui/autocomplete/Autocomplete.test.tsx`.
@@ -632,7 +626,3 @@ exigiendo `onDelete`.
 5. Presentar carga/error, impedir doble envio y limpiar seleccion solo cuando
    corresponda al resultado o cancelacion.
 
-Referencia de integracion web:
-[UploadCuentasPorCobrar](../../../apps/finanzas/cuentas-por-cobrar/containers/UploadCuentasPorCobrar.tsx).
-Sus campos de multipart son especificos del dominio, no una API universal
-de estos componentes.

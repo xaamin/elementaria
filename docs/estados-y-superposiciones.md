@@ -20,10 +20,11 @@
 
 Estos componentes no ejecutan solicitudes ni conocen permisos. El consumidor
 debe abrir/cerrar, mantener `busy`, presentar fallos y sincronizar el resultado.
-`UIThemeProvider` ya monta `ToasterProvider` (por fuera, para que un drawer o
-un modal tambien notifique), `OverlayProvider` y `ToastProvider` (en nativo a
-traves del `GluestackUIProvider` de `components/z`, en web directamente); no
-montar proveedores nuevos por cada uso.
+`UIThemeProvider` ya monta `OverlayProvider` y `ToastProvider` (en nativo a
+traves del `GluestackUIProvider` de `components/z`, en web directamente).
+`ToasterProvider` es opcional y lo monta la app una sola vez, por fuera de
+`UIThemeProvider` ([Toaster](#toaster-y-usetoaster)); no montar proveedores
+nuevos por cada uso.
 
 ## Loading y Spinner
 
@@ -178,6 +179,18 @@ eliminado, una accion masiva, un proceso que termino) sin ocupar espacio en
 la pantalla. Reemplaza al `Alert` de resultado; `Alert` queda para lo que
 sigue siendo cierto mientras se ve la pantalla.
 
+Monta `ToasterProvider` una vez en el layout raiz, por fuera de
+`UIThemeProvider`, para que un drawer o un modal tambien notifique:
+
+```tsx
+import { UIThemeProvider } from '@/components/ui/theme';
+import { ToasterProvider } from '@/components/ui/toaster';
+
+<ToasterProvider>
+  <UIThemeProvider mode="light">{children}</UIThemeProvider>
+</ToasterProvider>;
+```
+
 ```tsx
 import { useToaster } from '@/components/ui/toaster';
 
@@ -216,10 +229,6 @@ telefono el primer toque las abre y el siguiente cierra la tarjeta. Un clic en
 una tarjeta la quita. `placement="auto"` la pone abajo a la derecha desde
 `md` y arriba en el telefono (lejos de las pestañas y del `Fab`). Los errores
 se anuncian como `alert` y lo demas como `status`.
-
-En las apps, `useRequestToast` de `@/hooks/useRequestToast` arma los avisos de
-una peticion (`failed(error, title)`, `bulk(notice)`); en las pruebas,
-`wrapper: UIProviders` de `@/testing/UIProviders`.
 
 ## Toast y useToast
 
@@ -277,9 +286,6 @@ No sustituir con un toast efimero el detalle persistente de un fallo HTTP
 que el usuario necesita corregir. Notificar exito solo tras confirmacion de
 la operacion, no al pulsar el boton.
 
-Referencias reales:
-[NewSalePage](../../../apps/makinpos/sales/NewSalePage.tsx),
-[GastoApprovalContainer](../../../apps/gastify/gastos/containers/GastoApprovalContainer.tsx).
 Conservar los contratos actuales aunque consumidores antiguos no sigan todas
 las convenciones de hooks.
 
@@ -566,9 +572,6 @@ import { Text } from '@/components/ui/text';
   </Drawer.Footer>
 </Drawer>;
 ```
-
-Referencia de negocio:
-[ReceivingInfo](../../../apps/makinpos/receivings/components/ReceivingInfo.tsx).
 
 ## Portal
 

@@ -72,9 +72,9 @@ function resolvedDuration(options: ToastOptions): number | null {
  * (on phones) spreads the cards up to `expandedToasts` and stops their time; a
  * card leaves when the user presses it or closes it, or when its time runs out.
  * Errors stay until the user closes them, and «View details» opens what does not
- * fit in a modal. `UIThemeProvider` already mounts it, outside of the overlay
- * provider: drawers and modals render apart from the app's tree on native, and
- * they must still reach `useToaster`.
+ * fit in a modal. Mount it once, outside of `UIThemeProvider`: drawers and
+ * modals render apart from the app's tree on native, and they must still reach
+ * `useToaster`.
  */
 const ToasterProvider = ({
   children,

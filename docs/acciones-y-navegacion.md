@@ -164,8 +164,7 @@ rendéralo como ultimo hijo del area de contenido, por encima de las pestañas
 de movil. Aparece con una animacion de escala. El arrastre usa `PanResponder`
 (tactil y mouse) y no tiene alternativa de teclado: no pongas en la posicion
 nada que el usuario necesite. Mide 56 px y siempre es el boton redondo con
-icono. Consumidor real:
-[ExportacionesFlotantes](../../../apps/satsync/components/ExportacionesFlotantes.tsx).
+icono.
 
 El arrastre vive en `useFloatingDrag` de
 [components/hooks](../../hooks/useFloatingDrag.ts) (`FloatingPosition`,
@@ -176,7 +175,7 @@ abajo se queda ahi, en cualquier punto (`FloatingEdgePosition`, con `x`; cerca
 de una esquina va a la esquina), y `bottomEdgeBlocked` lo manda a su orilla
 mientras algo ocupa el centro de abajo. El `Fab` no los usa: su `FabPosition`
 no cambia. Usalo para otro elemento flotante que se arrastre
-igual (una mascota, por ejemplo) en lugar de copiar la logica.
+igual en lugar de copiar la logica.
 
 ```tsx
 import { DownloadIcon } from 'lucide-react-native';
@@ -352,9 +351,6 @@ devuelven sus hijos. El menu no reenvia sus `className`, `align`,
 `alignRight`, `show` o configuracion Popper a un contenedor independiente.
 Para ancho, usar `className` de la raiz (que reemplaza `p-0`) o de los
 items; no confiar en `Dropdown.Menu className="w-52"`.
-
-Referencias: [ejemplos de Dropdown](../../../pages/docs/dropdown/examples),
-[listado de clientes](../../../apps/finanzas/clientes/ListClientesPage.tsx).
 
 ## Tabs
 

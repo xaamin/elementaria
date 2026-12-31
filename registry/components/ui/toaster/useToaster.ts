@@ -5,7 +5,7 @@ import type { ToasterController } from './types';
 
 /**
  * Shows notifications in the stack of the nearest `ToasterProvider`
- * (`UIThemeProvider` already mounts one): `success`, `danger`, `warning`,
+ * (mount one outside of `UIThemeProvider`): `success`, `danger`, `warning`,
  * `info` or `show`, and `dismiss`/`dismissAll`.
  */
 export function useToaster(): ToasterController {
@@ -13,7 +13,7 @@ export function useToaster(): ToasterController {
 
   if (!controller) {
     throw new Error(
-      'useToaster needs a ToasterProvider (UIThemeProvider mounts one).',
+      'useToaster needs a ToasterProvider (mount one outside of UIThemeProvider).',
     );
   }
 

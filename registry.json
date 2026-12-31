@@ -955,9 +955,7 @@
         "nativewind-env.d.ts"
       ],
       "css": "global.css",
-      "registryDependencies": [
-        "toaster"
-      ],
+      "registryDependencies": [],
       "dependencies": {
         "@gluestack-ui/core": "^5.0.15",
         "nativewind": "^5.0.0-rc.1",

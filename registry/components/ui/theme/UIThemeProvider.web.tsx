@@ -4,8 +4,6 @@ import { useLayoutEffect, type ReactNode } from 'react';
 
 import type { ModeType } from '@/components/z/gluestack-ui-provider';
 
-import { ToasterProvider } from '../toaster/ToasterProvider';
-
 export type UIThemeProviderProps = {
   mode?: ModeType;
   children?: ReactNode;
@@ -34,8 +32,9 @@ function applyMode(mode: ModeType) {
 
 /**
  * Proveedor de tema de la aplicación en web. Compone los proveedores de
- * overlays y toasts de Gluestack, el de `useToaster`, y agrega la clase del modo (`light`/`dark`)
- * a `<html>`. Al desmontarse o cambiar de modo restaura el modo previo, de
+ * overlays y toasts de Gluestack y agrega la clase del modo (`light`/`dark`)
+ * a `<html>`. No monta `ToasterProvider`: si la app usa `useToaster`,
+ * envuélvelo por fuera. Al desmontarse o cambiar de modo restaura el modo previo, de
  * modo que un proveedor anidado (p. ej. en `/docs`) no deja su modo en el
  * resto de la aplicación. Las variables de la paleta v3 y los tokens de las plantillas se
  * declaran en `global.css`.
@@ -82,11 +81,8 @@ export function UIThemeProvider({
   }, [mode]);
 
   return (
-    // Outside of the overlays, so drawers and modals reach `useToaster`
-    <ToasterProvider>
-      <OverlayProvider>
-        <ToastProvider>{children}</ToastProvider>
-      </OverlayProvider>
-    </ToasterProvider>
+    <OverlayProvider>
+      <ToastProvider>{children}</ToastProvider>
+    </OverlayProvider>
   );
 }
