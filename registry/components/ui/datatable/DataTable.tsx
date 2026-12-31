@@ -248,18 +248,17 @@ const TableHeading = <T extends object>(props: TableHeadingProps<T>) => {
     if (sortable) {
       const key = column.sortKey ?? dataKey;
       const direction = key === sortBy ? (sortDirection ?? 'ASC') : undefined;
-      const ariaSort =
-        direction === 'ASC'
-          ? 'ascending'
-          : direction === 'DESC'
-            ? 'descending'
-            : 'none';
-      const state =
-        ariaSort === 'ascending'
-          ? sortedAscending
-          : ariaSort === 'descending'
-            ? sortedDescending
-            : notSorted;
+
+      let ariaSort: keyof typeof SORT_ICONS = 'none';
+      let state = notSorted;
+
+      if (direction === 'ASC') {
+        ariaSort = 'ascending';
+        state = sortedAscending;
+      } else if (direction === 'DESC') {
+        ariaSort = 'descending';
+        state = sortedDescending;
+      }
 
       const content = header?.(column) ?? name;
 

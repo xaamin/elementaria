@@ -47,7 +47,9 @@ const EmptyState = ({
 
       <VStack className="items-center gap-2">
         {!!title && (
-          <Text className={`${TEXT_TITLE} text-center font-medium`}>{title}</Text>
+          <Text className={`${TEXT_TITLE} text-center font-medium`}>
+            {title}
+          </Text>
         )}
 
         <VStack className="items-center">
