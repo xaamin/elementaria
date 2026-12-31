@@ -296,6 +296,9 @@ Fuente: [ui/tooltip](../tooltip/Tooltip.tsx).
 Envuelve la raiz de [z/tooltip](../../z/tooltip/index.tsx) y agrega
 `Tooltip.Content` y `Tooltip.Text`. Solo `Tooltip` sale del barrel.
 El content envuelve un string en `TooltipText`; elementos React se preservan.
+Por omision es una caja oscura (`bg-background-900`, sombra) con texto claro
+`sm` en `font-medium` (`text-typography-0`), visible en tema claro y oscuro;
+`className` y `size` la ajustan.
 La raiz no es un reexport directo: informa `onOpen` y `onClose` una sola vez
 por transicion, porque `@gluestack-ui/core` 5 programa un cierre al pulsar y
 otro al soltar el disparador y notifica cada cambio aunque el estado no varie.
@@ -328,7 +331,7 @@ trigger. Con `hasArrow`, `Tooltip.Content` dibuja una flecha decorativa
 `placement`: centrada, o cerca de la esquina con alineaciones como
 `top left`. `arrowSize` (12 por defecto) es el ancho de su base y sobresale
 la mitad; conviene que `offset` (10 por defecto) sea al menos esa mitad. Usa
-el color del content (`background/90`): si cambias su fondo con `className`,
+el color del content (`background-900`): si cambias su fondo con `className`,
 la flecha no lo sigue. Limite: la primitiva no expone la posicion final, asi
 que si `shouldFlip` invierte el lado por falta de espacio la flecha sigue el
 `placement` pedido; usar `shouldFlip={false}` cuando importe. En `Tooltip.Text` solo `size` tiene efecto; `bold`, `underline`,

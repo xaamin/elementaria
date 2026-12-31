@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Platform } from 'react-native';
 
 import { cn } from '@/components/cn';
 import { useElementariaLang } from '@/components/hooks/useElementariaLang';
@@ -8,6 +9,7 @@ import { Box } from '../box';
 import { Icon } from '../icon';
 import { Pressable } from '../pressable';
 import { Text } from '../text';
+import { Tooltip } from '../tooltip';
 import {
   defaultItemClasses,
   navIconSize,
@@ -22,6 +24,13 @@ import type {
   NavSize,
   NavTone,
 } from './types';
+
+/** What `Tooltip` hands to the element that opens it */
+interface TooltipTriggerProps {
+  onPress?: () => void;
+  onPressOut?: () => void;
+  [prop: string]: unknown;
+}
 
 export interface NavItemButtonProps {
   item: NavItem;
@@ -113,8 +122,9 @@ const NavItemButton = ({
     </Box>
   );
 
-  return (
+  const renderButton = (trigger: TooltipTriggerProps = {}) => (
     <Pressable
+      {...trigger}
       {...platformAccessibilityProps({
         accessibilityRole: role,
         accessibilityLabel: name,
@@ -122,9 +132,15 @@ const NavItemButton = ({
       })}
       disabled={disabled}
       className={part('item')}
-      onPress={onPress}
+      onPress={() => {
+        trigger.onPress?.();
+        onPress();
+      }}
       onPressIn={() => setPressed(true)}
-      onPressOut={() => setPressed(false)}
+      onPressOut={() => {
+        trigger.onPressOut?.();
+        setPressed(false);
+      }}
       onHoverIn={() => setHovered(true)}
       onHoverOut={() => setHovered(false)}
     >
@@ -149,6 +165,25 @@ const NavItemButton = ({
       )}
       {!renderItem && !icon && badge}
     </Pressable>
+  );
+
+  // Only the icon is seen: on web its name shows when the pointer is over it
+  const withTooltip = Platform.OS === 'web' && !renderItem && !labelShown;
+
+  if (!withTooltip) {
+    return renderButton();
+  }
+
+  return (
+    <Tooltip
+      placement="right"
+      openDelay={100}
+      trigger={(triggerProps: TooltipTriggerProps) =>
+        renderButton(triggerProps)
+      }
+    >
+      <Tooltip.Content>{item.label}</Tooltip.Content>
+    </Tooltip>
   );
 };
 

@@ -8,6 +8,7 @@ import type {
 } from 'react';
 import type { Text, View, ViewStyle } from 'react-native';
 
+import { cn } from '@/components/cn';
 import { isTextChildren } from '@/components/lib/textChildren';
 import {
   Tooltip as BaseTooltip,
@@ -136,16 +137,41 @@ const TooltipRoot = forwardRef<
   );
 });
 
-const TooltipText = withFrozenProps<TooltipTextProps, TextVariantKeys>(
+const TooltipTextPrimitive = withFrozenProps<TooltipTextProps, TextVariantKeys>(
   BaseTooltipText,
 );
+
+/** Light text over the dark content, `sm` unless `size` says otherwise */
+const TooltipText = ({ size = 'sm', className, ...rest }: TooltipTextProps) => {
+  return (
+    <TooltipTextPrimitive
+      {...rest}
+      size={size}
+      className={cn('font-medium text-typography-0', className)}
+    />
+  );
+};
 
 const TooltipContentPrimitive =
   withFrozenProps<TooltipContentProps>(BaseTooltipContent);
 
-const TooltipContent = ({ children, ...rest }: TooltipContentProps) => {
+/**
+ * A dark box that stands out over the light and the dark themes (the
+ * template one, `bg-background/90`, barely shows over the screen)
+ */
+const TooltipContent = ({
+  children,
+  className,
+  ...rest
+}: TooltipContentProps) => {
   return (
-    <TooltipContentPrimitive {...rest}>
+    <TooltipContentPrimitive
+      {...rest}
+      className={cn(
+        'rounded-md bg-background-900 px-3 py-1.5 shadow-md',
+        className,
+      )}
+    >
       {isTextChildren(children) ? (
         <TooltipText>{children}</TooltipText>
       ) : (

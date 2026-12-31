@@ -6,13 +6,13 @@ import { TooltipArrowContext } from './tooltipArrowContext';
 
 type Side = 'top' | 'bottom' | 'left' | 'right';
 
-// Same color as the template content (`bg-background/90`), on the border that
+// Same color as the content (`bg-background-900`), on the border that
 // forms the triangle pointing to the trigger.
 const SIDE_CLASSES: Record<Side, string> = {
-  top: 'border-t-background/90',
-  bottom: 'border-b-background/90',
-  left: 'border-l-background/90',
-  right: 'border-r-background/90',
+  top: 'border-t-background-900',
+  bottom: 'border-b-background-900',
+  left: 'border-l-background-900',
+  right: 'border-r-background-900',
 };
 
 // Distance from the content corner when the placement aligns to an edge.

@@ -705,6 +705,7 @@
         "pressable",
         "scroll-view",
         "text",
+        "tooltip",
         "variants",
         "vstack"
       ],
