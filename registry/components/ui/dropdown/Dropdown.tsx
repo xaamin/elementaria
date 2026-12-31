@@ -9,6 +9,11 @@ import React, {
 import { cn } from '@/components/cn';
 import { useMounted } from '@/components/hooks/useMounted';
 import {
+  isText,
+  isTextChildren,
+  textContent,
+} from '@/components/lib/textChildren';
+import {
   Menu,
   MenuItem,
   MenuItemLabel,
@@ -112,26 +117,27 @@ const DropdownBase = (props: DropdownProps) => {
       return child;
     }
 
-    let textValue = props.textValue;
+    // The menu needs the text of each item to select it by typing
+    const textValue =
+      child.props.textValue || props.textValue || textContent(child);
 
-    const newChildren = React.Children.map(child.props.children, (subchild) => {
-      if (!textValue) {
-        if (typeof subchild === 'string') {
-          textValue = subchild;
-        } else if (
-          isValidElement<{ children?: ReactNode }>(subchild) &&
-          typeof subchild.props.children === 'string'
-        ) {
-          textValue = subchild.props.children;
-        }
-      }
+    let newChildren: ReactNode;
 
-      return typeof subchild === 'string' ? (
-        <MenuItemLabel className={TEXT_BODY}>{subchild}</MenuItemLabel>
-      ) : (
-        subchild
+    if (isTextChildren(child.props.children)) {
+      newChildren = (
+        <MenuItemLabel className={TEXT_BODY}>
+          {child.props.children}
+        </MenuItemLabel>
       );
-    });
+    } else {
+      newChildren = React.Children.map(child.props.children, (subchild) =>
+        isText(subchild) ? (
+          <MenuItemLabel className={TEXT_BODY}>{subchild}</MenuItemLabel>
+        ) : (
+          subchild
+        ),
+      );
+    }
 
     const { size: itemSize, ...rest } = child.props;
 

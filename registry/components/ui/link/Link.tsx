@@ -7,6 +7,7 @@ import React, {
 import type { Text, TextProps } from 'react-native';
 
 import { cn } from '@/components/cn';
+import { isTextChildren } from '@/components/lib/textChildren';
 import { LinkText as TheLinkText, Link as TheLink } from '@/components/z/link';
 
 import { type TextVariantKeys, withFrozenProps } from '../primitive';
@@ -71,7 +72,7 @@ const LinkText = forwardRef<
 const LinkBase: React.FC<LinkProps> = (props) => {
   const { children, href, to, ...rest } = props;
 
-  if (typeof children === 'string') {
+  if (isTextChildren(children)) {
     return (
       <TheLink
         {...rest}

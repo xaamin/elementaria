@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { Platform } from 'react-native';
 
 import { useElementariaLang } from '@/components/hooks/useElementariaLang';
+import { isTextChildren } from '@/components/lib/textChildren';
 import { Box } from '@/components/ui/box';
 import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
@@ -175,7 +176,7 @@ function Base64FileInput(props: Base64FileInputProps) {
     className?: string,
     key?: React.Key,
   ) {
-    if (typeof content === 'string' || typeof content === 'number') {
+    if (isTextChildren(content)) {
       return (
         <Text
           key={key}

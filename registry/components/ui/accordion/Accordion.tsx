@@ -3,6 +3,7 @@ import { createContext, forwardRef, useContext } from 'react';
 import type { Pressable, Text, TextProps, View } from 'react-native';
 
 import { cn } from '@/components/cn';
+import { isTextChildren } from '@/components/lib/textChildren';
 import {
   AccordionContent as TheAccordionContent,
   AccordionHeader as TheAccordionHeader,
@@ -186,7 +187,7 @@ const AccordionTrigger = (props: AccordionTriggerProps) => {
   const children = props.children;
   let newChildren = undefined;
 
-  if (typeof children === 'string') {
+  if (isTextChildren(children)) {
     newChildren = <AccordionTitleText>{children}</AccordionTitleText>;
   }
 

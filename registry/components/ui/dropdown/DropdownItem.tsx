@@ -14,6 +14,8 @@ export interface DropdownItemProps {
   className?: string;
   onPress?: () => void;
   closeOnSelect?: boolean;
+  /** Text to select the item by typing; by default, the one it shows */
+  textValue?: string;
 }
 
 export const DropdownItem = (props: PropsWithChildren<DropdownItemProps>) => {

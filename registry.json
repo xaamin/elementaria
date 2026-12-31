@@ -119,6 +119,7 @@
         "components/hooks/useTopmostEscape.ts",
         "components/lib/elementariaLang.ts",
         "components/lib/formatBytes.ts",
+        "components/lib/textChildren.ts",
         "components/ui/accessibility/accessibleName.ts",
         "components/ui/accessibility/convert.ts",
         "components/ui/accessibility/convert.web.ts",

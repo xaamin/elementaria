@@ -8,6 +8,7 @@ import type {
 } from 'react';
 import type { Text, View, ViewStyle } from 'react-native';
 
+import { isTextChildren } from '@/components/lib/textChildren';
 import {
   Tooltip as BaseTooltip,
   TooltipContent as BaseTooltipContent,
@@ -145,7 +146,7 @@ const TooltipContentPrimitive =
 const TooltipContent = ({ children, ...rest }: TooltipContentProps) => {
   return (
     <TooltipContentPrimitive {...rest}>
-      {typeof children === 'string' ? (
+      {isTextChildren(children) ? (
         <TooltipText>{children}</TooltipText>
       ) : (
         children

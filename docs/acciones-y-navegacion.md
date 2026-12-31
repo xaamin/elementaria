@@ -288,6 +288,9 @@ Tambien reconoce `Dropdown.Toggle` dentro de los hijos directos del primer
 elemento, como un grupo de botones.
 
 `Dropdown.Item closeOnSelect={false}` mantiene el menu abierto tras pulsarlo.
+`textValue` es el texto con el que el menu elige el item al teclear y su nombre
+accesible en web. Se toma del contenido del item, a cualquier profundidad, o
+del `label` de un componente propio; pasalo si el item no muestra texto.
 `show` con `onOpen`/`onClose` lo controla desde fuera, por ejemplo para
 ocultarlo mientras un dialogo propio esta abierto.
 

@@ -14,6 +14,7 @@ import { useElementariaLang } from '@/components/hooks/useElementariaLang';
 import { useEscapeCloseGuard } from '@/components/hooks/useEscapeCloseGuard';
 import { useMounted } from '@/components/hooks/useMounted';
 import { useTopmostEscape } from '@/components/hooks/useTopmostEscape';
+import { isTextChildren } from '@/components/lib/textChildren';
 import { CloseIcon, Icon } from '@/components/z/icon';
 import {
   ModalBackdrop,
@@ -161,11 +162,11 @@ const ModalHeader = (props: ModalHeaderProps) => {
 
   return (
     <ModalHeading {...rest}>
-      {typeof props.children === 'string' && (
+      {isTextChildren(props.children) && (
         <ModalTitle>{props.children}</ModalTitle>
       )}
 
-      {typeof props.children !== 'string' && props.children}
+      {!isTextChildren(props.children) && props.children}
 
       {closable && (
         <Box className="z-10 flex flex-row justify-end">

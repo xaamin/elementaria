@@ -10,6 +10,7 @@ import type { Text, View } from 'react-native';
 import type { Svg } from 'react-native-svg';
 
 import { cn } from '@/components/cn';
+import { isTextChildren } from '@/components/lib/textChildren';
 import {
   BadgeIcon as TheBadgeIcon,
   BadgeText as TheBadgeText,
@@ -214,12 +215,11 @@ const BadgeBase: React.FC<BadgeProps> = (props) => {
       },
       className,
     ),
-    children:
-      typeof rest.children === 'string' ? (
-        <BadgeText>{rest.children}</BadgeText>
-      ) : (
-        rest.children
-      ),
+    children: isTextChildren(rest.children) ? (
+      <BadgeText>{rest.children}</BadgeText>
+    ) : (
+      rest.children
+    ),
   };
 
   return (

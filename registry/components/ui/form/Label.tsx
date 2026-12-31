@@ -1,5 +1,6 @@
 import type { PropsWithChildren } from 'react';
 
+import { isTextChildren } from '@/components/lib/textChildren';
 import { FormControlLabel } from '@/components/z/form-control';
 
 import { Text } from '../text';
@@ -8,14 +9,12 @@ import { TEXT_LABEL } from '../typography';
 export type LabelProps = PropsWithChildren;
 
 const Label = ({ children }: LabelProps) => {
-  const isStringChild = typeof children;
+  const isText = isTextChildren(children);
 
   return (
     <FormControlLabel>
-      {isStringChild === 'string' && (
-        <Text className={TEXT_LABEL}>{children}</Text>
-      )}
-      {isStringChild !== 'string' && children}
+      {isText && <Text className={TEXT_LABEL}>{children}</Text>}
+      {!isText && children}
     </FormControlLabel>
   );
 };
