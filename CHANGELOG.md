@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.0](https://github.com/xaamin/elementaria/compare/v0.2.1...v0.3.0) (2027-01-01)
+
+### Features
+
+* **datatable:** page size select on the left of the pagination ([8ba287b](https://github.com/xaamin/elementaria/commit/8ba287b30e5a4de2b38a3020052da191154381a3))
+
 ## [0.2.1](https://github.com/xaamin/elementaria/compare/v0.2.0...v0.2.1) (2026-12-31)
 
 ### ⚠ BREAKING CHANGES
