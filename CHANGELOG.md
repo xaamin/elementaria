@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.4.1](https://github.com/xaamin/elementaria/compare/v0.4.0...v0.4.1) (2027-01-01)
+
+### Bug Fixes
+
+* **dropdown:** size the menu from the free space instead of a fixed 300px ([3dfea2c](https://github.com/xaamin/elementaria/commit/3dfea2ce52f00fed6b1621b8cdfa7aac5cda7483))
+
 ## [0.4.0](https://github.com/xaamin/elementaria/compare/v0.3.0...v0.4.0) (2027-01-01)
 
 ### ⚠ BREAKING CHANGES
