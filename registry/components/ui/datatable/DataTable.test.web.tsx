@@ -52,6 +52,7 @@ test('clicking a row checkbox selects it without activating the row', async () =
 const pageSizeTable = (
   onPaginationChange: (change: PaginationChange) => void,
   perPageOptions?: number[],
+  texts?: { perPageLabel?: string; perPagePlaceholder?: string },
 ) => (
   <DataTable
     columns={[{ name: 'Nombre', dataKey: 'name' }]}
@@ -62,6 +63,7 @@ const pageSizeTable = (
       currentPage: 3,
       perPage: 2,
       perPageOptions,
+      ...texts,
       onPaginationChange,
     }}
   />
@@ -73,20 +75,36 @@ test('choosing a page size asks for the first page with that size', async () => 
 
   render(pageSizeTable(onPaginationChange, [10, 25]));
 
-  const sizes = screen.getByRole('combobox', { name: 'Rows per page' });
+  const sizes = screen.getByRole('combobox', { name: 'Per page' });
 
   // The current size is offered too, in order, although it is not an option
   expect(
     within(sizes)
       .getAllByRole('option')
       .map((option) => option.textContent)
-      .filter((text) => /per page/.test(text ?? '')),
-  ).toEqual(['2 per page', '10 per page', '25 per page']);
+      .filter((text) => /^\d/.test(text ?? '')),
+  ).toEqual(['2', '10', '25']);
 
-  await user.selectOptions(sizes, '25 per page');
+  await user.selectOptions(sizes, '25');
 
   expect(onPaginationChange).toHaveBeenCalledTimes(1);
   expect(onPaginationChange).toHaveBeenCalledWith({ page: 1, perPage: 25 });
+});
+
+test('the text after the page size select is drawn only when given', () => {
+  const { rerender } = render(pageSizeTable(jest.fn(), [10, 25]));
+
+  expect(screen.queryByText('Items per page')).toBeNull();
+
+  rerender(
+    pageSizeTable(jest.fn(), [10, 25], {
+      perPageLabel: 'Items per page',
+      perPagePlaceholder: 'Page size',
+    }),
+  );
+
+  expect(screen.getByText('Items per page')).toBeTruthy();
+  expect(screen.getByRole('combobox', { name: 'Page size' })).toBeTruthy();
 });
 
 test('without page sizes the pagination has no select', () => {

@@ -177,6 +177,10 @@ export const datatableDoc: ComponentDoc = {
           'Tamano de pagina. Siguiente se habilita cuando `count >= perPage`.',
         perPageOptions:
           'Tamanos de pagina del select de la izquierda. Sin ellos no hay select; si `perPage` no esta entre ellos, se agrega.',
+        perPageLabel:
+          'Texto despues del select, como `Items por pagina`. Sin el no se dibuja ninguno.',
+        perPagePlaceholder:
+          'Placeholder y nombre accesible del select. Por omision, el texto `rowsPerPage` (`Per page`).',
         onPaginationChange:
           'Recibe `{ page, perPage }` al pulsar anterior o siguiente, o al elegir otro tamano (con `page: 1`); nunca envia `sortBy` ni `sortDirection`.',
       },

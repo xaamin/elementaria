@@ -220,6 +220,7 @@ es ilustrativo, no reemplaza reglas de moneda/redondeo del dominio.
     perPage: 20,
     total: response.total, // opcional
     perPageOptions: [10, 25, 50, 100], // opcional
+    perPageLabel: 'Items por pagina', // opcional
     onPaginationChange,
   }}
 />
@@ -242,8 +243,10 @@ producen ordenamiento.
 Con `perPageOptions`, a la izquierda aparece un `Select` con esos tamanos (mas el
 `perPage` actual si no esta entre ellos). Elegir uno emite `onPaginationChange`
 con ese `perPage` y `page: 1`: el consumidor debe guardar el tamano y volver a
-pedir la lista. Sin `perPageOptions` no hay select. Sus textos son
-`rowsPerPage` y `perPageOption(count)`.
+pedir la lista. Sin `perPageOptions` no hay select. Sus opciones son
+solo los numeros. `perPageLabel` agrega un texto despues del select; sin esa prop
+no hay texto. `perPagePlaceholder` es su placeholder y nombre accesible; por
+omision usa el texto `rowsPerPage` (`Per page`) de `setElementariaLang`.
 
 Con `total`, la etiqueta muestra `inicio–fin of total` con los numeros
 formateados con el `locale` de `setElementariaLang` (`1–25 of 1,234`).

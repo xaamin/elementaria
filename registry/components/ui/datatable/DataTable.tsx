@@ -191,6 +191,10 @@ export type SimplePaginationLinksProps = {
    * select. `perPage` is added when it is not one of them
    */
   perPageOptions?: readonly number[];
+  /** Text after that select, such as `Items per page`; without it, none is drawn */
+  perPageLabel?: string;
+  /** Placeholder and accessible name of that select; `rowsPerPage` by default */
+  perPagePlaceholder?: string;
   onPaginationChange: (pagination: PaginationChange) => void;
 };
 
@@ -473,15 +477,23 @@ const TableContent = <T extends object>(props: TableContentProps<T>) => {
 const PageSizeSelect = (
   props: Pick<
     SimplePaginationLinksProps,
-    'perPage' | 'perPageOptions' | 'onPaginationChange'
+    | 'perPage'
+    | 'perPageOptions'
+    | 'perPageLabel'
+    | 'perPagePlaceholder'
+    | 'onPaginationChange'
   >,
 ) => {
-  const { perPage, perPageOptions = [], onPaginationChange } = props;
+  const { rowsPerPage = defaultElementariaTexts.rowsPerPage } =
+    useElementariaLang();
 
   const {
-    rowsPerPage = defaultElementariaTexts.rowsPerPage,
-    perPageOption = defaultElementariaTexts.perPageOption,
-  } = useElementariaLang();
+    perPage,
+    perPageOptions = [],
+    perPageLabel,
+    perPagePlaceholder = rowsPerPage,
+    onPaginationChange,
+  } = props;
 
   const sizes = [...new Set([...perPageOptions, perPage])].sort(
     (a, b) => a - b,
@@ -496,16 +508,20 @@ const PageSizeSelect = (
   };
 
   return (
-    <Select
-      accessibilityLabel={rowsPerPage}
-      containerClassName="w-40 grow-0"
-      value={String(perPage)}
-      options={sizes.map((size) => ({
-        value: String(size),
-        label: perPageOption?.(size) ?? String(size),
-      }))}
-      onChange={change}
-    />
+    <HStack className="items-center gap-2">
+      <Select
+        placeholder={perPagePlaceholder}
+        containerClassName="w-24 grow-0"
+        value={String(perPage)}
+        options={sizes.map((size) => ({
+          value: String(size),
+          label: String(size),
+        }))}
+        onChange={change}
+      />
+
+      {!!perPageLabel && <Text>{perPageLabel}</Text>}
+    </HStack>
   );
 };
 
@@ -516,6 +532,8 @@ const SimplePaginationLinks = (props: SimplePaginationLinksProps) => {
     count,
     total,
     perPageOptions,
+    perPageLabel,
+    perPagePlaceholder,
     onPaginationChange,
   } = props;
 
@@ -569,6 +587,8 @@ const SimplePaginationLinks = (props: SimplePaginationLinksProps) => {
         <PageSizeSelect
           perPage={perPage}
           perPageOptions={perPageOptions}
+          perPageLabel={perPageLabel}
+          perPagePlaceholder={perPagePlaceholder}
           onPaginationChange={onPaginationChange}
         />
       )}

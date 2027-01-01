@@ -45,6 +45,8 @@ export function DataTablePagination() {
           currentPage: page,
           perPage,
           perPageOptions: [2, 3, 5],
+          perPageLabel: 'Ciudades por pagina',
+          perPagePlaceholder: 'Por pagina',
           onPaginationChange: changePage,
         }}
       />

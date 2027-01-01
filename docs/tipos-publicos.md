@@ -230,8 +230,8 @@ con los valores que acepta hoy cada variante (`size`, `variant`, `action`,
   propia de dos parametros sigue siendo asignable. Los textos nuevos de
   `ElementariaTexts` (`sortedAscending`, `sortedDescending`, `notSorted`)
   son opcionales para que un objeto completo escrito antes siga compilando.
-- `SimplePaginationLinksProps.perPageOptions?` y los textos `rowsPerPage?` y
-  `perPageOption?(count)` son opcionales.
+- `SimplePaginationLinksProps.perPageOptions?`, `perPageLabel?` (sin valor por
+  omision), `perPagePlaceholder?` y el texto `rowsPerPage?` son opcionales.
 - `UploadFileCollection` admite `FileList` y arreglos readonly de `File`.
   `FileUploaderProps.onChange` siempre entrega un arreglo `File[]`.
 
