@@ -6,6 +6,7 @@ import type { ComponentDoc, ControlValues } from '../types';
 import { DropdownBasic } from './examples/DropdownBasic';
 import { DropdownControlled } from './examples/DropdownControlled';
 import { DropdownKeepOpen } from './examples/DropdownKeepOpen';
+import { DropdownLong } from './examples/DropdownLong';
 import { DropdownPlacement } from './examples/DropdownPlacement';
 import { DropdownWithIcons } from './examples/DropdownWithIcons';
 
@@ -247,6 +248,7 @@ export const dropdownDoc: ComponentDoc = {
         'Se monta siempre cerrado y se abre tras el primer render, aunque reciba `show` desde el inicio.',
         'En web el menu se monta en el proveedor de overlays con `zIndex` 9000, por debajo de los dialogos; dentro de `Modal`, `Drawer` o `AlertDialog` usa 10000, por encima de su dialogo.',
         'No admite fragmentos, textos ni hijos ausentes en lugar del trigger o del menu: usa la estructura de la anatomia.',
+        'La altura del menu se calcula al abrirlo: muestra todas sus opciones y solo se desplaza si no caben en el espacio libre de la pantalla.',
         'Elegir una opcion la ejecuta y cierra el menu, salvo con `closeOnSelect={false}`.',
       ],
     },
@@ -271,6 +273,13 @@ export const dropdownDoc: ComponentDoc = {
       title: 'Posicion',
       description: '`placement` coloca el menu respecto al trigger.',
       Component: DropdownPlacement,
+    },
+    {
+      id: 'DropdownLong',
+      title: 'Muchas opciones',
+      description:
+        'El menu toma la altura de sus opciones, hasta el espacio libre de la pantalla.',
+      Component: DropdownLong,
     },
     {
       id: 'DropdownKeepOpen',

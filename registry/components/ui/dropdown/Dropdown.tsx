@@ -61,6 +61,13 @@ type DropdownChildProps = Omit<DropdownItemProps, 'children'> & {
   children?: ReactNode;
 };
 
+// The menu is as tall as its items. Its popover measures the free space around
+// the trigger when it opens and limits the menu to it (then it scrolls); this
+// replaces the fixed 300px of the primitive, which hid the last items. Not
+// `max-h-none` (it does not override the 300px) nor a percentage (on web,
+// Reanimated leaves the menu absolute and its container ends up empty).
+const MENU_HEIGHT = 'max-h-[100vh]';
+
 const DropdownBase = (props: DropdownProps) => {
   const {
     children: propChildren,
@@ -100,7 +107,7 @@ const DropdownBase = (props: DropdownProps) => {
 
   const newProps = {
     ...rest,
-    className: cn('p-0', props.className),
+    className: cn('p-0', MENU_HEIGHT, props.className),
     isOpen: visible,
     placement,
   };
@@ -226,7 +233,6 @@ const DropdownBase = (props: DropdownProps) => {
               children: newChildren,
             });
           }}
-          {...rest}
           onOpen={handleOpen}
           onClose={handleClose}
           isOpen={mounted && isReady}
