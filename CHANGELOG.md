@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.4.0](https://github.com/xaamin/elementaria/compare/v0.3.0...v0.4.0) (2027-01-01)
+
+### ⚠ BREAKING CHANGES
+
+* **datatable:** the text perPageOption is gone; projects that pass it to
+  setElementariaLang must remove it.
+
+### Features
+
+* **datatable:** only numbers in the page size select, with an optional text after it ([3412c95](https://github.com/xaamin/elementaria/commit/3412c959294515344b0b9f217e262798d16440f7))
+
 ## [0.3.0](https://github.com/xaamin/elementaria/compare/v0.2.1...v0.3.0) (2027-01-01)
 
 ### Features
