@@ -51,6 +51,10 @@ export type ElementariaTexts = {
    * with `locale` (`1,234`); without it, `formattedTotal` is undefined
    */
   pageRange: (range: string, total: number, formattedTotal?: string) => string;
+  /** Accessible name of the page size select of a table */
+  rowsPerPage?: string;
+  /** Each option of that select: `25 per page` */
+  perPageOption?: (count: number) => string;
   /**
    * Accessible state of a sortable column header (native). Optional so that
    * a complete `ElementariaTexts` written before them still type-checks; a
@@ -120,6 +124,8 @@ export const defaultElementariaTexts: ElementariaTexts = {
   nextPage: 'Next page',
   pageRange: (range, total, formattedTotal) =>
     `${range} of ${formattedTotal ?? total}`,
+  rowsPerPage: 'Rows per page',
+  perPageOption: (count) => `${count} per page`,
   sortedAscending: 'sorted ascending',
   sortedDescending: 'sorted descending',
   notSorted: 'not sorted',

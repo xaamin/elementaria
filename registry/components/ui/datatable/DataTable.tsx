@@ -23,6 +23,7 @@ import {
 } from '../../z/table';
 import { Button } from '../button';
 import { Checkbox } from '../checkbox';
+import { Select } from '../form/Select';
 import { HStack } from '../hstack';
 import { Icon } from '../icon';
 import { Pressable } from '../pressable';
@@ -184,6 +185,12 @@ export type SimplePaginationLinksProps = {
    * stays enabled while a page comes full (`count >= perPage`)
    */
   total?: number;
+  /**
+   * Page sizes of the select on the left, which emits `onPaginationChange`
+   * with the chosen `perPage` and the first page; without them there is no
+   * select. `perPage` is added when it is not one of them
+   */
+  perPageOptions?: readonly number[];
   onPaginationChange: (pagination: PaginationChange) => void;
 };
 
@@ -463,8 +470,54 @@ const TableContent = <T extends object>(props: TableContentProps<T>) => {
   );
 };
 
+const PageSizeSelect = (
+  props: Pick<
+    SimplePaginationLinksProps,
+    'perPage' | 'perPageOptions' | 'onPaginationChange'
+  >,
+) => {
+  const { perPage, perPageOptions = [], onPaginationChange } = props;
+
+  const {
+    rowsPerPage = defaultElementariaTexts.rowsPerPage,
+    perPageOption = defaultElementariaTexts.perPageOption,
+  } = useElementariaLang();
+
+  const sizes = [...new Set([...perPageOptions, perPage])].sort(
+    (a, b) => a - b,
+  );
+
+  const change = (value: string) => {
+    const size = Number(value);
+
+    if (size !== perPage) {
+      onPaginationChange({ page: 1, perPage: size });
+    }
+  };
+
+  return (
+    <Select
+      accessibilityLabel={rowsPerPage}
+      containerClassName="w-40 grow-0"
+      value={String(perPage)}
+      options={sizes.map((size) => ({
+        value: String(size),
+        label: perPageOption?.(size) ?? String(size),
+      }))}
+      onChange={change}
+    />
+  );
+};
+
 const SimplePaginationLinks = (props: SimplePaginationLinksProps) => {
-  const { perPage, currentPage, count, total, onPaginationChange } = props;
+  const {
+    perPage,
+    currentPage,
+    count,
+    total,
+    perPageOptions,
+    onPaginationChange,
+  } = props;
 
   const { previousPage, nextPage, pageRange, locale } = useElementariaLang();
 
@@ -486,6 +539,8 @@ const SimplePaginationLinks = (props: SimplePaginationLinksProps) => {
     }
   };
 
+  const showSizes = !!perPageOptions?.length;
+
   const past = (currentPage - 1) * perPage;
 
   let label: string;
@@ -504,30 +559,45 @@ const SimplePaginationLinks = (props: SimplePaginationLinksProps) => {
   }
 
   return (
-    <HStack className="justify-end items-center">
-      <Button
-        size="md"
-        variant="ghost"
-        className="p-3"
-        disabled={currentPage === 1}
-        accessibilityLabel={previousPage}
-        onPress={prev}
-      >
-        <ChevronLeft />
-      </Button>
-      <VStack className="px-3 justify-center">
-        <Text>{label}</Text>
-      </VStack>
-      <Button
-        size="md"
-        variant="ghost"
-        className="p-3"
-        disabled={!hasNextPage}
-        accessibilityLabel={nextPage}
-        onPress={next}
-      >
-        <ChevronRight />
-      </Button>
+    <HStack
+      className={cn(
+        'items-center',
+        showSizes ? 'flex-wrap justify-between gap-2 pt-2' : 'justify-end',
+      )}
+    >
+      {showSizes && (
+        <PageSizeSelect
+          perPage={perPage}
+          perPageOptions={perPageOptions}
+          onPaginationChange={onPaginationChange}
+        />
+      )}
+
+      <HStack className="items-center">
+        <Button
+          size="md"
+          variant="ghost"
+          className="p-3"
+          disabled={currentPage === 1}
+          accessibilityLabel={previousPage}
+          onPress={prev}
+        >
+          <ChevronLeft />
+        </Button>
+        <VStack className="px-3 justify-center">
+          <Text>{label}</Text>
+        </VStack>
+        <Button
+          size="md"
+          variant="ghost"
+          className="p-3"
+          disabled={!hasNextPage}
+          accessibilityLabel={nextPage}
+          onPress={next}
+        >
+          <ChevronRight />
+        </Button>
+      </HStack>
     </HStack>
   );
 };

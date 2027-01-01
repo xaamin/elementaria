@@ -22,15 +22,16 @@ const columns: Column<City>[] = [
   { name: 'Estado', dataKey: 'state' },
 ];
 
-const perPage = 2;
-
 export function DataTablePagination() {
   const [page, setPage] = useState(1);
 
+  const [perPage, setPerPage] = useState(2);
+
   const rows = cities.slice((page - 1) * perPage, page * perPage);
 
-  const changePage = ({ page }: PaginationChange) => {
+  const changePage = ({ page, perPage }: PaginationChange) => {
     setPage(page);
+    setPerPage(perPage);
   };
 
   return (
@@ -43,6 +44,7 @@ export function DataTablePagination() {
           count: rows.length,
           currentPage: page,
           perPage,
+          perPageOptions: [2, 3, 5],
           onPaginationChange: changePage,
         }}
       />

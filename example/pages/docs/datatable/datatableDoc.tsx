@@ -175,8 +175,10 @@ export const datatableDoc: ComponentDoc = {
         currentPage: 'Pagina actual, base 1.',
         perPage:
           'Tamano de pagina. Siguiente se habilita cuando `count >= perPage`.',
+        perPageOptions:
+          'Tamanos de pagina del select de la izquierda. Sin ellos no hay select; si `perPage` no esta entre ellos, se agrega.',
         onPaginationChange:
-          'Recibe `{ page, perPage }` al pulsar anterior o siguiente; nunca envia `sortBy` ni `sortDirection`.',
+          'Recibe `{ page, perPage }` al pulsar anterior o siguiente, o al elegir otro tamano (con `page: 1`); nunca envia `sortBy` ni `sortDirection`.',
       },
     },
     {
@@ -270,7 +272,7 @@ export const datatableDoc: ComponentDoc = {
       id: 'DataTablePagination',
       title: 'Paginacion',
       description:
-        'El consumidor recorta o carga cada pagina en `onPaginationChange`.',
+        'El consumidor recorta o carga cada pagina en `onPaginationChange`; `perPageOptions` agrega el select del tamano.',
       Component: DataTablePagination,
     },
   ],

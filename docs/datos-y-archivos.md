@@ -219,6 +219,7 @@ es ilustrativo, no reemplaza reglas de moneda/redondeo del dominio.
     currentPage: page,
     perPage: 20,
     total: response.total, // opcional
+    perPageOptions: [10, 25, 50, 100], // opcional
     onPaginationChange,
   }}
 />
@@ -237,6 +238,12 @@ producen ordenamiento.
 | `perPage`     | Tamano de pagina usado para decidir siguiente y el texto.                                                   |
 | Anterior      | Habilitado cuando pagina > 1.                                                                               |
 | Siguiente     | Sin `total`: habilitado con count > 0 y count >= perPage (puede ofrecer una pagina vacia si el total es multiplo exacto). Con `total`: habilitado mientras `currentPage * perPage < total`. |
+
+Con `perPageOptions`, a la izquierda aparece un `Select` con esos tamanos (mas el
+`perPage` actual si no esta entre ellos). Elegir uno emite `onPaginationChange`
+con ese `perPage` y `page: 1`: el consumidor debe guardar el tamano y volver a
+pedir la lista. Sin `perPageOptions` no hay select. Sus textos son
+`rowsPerPage` y `perPageOption(count)`.
 
 Con `total`, la etiqueta muestra `inicio–fin of total` con los numeros
 formateados con el `locale` de `setElementariaLang` (`1–25 of 1,234`).
